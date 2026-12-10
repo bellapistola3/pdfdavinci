@@ -1,0 +1,31 @@
+# Root & Language Canonicalization
+/ /en/ 301
+
+# Core EN Tool Consolidation (eliminating cannibalisation)
+/pdf-to-jpg/ /en/pdf-to-jpg/ 301
+/pdf-to-word/ /en/pdf-to-word/ 301
+/pages/convert-pdf-to-word/ /en/pdf-to-word/ 301
+/pages/pdf-to-word-converter-client-side/ /en/pdf-to-word/ 301
+/pdf-to-text/ /en/pdf-to-text/ 301
+
+# Unfinished Tool URLs (mapped for Phase 3 readiness)
+/pages/merge-pdf-online/ /en/merge-pdf/ 301
+/merge-pdf/ /en/merge-pdf/ 301
+/pages/split-pdf-online/ /en/split-pdf/ 301
+/pages/compress-pdf-online/ /en/compress-pdf/ 301
+/compress-pdf/ /en/compress-pdf/ 301
+/pages/unlock-pdf-online/ /en/unlock-pdf/ 301
+/pages/word-to-pdf-converter/ /en/word-to-pdf/ 301
+
+# BG Legacy URL Consolidation
+/bg/pdf-v-snimka-jpg/ /bg/pdf-v-jpg/ 301
+/bg/obedinqvane-na-pdf/ /bg/obedinyavane-na-pdf/ 301
+/bg/namalqne-na-razmer-na-pdf/ /bg/kompresirane-na-pdf/ 301
+
+# Guides & Legal Consolidation
+/guides/ /en/guides/ 301
+/guides/* /en/guides/:splat 301
+/about/ /en/about/ 301
+/contact/ /en/contact/ 301
+/privacy/ /en/privacy/ 301
+/terms/ /en/terms/ 301

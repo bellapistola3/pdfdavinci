@@ -1,8 +1,15 @@
 import type { Metadata, Viewport } from 'next';
+import { Inter } from 'next/font/google';
 import './globals.css';
 import { SEO_PAGES, SITE_NAME, SITE_URL } from '@/lib/seoConfig';
 import { SITE_CONFIG } from '@/lib/siteConfig';
 import ConsentBanner from '@/components/ConsentBanner';
+
+const inter = Inter({
+  subsets: ['latin', 'latin-ext', 'cyrillic'],
+  display: 'swap',
+  variable: '--font-inter',
+});
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -117,12 +124,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={inter.variable}>
       <head>
-        {/* Hardened Security Meta Policies (CSP with Google AdSense Frame Support, Nosniff, Referrer & HTTPS Upgrade) */}
         <meta
           httpEquiv="Content-Security-Policy"
-          content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https: blob:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src 'self' https: blob: data:; frame-src 'self' https: data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;"
+          content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https: blob:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src 'self' https: blob: data:; frame-src 'self' https: data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';"
         />
         <meta httpEquiv="X-Content-Type-Options" content="nosniff" />
         <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -147,16 +153,6 @@ export default function RootLayout({
                     'ad_personalization': 'denied',
                     'analytics_storage': 'denied'
                   });
-                  if (window.location.protocol === 'http:' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
-                    window.location.replace('https://' + window.location.host + window.location.pathname + window.location.search + window.location.hash);
-                  }
-                  if (window.top && window.top !== window.self) {
-                    var ref = document.referrer || '';
-                    var isGooglePreview = ref.indexOf('google.com') !== -1 || ref.indexOf('googlesyndication.com') !== -1 || ref.indexOf('doubleclick.net') !== -1;
-                    if (!isGooglePreview) {
-                      try { window.top.location.replace(window.self.location.href); } catch (e) {}
-                    }
-                  }
                 }
               })();
             `,

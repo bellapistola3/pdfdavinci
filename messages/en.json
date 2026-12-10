@@ -1,0 +1,86 @@
+{
+  "brand": {
+    "name": "PDFDaVinci",
+    "tagline": "Browser-based PDF tools",
+    "badge": "Browser-Local"
+  },
+  "nav": {
+    "home": "Home",
+    "allTools": "All Tools",
+    "guides": "Guides",
+    "about": "About",
+    "contact": "Contact",
+    "skipToContent": "Skip to main content",
+    "switchLang": "Български"
+  },
+  "home": {
+    "metaTitle": "PDFDaVinci — Free Browser-Based PDF Tools",
+    "metaDescription": "Free PDF tools that process files directly in your browser. Convert PDF to JPG, Word, or Text without sending files to our servers.",
+    "h1": "All PDF tools. Free. Your files never leave your device.",
+    "subtitle": "Convert PDFs to JPG, Word, or plain text directly inside your browser. No sign-up, no server file transfers.",
+    "searchPlaceholder": "Search PDF tools (e.g. Word, JPG, Text)...",
+    "trustStrip": "No sign-up · Free · Files stay on your device",
+    "howItWorksTitle": "How it works",
+    "step1Title": "1. Select your PDF",
+    "step1Desc": "Choose a file from your device or drag it into the workspace.",
+    "step2Title": "2. Process in your browser",
+    "step2Desc": "Your device renders pages or extracts text locally without sending files to a server.",
+    "step3Title": "3. Download your result",
+    "step3Desc": "Save your converted file immediately with no account required."
+  },
+  "dropzone": {
+    "selectButton": "Select PDF File",
+    "dragHint": "or drag and drop a PDF file here",
+    "privacyNote": "Your files are processed in your browser and are never sent to our servers. You can check this yourself in the Network tab.",
+    "processing": "Processing file in your browser...",
+    "cancel": "Cancel",
+    "invalidType": "Please select a valid PDF document (.pdf)."
+  },
+  "tools": {
+    "pdf-to-jpg": {
+      "name": "PDF to JPG",
+      "shortDesc": "Convert PDF pages into high-resolution JPG images or a ZIP archive.",
+      "metaTitle": "PDF to JPG – Free, No Server Transfers | PDFDaVinci",
+      "metaDescription": "Convert PDF pages to high-resolution JPG images locally in your browser. Download single images or a ZIP archive with no sign-up.",
+      "h1": "Convert PDF to JPG",
+      "cta": "Convert to JPG"
+    },
+    "pdf-to-word": {
+      "name": "PDF to Word",
+      "shortDesc": "Convert PDF documents into editable Word (.doc) files in your browser.",
+      "metaTitle": "PDF to Word – Free, No Server Transfers | PDFDaVinci",
+      "metaDescription": "Convert PDF files to editable Word documents directly in your browser without sending confidential files to external servers.",
+      "h1": "Convert PDF to Word",
+      "cta": "Convert to Word"
+    },
+    "pdf-to-text": {
+      "name": "PDF to Text",
+      "shortDesc": "Extract clean UTF-8 plain text from PDF pages with one-click copy.",
+      "metaTitle": "PDF to Text – Free, No Server Transfers | PDFDaVinci",
+      "metaDescription": "Extract clean UTF-8 text from PDF files locally in your browser. Edit, copy, or download as .txt with zero sign-up.",
+      "h1": "Extract Text from PDF",
+      "cta": "Extract Text"
+    }
+  },
+  "categories": {
+    "all": "All Tools",
+    "convert_from_pdf": "Convert from PDF",
+    "organize": "Organize",
+    "optimize": "Optimize",
+    "convert_to_pdf": "Convert to PDF",
+    "security": "Security"
+  },
+  "footer": {
+    "cookieSettings": "Cookie Settings",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "about": "About Us",
+    "contact": "Contact",
+    "licenses": "Open Source Licenses"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you requested does not exist. Choose one of our browser-based PDF tools below.",
+    "backHome": "Go to Home"
+  }
+}
