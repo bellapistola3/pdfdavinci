@@ -135,17 +135,7 @@ export default function BgLandingPageStudio({
               {pageData.heroSubtitle}
             </p>
 
-            {/* User Rating Badge (Google Star Snippet Trust) */}
-            <div className="mt-4 flex items-center justify-center gap-2">
-              <div className="flex text-amber-400">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="h-4 w-4 fill-amber-400" />
-                ))}
-              </div>
-              <span className="text-xs font-bold text-slate-300">
-                4.9/5 от над 210 проверени български потребители
-              </span>
-            </div>
+            {/* User Rating Badge removed for Phase 1 honesty compliance */}
 
             {/* Prominent "Convert Now" CTA Button */}
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -167,19 +157,19 @@ export default function BgLandingPageStudio({
             <div className="mt-8 flex flex-wrap items-center justify-center gap-y-2 gap-x-6 text-xs text-slate-400">
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                <span>0 Байта Качени в Интернет</span>
+                <span>Обработка локално в браузъра</span>
               </span>
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                <span>100% Локална RAM Памет</span>
+                <span>Без изпращане към сървъри</span>
               </span>
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                <span>Без Регистрация или Банкова Карта</span>
+                <span>Без регистрация</span>
               </span>
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="h-4 w-4 text-emerald-400" />
-                <span>GDPR & ЗЗЛД Защитено</span>
+                <span>Проверимо в Network раздела</span>
               </span>
             </div>
           </div>
@@ -201,7 +191,7 @@ export default function BgLandingPageStudio({
                 </div>
                 <div className="inline-flex items-center gap-2 rounded-md border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-400">
                   <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span>Активна Пясъчна Среда (Sandbox)</span>
+                  <span>Локална обработка в браузъра</span>
                 </div>
               </div>
 

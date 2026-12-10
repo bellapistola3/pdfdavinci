@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: `${SITE_URL}/og-banner.svg`,
+        url: `${SITE_URL}/og-banner.png`,
         width: 1200,
         height: 630,
         alt: `Terms of Service | ${SITE_NAME}`,
@@ -92,12 +92,12 @@ export default function TermsPage() {
                 2. Description of Client-Side RAM Service
               </h2>
               <p className="mt-2">
-                PDFDaVinci provides a client-side web application that converts PDF files into JPG
-                images (ZIP), editable Microsoft Word (.doc) documents, and plain text (.txt) files.
-                All document parsing, rendering, and archiving execute{' '}
-                <strong>100% locally inside your web browser’s volatile memory (RAM)</strong> using
-                JavaScript, HTML5 Canvas, and Web Workers. PDFDaVinci does not upload, receive,
-                store, or host user files on any backend server.
+                PDFDaVinci is operated by <strong>Hristo Dimov</strong> (Individual Operator, zh.k.
+                Bratya Miladinovi, bl. 117, ent. 7, Burgas, Republic of Bulgaria) and provides a
+                browser-based web application that converts PDF files into JPG images (ZIP), Word
+                (.doc) documents, and plain text (.txt) files. All document parsing, rendering, and
+                archiving execute locally inside your web browser using JavaScript and HTML5 Canvas.
+                Your files are processed in your browser and are never sent to our servers.
               </p>
             </section>
 
@@ -145,10 +145,12 @@ export default function TermsPage() {
                 6. Limitation of Liability
               </h2>
               <p className="mt-2">
-                In no event shall PDFDaVinci or its developers be liable for any direct, indirect,
+                In no event shall PDFDaVinci or its operator be liable for any direct, indirect,
                 incidental, or consequential damages arising out of the use or inability to use our
-                client-side conversion tools. Always keep a backup of your original PDF files on
-                your device.
+                browser-based conversion tools. Always keep a backup of your original PDF files on
+                your device. These Terms are governed by the laws of the{' '}
+                <strong>Republic of Bulgaria and the European Union</strong>, and any disputes shall
+                be subject to the competent courts of Burgas, Republic of Bulgaria.
               </p>
             </section>
 

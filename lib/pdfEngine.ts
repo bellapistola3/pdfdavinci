@@ -178,7 +178,7 @@ export async function processPdfInRam(
         currentPage: pageNum,
         totalPages,
         percentage: Math.round(((pageNum - 1) / totalPages) * 100),
-        statusText: `Rendering page ${pageNum} of ${totalPages} in local RAM...`,
+        statusText: `Rendering page ${pageNum} of ${totalPages} in your browser...`,
       });
     }
 
@@ -224,7 +224,7 @@ export async function processPdfInRam(
       currentPage: totalPages,
       totalPages,
       percentage: 100,
-      statusText: 'Local RAM processing completed!',
+      statusText: 'Processing completed!',
     });
   }
 
@@ -310,9 +310,6 @@ export function createWordDocBlob(
 
       return `
         <div class="pdf-page-section">
-          <p style="margin: 0 0 12pt 0; padding-bottom: 4pt; border-bottom: 1px solid #cbd5e1; font-size: 9pt; color: #64748b; font-family: 'Arial', sans-serif;">
-            <strong>${escapeHtml(cleanTitle)}</strong> — Page ${page.pageNumber} of ${pages.length} (Generated locally with PDFDaVinci.com)
-          </p>
           ${paragraphs}
           ${imageHtml}
         </div>

@@ -11,13 +11,10 @@ export const metadata: Metadata = {
     absolute: pageData.metaTitle,
   },
   description: pageData.metaDescription,
-  keywords: [
-    pageData.targetKeyword,
-    'compress pdf online',
-    'shrink pdf in ram',
-    'free pdf compressor no signup',
-    'client side pdf compression',
-  ],
+  robots: {
+    index: false,
+    follow: false,
+  },
   alternates: {
     canonical: `${SITE_URL}${pageData.urlPath}`,
   },

@@ -22,21 +22,21 @@ import {
 export const metadata: Metadata = {
   title: 'PDF Engineering, Security & Conversion Guides | PDFDaVinci',
   description:
-    'In-depth technical guides on 100% client-side PDF conversion, 300 DPI JPG rasterization, editable Word (.doc) reconstruction, AI text extraction, and GDPR security.',
+    'In-depth technical guides on 100% client-side PDF conversion, high-resolution (2.0x HiDPI) JPG rasterization, editable Word (.doc) reconstruction, AI text extraction, and GDPR security.',
   alternates: {
     canonical: `${SITE_URL}/guides/`,
   },
   openGraph: {
     title: `PDF Engineering, Security & Conversion Guides | ${SITE_NAME}`,
     description:
-      'Explore expert tutorials and architectural audits on zero-cloud PDF conversion, 300 DPI imaging, editable Word exports, and GDPR document privacy.',
+      'Explore expert tutorials and architectural audits on zero-cloud PDF conversion, high-resolution (2.0x HiDPI) imaging, editable Word exports, and GDPR document privacy.',
     url: `${SITE_URL}/guides/`,
     siteName: SITE_NAME,
     locale: 'en_US',
     type: 'website',
     images: [
       {
-        url: `${SITE_URL}/og-banner.svg`,
+        url: `${SITE_URL}/og-banner.png`,
         width: 1200,
         height: 630,
         alt: `PDF Engineering & Document Security Guides | ${SITE_NAME}`,
@@ -104,7 +104,7 @@ export default function GuidesHubPage() {
             <span>PDFDaVinci Engineering & Document Security Library</span>
           </div>
           <h1 className="mt-4 max-w-4xl text-3xl font-black tracking-tight text-white sm:text-4xl lg:text-5xl">
-            In-Depth Guides on Client-Side PDF Conversion, 300 DPI Imaging & GDPR Document Privacy
+            In-Depth Guides on Client-Side PDF Conversion, high-resolution (2.0x HiDPI) Imaging & GDPR Document Privacy
           </h1>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-indigo-100/90 sm:text-lg">
             Explore our complete library of technical architecture breakdowns, zero-trust security
@@ -119,7 +119,7 @@ export default function GuidesHubPage() {
                 <span>WebAssembly & PDF.js</span>
               </div>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
-                Deep dives into how browser Web Workers and HTML5 2D Canvas replace traditional
+                Deep dives into how browser local browser workers and HTML5 2D Canvas replace traditional
                 cloud servers.
               </p>
             </div>
@@ -139,7 +139,7 @@ export default function GuidesHubPage() {
                 <span>Practical Workflows</span>
               </div>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
-                Step-by-step tutorials for 300 DPI print rasterization, editable Word tables, and AI
+                Step-by-step tutorials for high-resolution (2.0x HiDPI) print rasterization, editable Word tables, and AI
                 prompt sanitization.
               </p>
             </div>
@@ -236,7 +236,7 @@ export default function GuidesHubPage() {
             >
               <FileImage className="h-7 w-7 text-amber-500" />
               <h3 className="mt-3 text-base font-extrabold text-slate-900 group-hover:text-amber-600">
-                PDF to 300 DPI JPG (.ZIP)
+                PDF to high-resolution (2.0x HiDPI) JPG (.ZIP)
               </h3>
               <p className="mt-1 text-xs leading-relaxed text-slate-600">
                 Supersampled 2.0x HiDPI rasterization with pure white alpha backing and 1-click

@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
-import { ADSENSE_CLIENT_ID, SEO_PAGES, SITE_NAME, SITE_URL } from '@/lib/seoConfig';
+import { SEO_PAGES, SITE_NAME, SITE_URL } from '@/lib/seoConfig';
+import { SITE_CONFIG } from '@/lib/siteConfig';
+import ConsentBanner from '@/components/ConsentBanner';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -15,11 +17,10 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description: SEO_PAGES.home.metaDescription,
-  keywords: SEO_PAGES.home.keywords,
   applicationName: SITE_NAME,
   manifest: '/manifest.json',
-  authors: [{ name: SITE_NAME, url: SITE_URL }],
-  creator: SITE_NAME,
+  authors: [{ name: SITE_CONFIG.operator.legalName, url: SITE_URL }],
+  creator: SITE_CONFIG.operator.legalName,
   publisher: SITE_NAME,
   category: 'Utilities & Productivity',
   alternates: {
@@ -30,10 +31,10 @@ export const metadata: Metadata = {
     },
   },
   verification: {
-    google: '-eLm-jBtjOPY16PRycplu77TwSyIHujm1G5b1DNUUh0',
+    google: SITE_CONFIG.googleSiteVerification,
   },
   other: {
-    'google-adsense-account': ADSENSE_CLIENT_ID,
+    'google-adsense-account': SITE_CONFIG.adsenseClientId,
   },
   robots: {
     index: true,
@@ -55,10 +56,10 @@ export const metadata: Metadata = {
     description: SEO_PAGES.home.metaDescription,
     images: [
       {
-        url: `${SITE_URL}/og-banner.svg`,
+        url: `${SITE_URL}/og-banner.png`,
         width: 1200,
         height: 630,
-        alt: 'PDFDaVinci — 100% Client-Side RAM PDF Converter',
+        alt: 'PDFDaVinci — Browser-Based PDF Converter',
       },
     ],
   },
@@ -66,7 +67,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: SEO_PAGES.home.title,
     description: SEO_PAGES.home.metaDescription,
-    images: [`${SITE_URL}/og-banner.svg`],
+    images: [`${SITE_URL}/og-banner.png`],
   },
 };
 
@@ -81,19 +82,26 @@ const globalWebsiteSchema = {
     '@type': 'Organization',
     name: SITE_NAME,
     url: `${SITE_URL}/`,
-    email: 'office@pdfdavinci.com',
+    legalName: SITE_CONFIG.operator.legalName,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'zh.k. Bratya Miladinovi, bl. 117, ent. 7',
+      addressLocality: 'Burgas',
+      addressCountry: 'BG',
+    },
+    email: SITE_CONFIG.operator.contactEmail,
     contactPoint: [
       {
         '@type': 'ContactPoint',
-        email: 'office@pdfdavinci.com',
+        email: SITE_CONFIG.operator.contactEmail,
         contactType: 'corporate & legal inquiries',
-        availableLanguage: ['English'],
+        availableLanguage: ['English', 'Bulgarian'],
       },
       {
         '@type': 'ContactPoint',
-        email: 'support@pdfdavinci.com',
+        email: SITE_CONFIG.operator.supportEmail,
         contactType: 'customer support',
-        availableLanguage: ['English'],
+        availableLanguage: ['English', 'Bulgarian'],
       },
     ],
     logo: {
@@ -122,18 +130,23 @@ export default function RootLayout({
           httpEquiv="Permissions-Policy"
           content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()"
         />
-        <meta name="google-site-verification" content="-eLm-jBtjOPY16PRycplu77TwSyIHujm1G5b1DNUUh0" />
-        <meta name="google-adsense-account" content={ADSENSE_CLIENT_ID} />
-        <script
-          async
-          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
-          crossOrigin="anonymous"
-        />
         <script
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
                 if (typeof window !== 'undefined') {
+                  if (window.location.pathname.indexOf('/bg') === 0) {
+                    document.documentElement.lang = 'bg';
+                  }
+                  window.dataLayer = window.dataLayer || [];
+                  function gtag(){window.dataLayer.push(arguments);}
+                  window.gtag = gtag;
+                  gtag('consent', 'default', {
+                    'ad_storage': 'denied',
+                    'ad_user_data': 'denied',
+                    'ad_personalization': 'denied',
+                    'analytics_storage': 'denied'
+                  });
                   if (window.location.protocol === 'http:' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
                     window.location.replace('https://' + window.location.host + window.location.pathname + window.location.search + window.location.hash);
                   }
@@ -154,7 +167,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(globalWebsiteSchema) }}
         />
       </head>
-      <body className="min-h-screen font-sans antialiased">{children}</body>
+      <body className="min-h-screen font-sans antialiased">
+        {children}
+        <ConsentBanner />
+      </body>
     </html>
   );
 }

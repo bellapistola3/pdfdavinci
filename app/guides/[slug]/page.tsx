@@ -62,7 +62,7 @@ export async function generateMetadata({
       authors: [article.author.name],
       images: [
         {
-          url: `${SITE_URL}/og-banner.svg`,
+          url: `${SITE_URL}/og-banner.png`,
           width: 1200,
           height: 630,
           alt: article.title,
@@ -401,7 +401,7 @@ export default async function GuideArticlePage({
                   href="/pdf-to-jpg/"
                   className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-800 transition hover:border-amber-400 hover:bg-amber-50/60"
                 >
-                  <span>PDF to 300 DPI JPG (.ZIP)</span>
+                  <span>PDF to high-resolution (2.0x HiDPI) JPG (.ZIP)</span>
                   <ArrowRight className="h-3.5 w-3.5 text-amber-600" />
                 </Link>
                 <Link

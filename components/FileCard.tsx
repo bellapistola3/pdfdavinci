@@ -22,11 +22,11 @@ export default function FileCard({ meta, onRemoveFile }: FileCardProps) {
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
                 <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
-                Loaded in Browser RAM
+                Loaded in Browser
               </span>
               <span className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700">
                 <Cpu className="h-3.5 w-3.5" />
-                Web Worker Ready
+                Local Engine Ready
               </span>
             </div>
 

@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: `${SITE_URL}/og-banner.svg`,
+        url: `${SITE_URL}/og-banner.png`,
         width: 1200,
         height: 630,
         alt: `About Us & Official Contact | ${SITE_NAME}`,
@@ -122,7 +122,7 @@ export default function AboutPage() {
             </div>
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
               <Cpu className="mb-2.5 h-6 w-6 text-indigo-600" />
-              <h2 className="text-base font-extrabold text-slate-900">Web Worker Speed</h2>
+              <h2 className="text-base font-extrabold text-slate-900">Fast Local Speed</h2>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
                 Powered by Mozilla PDF.js, HTML5 2D Canvas supersampling, and JSZip for instant
                 multi-core browser execution.
@@ -150,7 +150,7 @@ export default function AboutPage() {
           <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
             Modern web browsers are now powerful enough to run full vector rasterization and
             coordinate-aware text parsing locally. By combining{' '}
-            <strong>Mozilla’s PDF.js Web Worker engine</strong> with{' '}
+            <strong>Mozilla’s PDF.js engine</strong> with{' '}
             <strong>2.0x HiDPI HTML5 Canvas rendering</strong>, PDFDaVinci turns your own browser
             into a private, hardware-accelerated document workstation.
           </p>
@@ -190,11 +190,12 @@ export default function AboutPage() {
           {/* Official Contact & Support Channels */}
           <div className="mt-10 rounded-3xl border border-indigo-100 bg-gradient-to-br from-indigo-50/70 via-white to-violet-50/60 p-6 sm:p-8">
             <h2 className="text-xl font-extrabold text-slate-900 sm:text-2xl">
-              Official Contact & Support Channels
+              Operator Identity &amp; Official Support Channels
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
-              Have a technical question, business inquiry, or feedback? Reach out directly to our
-              team at our official domain email addresses below:
+              <strong>PDFDaVinci</strong> is operated by <strong>Hristo Dimov</strong> (Individual
+              Operator), zh.k. Bratya Miladinovi, bl. 117, ent. 7, Burgas, Republic of Bulgaria.
+              Have a technical question, business inquiry, or feedback? Reach out directly below:
             </p>
 
             <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">

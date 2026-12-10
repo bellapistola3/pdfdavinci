@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: `${SITE_URL}/og-banner.svg`,
+        url: `${SITE_URL}/og-banner.png`,
         width: 1200,
         height: 630,
         alt: `Privacy & GDPR Policy | ${SITE_NAME}`,
@@ -76,54 +76,55 @@ export default function PrivacyPage() {
           <div className="mt-6 space-y-6 text-sm leading-relaxed text-slate-600 sm:text-base">
             <section>
               <h2 className="text-xl font-extrabold text-slate-900">
-                1. Zero Server Uploads — 100% Local Browser RAM Processing
+                1. Data Controller &amp; Browser-Local Document Processing
               </h2>
               <p className="mt-2">
-                At <strong>PDFDaVinci</strong> (
+                <strong>PDFDaVinci</strong> (
                 <a href="https://pdfdavinci.com" className="text-indigo-600 underline">
                   https://pdfdavinci.com
                 </a>
-                ), your document privacy is guaranteed by architecture, not just policy. When you
-                select or drag and drop a PDF file into our converter,{' '}
-                <strong>the file is never uploaded to our servers or any third-party cloud</strong>.
-                All rendering (PDF to JPG), document synthesis (PDF to Word .doc), and text
-                extraction (PDF to .txt) happen exclusively inside your own device’s volatile memory
-                (RAM) via client-side Web Workers. When you close your browser tab, your browser’s
-                garbage collector permanently erases the memory.
+                ) is operated by <strong>Hristo Dimov</strong> (Individual Operator), zh.k. Bratya
+                Miladinovi, bl. 117, ent. 7, Burgas, Republic of Bulgaria (
+                <a href="mailto:office@pdfdavinci.com" className="text-indigo-600 underline">
+                  office@pdfdavinci.com
+                </a>
+                ). Your files are processed in your browser and are never sent to our servers. You
+                can check this yourself in the Network tab of your browser. When you close your
+                browser tab, temporary data in memory is released.
               </p>
             </section>
 
             <section>
               <h2 className="text-xl font-extrabold text-slate-900">
-                2. Personal Data & Registration
+                2. Hosting Logs &amp; Personal Data
               </h2>
               <p className="mt-2">
-                We do not require user accounts, email addresses, names, phone numbers, or payment
-                information to use PDFDaVinci. We never collect or store personal identity profiles.
+                We do not require user accounts, names, or payment details. Our static site host
+                (GitHub Pages) may automatically record standard technical server access logs (such
+                as IP address, request timestamp, and user-agent) for security and delivery.
               </p>
             </section>
 
             <section>
               <h2 className="text-xl font-extrabold text-slate-900">
-                3. Google AdSense & Cookies Disclosure
+                3. Cookies, Consent Mode &amp; Google AdSense
               </h2>
               <p className="mt-2">
-                To keep PDFDaVinci 100% free without subscription fees, we display non-intrusive
-                advertisements served by <strong>Google AdSense</strong>:
+                By default, advertising and analytics storage are set to <strong>denied</strong>.
+                Third-party scripts such as <strong>Google AdSense</strong> load only after you
+                grant consent via our preference banner (which you can reopen at any time from the
+                footer &ldquo;Cookie Settings&rdquo; link):
               </p>
               <ul className="mt-3 list-disc space-y-2 pl-6">
                 <li>
-                  Third-party vendors, including Google, use cookies (such as the DoubleClick DART
-                  cookie) to serve ads based on a user’s prior visits to this website or other
-                  websites on the internet.
+                  If you accept advertising cookies, Google and its partners may use cookies to
+                  serve and measure ads.
                 </li>
                 <li>
-                  Google’s use of advertising cookies enables it and its partners to serve ads to
-                  users based on their visit to <strong>pdfdavinci.com</strong> and/or other sites
-                  on the Internet.
+                  If you reject non-essential cookies, no advertising or analytics scripts are loaded.
                 </li>
                 <li>
-                  Users may opt out of personalized advertising by visiting{' '}
+                  You may also manage Google ad preferences at{' '}
                   <a
                     href="https://adssettings.google.com"
                     target="_blank"
@@ -132,7 +133,7 @@ export default function PrivacyPage() {
                   >
                     Google Ads Settings
                   </a>{' '}
-                  or by visiting{' '}
+                  or{' '}
                   <a
                     href="https://www.aboutads.info"
                     target="_blank"
@@ -148,27 +149,38 @@ export default function PrivacyPage() {
 
             <section>
               <h2 className="text-xl font-extrabold text-slate-900">
-                4. GDPR (European Economic Area) & CCPA (California) Rights
+                4. Your Rights Under GDPR &amp; Supervisory Authority
               </h2>
               <p className="mt-2">
-                Because PDFDaVinci never collects, transmits, or stores your PDF files on any
-                server, there is zero personal document data stored on our infrastructure to access,
-                port, or delete. For cookie consent preferences relating to advertising in the
-                EU/EEA, UK, and California, you can manage or revoke consent at any time through
-                your browser settings or Google’s ad privacy controls.
+                Under the EU General Data Protection Regulation (GDPR), you have the right to
+                request access, rectification, erasure, restriction, or withdraw consent at any time
+                by contacting{' '}
+                <a href="mailto:office@pdfdavinci.com" className="font-bold text-indigo-600 underline">
+                  office@pdfdavinci.com
+                </a>
+                . You also have the right to lodge a complaint with the Bulgarian supervisory
+                authority: <strong>Commission for Personal Data Protection (CPDP / КЗЛД)</strong>,
+                2 Prof. Tsvetan Lazarov Blvd., 1592 Sofia, Bulgaria (
+                <a
+                  href="https://www.cpdp.bg/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-bold text-indigo-600 underline"
+                >
+                  cpdp.bg
+                </a>
+                ).
               </p>
             </section>
 
             <section>
               <h2 className="text-xl font-extrabold text-slate-900">
-                5. HTTPS Encryption & Security
+                5. HTTPS Transport &amp; Input Validation
               </h2>
               <p className="mt-2">
                 All static application code delivered from <strong>https://pdfdavinci.com</strong>{' '}
-                is served over 256-bit TLS/SSL HTTPS encryption with strict Content-Security-Policy
-                headers (`upgrade-insecure-requests`), Magic-Byte PDF header verification, and
-                disabled script evaluation, ensuring that the client-side scripts running in your
-                browser are authentic and tamper-proof.
+                is served over HTTPS with Content-Security-Policy meta directives and PDF header
+                signature validation in your browser.
               </p>
             </section>
 

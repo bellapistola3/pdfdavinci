@@ -11,13 +11,10 @@ export const metadata: Metadata = {
     absolute: pageData.metaTitle,
   },
   description: pageData.metaDescription,
-  keywords: [
-    pageData.targetKeyword,
-    'split pdf extract pages',
-    'separate pdf sheets no signup',
-    'extract pdf pages client side',
-    'free pdf splitter in ram',
-  ],
+  robots: {
+    index: false,
+    follow: false,
+  },
   alternates: {
     canonical: `${SITE_URL}${pageData.urlPath}`,
   },

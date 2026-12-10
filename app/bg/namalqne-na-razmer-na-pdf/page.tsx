@@ -11,13 +11,10 @@ export const metadata: Metadata = {
     absolute: pageData.metaTitle,
   },
   description: pageData.metaDescription,
-  keywords: [
-    pageData.targetKeyword,
-    'компресиране на pdf за нап',
-    'намаляване размер на пдф файл',
-    'свиване на pdf за имейл',
-    'безплатно компресиране',
-  ],
+  robots: {
+    index: false,
+    follow: false,
+  },
   alternates: {
     canonical: `${SITE_URL}${pageData.urlPath}`,
     languages: {
@@ -74,13 +71,6 @@ export default function BgNamalqneNaRazmerPage() {
       '@type': 'Offer',
       price: '0.00',
       priceCurrency: 'BGN',
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '187',
-      bestRating: '5',
-      worstRating: '1',
     },
     description: pageData.metaDescription,
   };

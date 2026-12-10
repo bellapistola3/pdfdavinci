@@ -1,88 +1,29 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/seoConfig';
 import { GUIDE_ARTICLES } from '@/lib/guidesData';
-import { LANDING_PAGES_DATA } from '@/lib/landingPagesData';
-import { BG_PAGES_DATA } from '@/lib/bgPagesData';
 
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
+  const coreLastMod = new Date('2026-12-11T00:00:00Z');
+  const guideLastMod = new Date('2026-11-21T00:00:00Z');
 
-  const corePages: MetadataRoute.Sitemap = [
-    {
-      url: `${SITE_URL}/`,
-      lastModified,
-      changeFrequency: 'daily',
-      priority: 1.0,
-    },
-    {
-      url: `${SITE_URL}/pdf-to-jpg/`,
-      lastModified,
-      changeFrequency: 'weekly',
-      priority: 0.95,
-    },
-    {
-      url: `${SITE_URL}/pdf-to-word/`,
-      lastModified,
-      changeFrequency: 'weekly',
-      priority: 0.95,
-    },
-    {
-      url: `${SITE_URL}/pdf-to-text/`,
-      lastModified,
-      changeFrequency: 'weekly',
-      priority: 0.95,
-    },
-    ...Object.values(LANDING_PAGES_DATA).map((landing) => ({
-      url: `${SITE_URL}${landing.urlPath}`,
-      lastModified,
-      changeFrequency: 'weekly' as const,
-      priority: 0.9,
-    })),
-    ...Object.values(BG_PAGES_DATA).map((bgPage) => ({
-      url: `${SITE_URL}${bgPage.urlPath}`,
-      lastModified,
-      changeFrequency: 'weekly' as const,
-      priority: 0.92,
-    })),
-    {
-      url: `${SITE_URL}/guides/`,
-      lastModified,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
+  return [
+    { url: `${SITE_URL}/`, lastModified: coreLastMod },
+    { url: `${SITE_URL}/pdf-to-jpg/`, lastModified: coreLastMod },
+    { url: `${SITE_URL}/pdf-to-word/`, lastModified: coreLastMod },
+    { url: `${SITE_URL}/pdf-to-text/`, lastModified: coreLastMod },
+    { url: `${SITE_URL}/bg/`, lastModified: coreLastMod },
+    { url: `${SITE_URL}/bg/pdf-v-word/`, lastModified: coreLastMod },
+    { url: `${SITE_URL}/bg/pdf-v-snimka-jpg/`, lastModified: coreLastMod },
+    { url: `${SITE_URL}/guides/`, lastModified: guideLastMod },
     ...GUIDE_ARTICLES.map((guide) => ({
       url: `${SITE_URL}/guides/${guide.slug}/`,
-      lastModified,
-      changeFrequency: 'monthly' as const,
-      priority: 0.85,
+      lastModified: new Date(guide.updatedDate || '2026-11-21T00:00:00Z'),
     })),
-    {
-      url: `${SITE_URL}/about/`,
-      lastModified,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/contact/`,
-      lastModified,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${SITE_URL}/terms/`,
-      lastModified,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${SITE_URL}/privacy/`,
-      lastModified,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
+    { url: `${SITE_URL}/about/`, lastModified: coreLastMod },
+    { url: `${SITE_URL}/contact/`, lastModified: coreLastMod },
+    { url: `${SITE_URL}/terms/`, lastModified: coreLastMod },
+    { url: `${SITE_URL}/privacy/`, lastModified: coreLastMod },
   ];
-
-  return corePages;
 }

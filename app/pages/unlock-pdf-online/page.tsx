@@ -11,13 +11,10 @@ export const metadata: Metadata = {
     absolute: pageData.metaTitle,
   },
   description: pageData.metaDescription,
-  keywords: [
-    pageData.targetKeyword,
-    'unlock pdf remove password',
-    'decrypt pdf client side',
-    'remove pdf password in ram',
-    'free pdf unlocker no signup',
-  ],
+  robots: {
+    index: false,
+    follow: false,
+  },
   alternates: {
     canonical: `${SITE_URL}${pageData.urlPath}`,
   },

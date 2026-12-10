@@ -11,15 +11,12 @@ export const metadata: Metadata = {
     absolute: pageData.metaTitle,
   },
   description: pageData.metaDescription,
-  keywords: [
-    pageData.targetKeyword,
-    'convert pdf to word',
-    'pdf to word no signup',
-    'pdf to doc client side',
-    'free pdf converter in ram',
-  ],
+  robots: {
+    index: false,
+    follow: true,
+  },
   alternates: {
-    canonical: `${SITE_URL}${pageData.urlPath}`,
+    canonical: `${SITE_URL}/pdf-to-word/`,
   },
   openGraph: {
     title: pageData.metaTitle,

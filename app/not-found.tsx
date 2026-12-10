@@ -23,7 +23,7 @@ const quickTools = [
   {
     href: '/pdf-to-jpg/',
     title: 'PDF to High-Res JPG (ZIP)',
-    subtitle: '2.0x HiDPI / 300 DPI batch image export',
+    subtitle: '2.0x HiDPI batch image export',
     icon: FileImage,
     iconBg: 'bg-gradient-to-br from-amber-500 to-orange-500 text-white',
   },

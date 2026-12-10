@@ -54,32 +54,7 @@ export const IS_ADSENSE_CONFIGURED = Boolean(
 // Google AdSense Auto Ads (loaded in <head>) automatically places ads across the site upon approval.
 export const ENABLE_MANUAL_AD_SLOTS = false;
 
-const DEFAULT_REVIEWS: UserReview[] = [
-  {
-    title: 'Finally a truly free converter with no credit card trap!',
-    quote:
-      'Other sites made me edit my file and then demanded a $0.50 trial that turns into a $40 monthly subscription. PDFDaVinci converted my 28-page contract in 2 seconds completely free with zero sign-up.',
-    author: 'Michael R.',
-    role: 'Corporate Paralegal, New York',
-    date: 'Verified User • 2 days ago',
-  },
-  {
-    title: 'Razor-sharp 2x HiDPI JPG exports straight from RAM',
-    quote:
-      'I needed high-resolution images from an architectural portfolio PDF without uploading client blueprints to a cloud server. The local RAM mode and one-click ZIP download on PDFDaVinci are unbeatable.',
-    author: 'Elena V.',
-    role: 'Senior Product Designer, London',
-    date: 'Verified User • 5 days ago',
-  },
-  {
-    title: 'Clean Word & Text extraction that keeps paragraphs intact',
-    quote:
-      'We use PDFDaVinci daily to extract text and editable Word documents from financial reports. Knowing zero bytes ever leave our company laptops makes our IT security team very happy.',
-    author: 'David K.',
-    role: 'Financial Analyst, Toronto',
-    date: 'Verified User • 1 week ago',
-  },
-];
+const DEFAULT_REVIEWS: UserReview[] = [];
 
 export const SEO_PAGES: Record<'home' | 'jpg' | 'word' | 'text', PageSeoData> = {
   home: {
@@ -87,72 +62,61 @@ export const SEO_PAGES: Record<'home' | 'jpg' | 'word' | 'text', PageSeoData> = 
     breadcrumbLabel: 'All-in-One PDF Converter',
     canonicalUrl: `${SITE_URL}/`,
     defaultFormat: 'jpg',
-    title: 'PDFDaVinci — Free Online PDF Converter (100% Local RAM)',
+    title: 'PDFDaVinci — Free Browser-Based PDF Converter',
     metaDescription:
-      'Convert PDF to high-res JPG (ZIP), editable Word (.doc), and plain Text (.txt) online for free. 100% local browser RAM mode — zero uploads, no sign-up.',
-    keywords: [
-      'pdfdavinci',
-      'convert pdf online free',
-      'pdf converter client side free',
-      'free online pdf converter no sign up',
-      'pdf to jpg high resolution',
-      'pdf to word editable free',
-      'extract text from pdf online',
-      'private local ram pdf converter',
-      'no upload pdf tool',
-      'convert pdf without email',
-    ],
-    h1: 'Ultra-Fast & 100% Private Online PDF Converter',
+      'Convert PDF to high-res JPG (ZIP), editable Word (.doc), and plain Text (.txt) online for free. Processed locally in your browser — no sign-up.',
+    keywords: [],
+    h1: 'Free Browser-Based PDF Converter',
     heroSubtitle:
-      'Transform your PDF files into high-resolution JPG images (ZIP), editable Microsoft Word (.doc) documents, or clean plain text (.txt) directly inside your browser RAM — zero servers, zero queues, zero privacy risk.',
-    badgeText: '100% Client-Side RAM Architecture • Zero Server Uploads',
+      'Transform your PDF files into high-resolution JPG images (ZIP), Word (.doc) documents, or clean plain text (.txt) directly inside your browser — no server file transfers, no sign-up.',
+    badgeText: 'Processed Locally in Your Browser • Zero Server Transfers',
     valueChecks: [
-      '100% Free Forever — No Credit Card or Trial Trap',
-      '100% Local RAM Mode — Files Never Leave Your Device',
-      'Preserves Original Layout, Fonts & 2x HiDPI Quality',
+      'Free Forever — No Credit Card or Trial Trap',
+      'Processed in Your Browser — Files Never Leave Your Device',
+      'Preserves Original Layout, Fonts & High-Resolution Output',
       'Works on Windows, Mac, iOS & Android — No Installation',
     ],
     howToTitle: 'How to Convert a PDF File Online with PDFDaVinci in 3 Simple Steps',
     howToSteps: [
       {
-        name: 'Step 1: Upload or Drag & Drop Your PDF File',
-        text: 'Drop your PDF into the double-framed workspace above or click "Select PDF File" to load any document directly into your browser’s local RAM.',
+        name: 'Step 1: Select or Drag & Drop Your PDF File',
+        text: 'Drop your PDF into the workspace above or click "Select PDF File" to load your document directly in your browser.',
       },
       {
         name: 'Step 2: Choose Your Output Format in 1 Click',
-        text: 'Switch seamlessly between our 4 instant modes: PDF to High-DPI JPG (ZIP Archive), PDF to Editable Word (.doc), PDF to Plain Text (.txt), or Interactive Page Gallery.',
+        text: 'Switch seamlessly between our 4 instant modes: PDF to High-Res JPG (ZIP Archive), PDF to Word (.doc), PDF to Plain Text (.txt), or Page Gallery.',
       },
       {
         name: 'Step 3: Download Your Converted File Instantly',
-        text: 'Our Mozilla PDF.js Web Worker engine renders and extracts your pages locally using your device hardware, allowing instant downloads with no watermarks, no file size caps, and no email sign-up.',
+        text: 'Your browser renders and extracts pages locally using your device hardware, allowing instant downloads with no file size caps and no email sign-up.',
       },
     ],
     reviews: DEFAULT_REVIEWS,
     articleSections: [
       {
-        heading: 'Why PDFDaVinci Is the Safest & Fastest Online PDF Converter',
+        heading: 'Why PDFDaVinci Processes Files Locally in Your Browser',
         paragraphs: [
-          'Traditional online PDF converters require you to upload sensitive documents — legal contracts, tax returns, bank statements, medical records, and NDA-protected agreements — to remote cloud servers. That creates serious data privacy risks, slows down conversion with upload and download bottlenecks, and frequently locks you behind deceptive "$0.50 trial" paywalls.',
-          'PDFDaVinci (pdfdavinci.com) eliminates cloud uploads completely through a 100% Client-Side Web Worker and HTML5 Canvas architecture. When you open a file in PDFDaVinci, not a single byte ever leaves your computer or smartphone. Every calculation, vector font rasterization, and coordinate-based text extraction happens locally inside your browser’s volatile memory (RAM).',
+          'Traditional online PDF converters require you to send sensitive documents — legal contracts, tax returns, bank statements, and NDA-protected agreements — to remote cloud servers. That creates data exposure risks, slows down conversion with transfer bottlenecks, and frequently locks you behind deceptive "$0.50 trial" paywalls.',
+          'PDFDaVinci (pdfdavinci.com) eliminates remote file transfers through a browser-local architecture. Your files are processed in your browser and are never sent to our servers. You can check this yourself in the Network tab.',
         ],
         bullets: [
-          'Zero Network File Transfers: Your documents remain 100% on your own device at all times.',
-          'Instant Hardware Acceleration: No waiting in server queues or uploading large multi-megabyte PDFs.',
-          'Strict GDPR, CCPA & HIPAA-Friendly Privacy: Built for legal professionals, accountants, healthcare teams, and executives.',
-          'Completely Free & Unlimited: Convert unlimited pages with zero watermarks and no registration.',
+          'Zero Network File Transfers: Your documents remain on your own device at all times.',
+          'Fast Local Processing: No waiting in server queues or sending multi-megabyte PDFs over the network.',
+          'Built for Privacy-Conscious Teams: Ideal for legal professionals, accountants, and everyday users.',
+          'Free & Unlimited: Convert pages directly in your browser with no registration.',
         ],
       },
       {
         heading: 'All-in-One Multi-Format PDF Conversion Without Reloading',
         paragraphs: [
-          'PDFDaVinci unifies the four most essential document workflows into a single reactive workspace. Once your PDF is parsed into browser RAM, you can switch between exporting a bundled ZIP archive of 2.0x HiDPI JPG images, generating a formatted Microsoft Word (.doc) file, or copying clean UTF-8 plain text (.txt) without ever re-processing the file.',
-          'Powered by Mozilla’s battle-tested PDF.js rendering engine and 2x supersampled HTML5 2D Canvas contexts, every page maintains razor-sharp typography, accurate vector graphics, and full international Unicode character fidelity.',
+          'PDFDaVinci unifies essential document workflows into a single reactive workspace. Once your PDF is loaded in the browser, you can switch between exporting a bundled ZIP archive of 2.0x HiDPI JPG images, generating a Word (.doc) file, or copying clean UTF-8 plain text (.txt) without re-selecting the file.',
+          'Powered by Mozilla’s PDF.js rendering engine and 2x supersampled HTML5 2D Canvas contexts, every page maintains sharp typography, accurate vector graphics, and full international Unicode character support.',
         ],
       },
       {
-        heading: 'Technical Advantages of In-Memory Web Worker Processing',
+        heading: 'Technical Advantages of In-Browser Processing',
         paragraphs: [
-          'Cloud-based utilities throttle performance on shared backend CPUs. By offloading PDF parsing to an isolated background Web Worker thread on your own device, PDFDaVinci keeps the user interface silky-smooth at 60 FPS while rendering high-resolution pages and packaging compressed archives on the fly via JSZip. As soon as you close your browser tab, the browser’s garbage collector permanently wipes the allocated RAM.',
+          'Cloud-based utilities throttle performance on shared backend CPUs. By running PDF parsing and canvas rendering locally on your own device, PDFDaVinci keeps the user interface responsive while rendering high-resolution pages and packaging ZIP archives on the fly via JSZip. As soon as you close your browser tab, the browser clears the allocated memory.',
         ],
       },
     ],
@@ -160,7 +124,7 @@ export const SEO_PAGES: Record<'home' | 'jpg' | 'word' | 'text', PageSeoData> = 
       {
         question: 'Are my PDF files ever uploaded to a PDFDaVinci server?',
         answer:
-          'Never. PDFDaVinci runs 100% locally inside your web browser (Client-Side RAM Mode). Not a single byte of your PDF file is transmitted over the internet, stored in a database, or processed on an external server.',
+          'Never. Your files are processed in your browser and are never sent to our servers. You can check this yourself in the Network tab of your browser developer tools.',
       },
       {
         question: 'Is PDFDaVinci really 100% free with no hidden subscription charges?',
@@ -195,9 +159,9 @@ export const SEO_PAGES: Record<'home' | 'jpg' | 'word' | 'text', PageSeoData> = 
     breadcrumbLabel: 'PDF to JPG Converter',
     canonicalUrl: `${SITE_URL}/pdf-to-jpg/`,
     defaultFormat: 'jpg',
-    title: 'Convert PDF to JPG Online Free — 300 DPI & ZIP',
+    title: 'Convert PDF to JPG Online Free — HiDPI & ZIP',
     metaDescription:
-      'Convert PDF pages to high-resolution 300 DPI JPG images online for free. Download all pages as a ZIP archive or save single JPGs in local browser RAM.',
+      'Convert PDF pages to high-resolution JPG images online for free. Download all pages as a ZIP archive or save single JPGs locally in your browser.',
     keywords: [
       'convert pdf to jpg',
       'pdf to image high resolution',
@@ -313,7 +277,7 @@ export const SEO_PAGES: Record<'home' | 'jpg' | 'word' | 'text', PageSeoData> = 
       'Compatible with Microsoft Word, Google Docs & LibreOffice',
       'Reconstructs Natural Paragraphs & Page Section Breaks',
       'Optional High-Res Visual Page Snapshot Embedding',
-      '100% Private In-Browser Processing — No Email Required',
+      'Local Browser Processing — No Email Required',
     ],
     howToTitle: 'How to Convert a PDF into an Editable Word Document Online',
     howToSteps: [
@@ -349,12 +313,12 @@ export const SEO_PAGES: Record<'home' | 'jpg' | 'word' | 'text', PageSeoData> = 
         heading: 'Unmatched Confidentiality for Legal, Financial & Academic Documents',
         paragraphs: [
           'When converting an employment agreement, commercial proposal, resume, or academic thesis from PDF to Word, document confidentiality is non-negotiable. Because PDFDaVinci executes entirely inside your local browser memory, your intellectual property never touches an external server.',
-          'Under European Union GDPR Article 28, US HIPAA privacy standards, and corporate attorney-client privilege rules, uploading confidential documents to third-party cloud converters creates an external sub-processor custody chain. By performing X/Y glyph coordinate matrix sorting and Word document synthesis locally inside your browser’s Web Worker thread, PDFDaVinci guarantees 100% data residency on your own workstation.',
+          'Under European Union GDPR rules and corporate attorney-client privilege, sending confidential documents to third-party cloud converters creates an external sub-processor custody chain. By performing text coordinate sorting and Word document synthesis locally inside your browser, PDFDaVinci keeps your documents on your own workstation.',
         ],
         bullets: [
           'Coordinate Baseline Clustering: Joins individual PDF text tokens into natural, reflowable Word sentences without hard line breaks at the end of every visual line.',
           'Multi-Suite UTF-8 BOM Support: Preserves Cyrillic, Latin, Greek, Arabic, CJK, and technical symbols across Microsoft Word, Google Docs, Apple Pages, and LibreOffice Writer.',
-          'Hybrid Visual Snapshot Toggle: Embeds 300 DPI page renders directly inside the .doc file so signatures, stamps, and complex financial tables remain 100% intact.',
+          'Hybrid Visual Snapshot Toggle: Embeds high-resolution page renders directly inside the .doc file so signatures, stamps, and complex financial tables remain intact.',
         ],
       },
       {
@@ -522,20 +486,12 @@ export function generateJsonLdSchemas(pageData: PageSeoData) {
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      bestRating: '5',
-      worstRating: '1',
-      ratingCount: '2840',
-      reviewCount: '612',
-    },
     featureList: [
-      '100% Client-Side RAM PDF Processing',
+      'Browser-Local PDF Processing',
       'PDF to High-Resolution JPG & ZIP Archive',
-      'PDF to Editable Word (.doc) Export',
+      'PDF to Word (.doc) Export',
       'PDF to Plain Text (.txt) Extraction',
-      'Zero Server Uploads — Complete GDPR & HIPAA Privacy',
+      'Zero Server File Transfers',
     ],
     publisher: {
       '@type': 'Organization',

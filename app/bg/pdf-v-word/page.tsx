@@ -11,18 +11,11 @@ export const metadata: Metadata = {
     absolute: pageData.metaTitle,
   },
   description: pageData.metaDescription,
-  keywords: [
-    pageData.targetKeyword,
-    'pdf в word кирилица',
-    'конвертиране на пдф във ворд',
-    'безплатен pdf в doc',
-    'редактиране на pdf',
-  ],
   alternates: {
     canonical: `${SITE_URL}${pageData.urlPath}`,
     languages: {
       'bg-BG': `${SITE_URL}${pageData.urlPath}`,
-      'en-US': `${SITE_URL}/pages/convert-pdf-to-word/`,
+      'en-US': `${SITE_URL}/pdf-to-word/`,
     },
   },
   openGraph: {
@@ -34,7 +27,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: `${SITE_URL}/og-banner.svg`,
+        url: `${SITE_URL}/og-banner.png`,
         width: 1200,
         height: 630,
         alt: pageData.h1,
@@ -45,7 +38,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: pageData.metaTitle,
     description: pageData.metaDescription,
-    images: [`${SITE_URL}/og-banner.svg`],
+    images: [`${SITE_URL}/og-banner.png`],
   },
 };
 
@@ -74,13 +67,6 @@ export default function BgPdfVWordPage() {
       '@type': 'Offer',
       price: '0.00',
       priceCurrency: 'BGN',
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '198',
-      bestRating: '5',
-      worstRating: '1',
     },
     description: pageData.metaDescription,
   };

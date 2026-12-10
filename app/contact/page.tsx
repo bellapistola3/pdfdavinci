@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: `${SITE_URL}/og-banner.svg`,
+        url: `${SITE_URL}/og-banner.png`,
         width: 1200,
         height: 630,
         alt: `Contact Us | ${SITE_NAME}`,
@@ -103,7 +103,7 @@ export default function ContactPage() {
             team, we respond promptly to all inquiries through our dedicated domain mailboxes.
           </p>
 
-          {/* Direct Verified Mailbox Cards */}
+          {/* Direct Mailbox Cards */}
           <div className="my-10 grid grid-cols-1 gap-6 md:grid-cols-3">
             <div className="rounded-2xl border border-indigo-200 bg-indigo-50/40 p-6">
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
@@ -113,7 +113,7 @@ export default function ContactPage() {
                 1. Technical & User Support
               </h2>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                For questions about converting PDF to 300 DPI JPG (.ZIP), editable Word (.DOC), or
+                For questions about converting PDF to HiDPI JPG (.ZIP), Word (.DOC), or
                 UTF-8 Text (.TXT), browser compatibility, and feature requests:
               </p>
               <a

@@ -11,13 +11,10 @@ export const metadata: Metadata = {
     absolute: pageData.metaTitle,
   },
   description: pageData.metaDescription,
-  keywords: [
-    pageData.targetKeyword,
-    'merge pdf no registration',
-    'combine pdf in memory',
-    'free pdf merger client side',
-    'join pdf without signup',
-  ],
+  robots: {
+    index: false,
+    follow: false,
+  },
   alternates: {
     canonical: `${SITE_URL}${pageData.urlPath}`,
   },

@@ -55,7 +55,7 @@ export default function Header({ hasLoadedFile = false, onResetFile }: HeaderPro
                   </span>
                 </span>
                 <span className="hidden rounded-md border border-amber-400/40 bg-amber-400/15 px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-amber-300 sm:inline-block">
-                  PRO RAM
+                  LOCAL
                 </span>
               </div>
               <span className="text-[11px] font-semibold tracking-wider text-indigo-200/80">
@@ -91,7 +91,7 @@ export default function Header({ hasLoadedFile = false, onResetFile }: HeaderPro
         {/* Column 3 (Right): Security Badge + "Load Another PDF" Button */}
         <div className="flex items-center justify-end gap-3">
           <div
-            title="All files are processed 100% locally inside your browser RAM without any server uploads"
+            title="Your files are processed in your browser and are never sent to our servers."
             className="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-4 py-2 text-xs font-bold text-emerald-300 shadow-sm backdrop-blur-sm"
           >
             <span className="relative flex h-2.5 w-2.5">
@@ -99,8 +99,8 @@ export default function Header({ hasLoadedFile = false, onResetFile }: HeaderPro
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
             </span>
             <ShieldCheck className="h-4 w-4 text-emerald-400" />
-            <span className="hidden sm:inline">100% Local RAM Mode</span>
-            <span className="sm:hidden">Local RAM</span>
+            <span className="hidden sm:inline">Browser-Local</span>
+            <span className="sm:hidden">Local</span>
           </div>
 
           {/* Language Switcher */}

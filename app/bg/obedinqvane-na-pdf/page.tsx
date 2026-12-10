@@ -11,13 +11,10 @@ export const metadata: Metadata = {
     absolute: pageData.metaTitle,
   },
   description: pageData.metaDescription,
-  keywords: [
-    pageData.targetKeyword,
-    'сливане на pdf файлове онлайн',
-    'обединяване на документи без регистрация',
-    'събиране на пдф файлове в един',
-    'безплатно сливане на пдф',
-  ],
+  robots: {
+    index: false,
+    follow: false,
+  },
   alternates: {
     canonical: `${SITE_URL}${pageData.urlPath}`,
     languages: {
@@ -74,13 +71,6 @@ export default function BgObedinqvaneNaPdfPage() {
       '@type': 'Offer',
       price: '0.00',
       priceCurrency: 'BGN',
-    },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '194',
-      bestRating: '5',
-      worstRating: '1',
     },
     description: pageData.metaDescription,
   };

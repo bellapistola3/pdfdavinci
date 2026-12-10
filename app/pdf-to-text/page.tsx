@@ -8,7 +8,6 @@ const pageData = SEO_PAGES.text;
 export const metadata: Metadata = {
   title: pageData.title,
   description: pageData.metaDescription,
-  keywords: pageData.keywords,
   alternates: {
     canonical: pageData.canonicalUrl,
   },
@@ -21,7 +20,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: `${SITE_URL}/og-banner.svg`,
+        url: `${SITE_URL}/og-banner.png`,
         width: 1200,
         height: 630,
         alt: pageData.title,
@@ -32,7 +31,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: pageData.title,
     description: pageData.metaDescription,
-    images: [`${SITE_URL}/og-banner.svg`],
+    images: [`${SITE_URL}/og-banner.png`],
   },
 };
 

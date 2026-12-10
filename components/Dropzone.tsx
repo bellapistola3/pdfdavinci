@@ -81,12 +81,12 @@ export default function Dropzone({ onFileSelected, isProcessing = false }: Dropz
           <div className="flex items-center gap-2.5">
             <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
             <span className="text-xs font-extrabold uppercase tracking-wider text-slate-700">
-              Instant Local RAM PDF Studio
+              Instant Browser PDF Studio
             </span>
           </div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600">
+          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700">
             <Zap className="h-3.5 w-3.5 text-amber-500" />
-            <span>Zero Cloud Wait • Magic-Byte Verified • Unlimited Pages</span>
+            <span>No Server Wait • File-Header Verified • Unlimited Pages</span>
           </span>
         </div>
 
