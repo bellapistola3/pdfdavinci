@@ -59,7 +59,7 @@ export const TOOL_REGISTRY: ToolRegistryEntry[] = [
   {
     id: 'merge-pdf',
     category: 'organize',
-    status: 'planned',
+    status: 'ready',
     slugs: { en: 'merge-pdf', bg: 'obedinyavane-na-pdf' },
     legacyRedirects: ['/pages/merge-pdf-online/', '/merge-pdf/', '/bg/obedinqvane-na-pdf/'],
     relatedIds: ['split-pdf', 'rotate-pdf'],
@@ -68,7 +68,7 @@ export const TOOL_REGISTRY: ToolRegistryEntry[] = [
   {
     id: 'split-pdf',
     category: 'organize',
-    status: 'planned',
+    status: 'ready',
     slugs: { en: 'split-pdf', bg: 'razdelyane-na-pdf' },
     legacyRedirects: ['/pages/split-pdf-online/'],
     relatedIds: ['merge-pdf', 'pdf-to-jpg'],
@@ -77,7 +77,7 @@ export const TOOL_REGISTRY: ToolRegistryEntry[] = [
   {
     id: 'compress-pdf',
     category: 'optimize',
-    status: 'planned',
+    status: 'ready',
     slugs: { en: 'compress-pdf', bg: 'kompresirane-na-pdf' },
     legacyRedirects: ['/pages/compress-pdf-online/', '/compress-pdf/', '/bg/namalqne-na-razmer-na-pdf/'],
     relatedIds: ['merge-pdf', 'pdf-to-jpg'],
@@ -86,7 +86,7 @@ export const TOOL_REGISTRY: ToolRegistryEntry[] = [
   {
     id: 'rotate-pdf',
     category: 'organize',
-    status: 'planned',
+    status: 'ready',
     slugs: { en: 'rotate-pdf', bg: 'zavartane-na-pdf' },
     legacyRedirects: [],
     relatedIds: ['merge-pdf', 'split-pdf'],
@@ -95,7 +95,7 @@ export const TOOL_REGISTRY: ToolRegistryEntry[] = [
   {
     id: 'jpg-to-pdf',
     category: 'convert_to_pdf',
-    status: 'planned',
+    status: 'ready',
     slugs: { en: 'jpg-to-pdf', bg: 'jpg-v-pdf' },
     legacyRedirects: [],
     relatedIds: ['pdf-to-jpg', 'compress-pdf'],
@@ -104,7 +104,7 @@ export const TOOL_REGISTRY: ToolRegistryEntry[] = [
   {
     id: 'unlock-pdf',
     category: 'security',
-    status: 'planned',
+    status: 'ready',
     slugs: { en: 'unlock-pdf', bg: 'otklyuchvane-na-pdf' },
     legacyRedirects: ['/pages/unlock-pdf-online/'],
     relatedIds: ['pdf-to-word', 'pdf-to-text'],

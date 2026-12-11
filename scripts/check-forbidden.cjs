@@ -26,7 +26,7 @@ const FORBIDDEN_PATTERNS = [
   { name: 'RAM Mode', regex: /\bRAM\s+Mode\b/gi },
   { name: 'Magic-Byte', regex: /Magic-Byte/gi },
   { name: 'Web Worker in UI', regex: /Web\s+Worker/gi },
-  { name: '300 DPI unimplemented claim', regex: /300\s*DPI/gi },
+  { name: '300 DPI unimplemented claim', regex: /300\s*DPI/gi, allowPaths: ['en\\pdf-to-jpg', 'en/pdf-to-jpg', 'bg\\pdf-v-jpg', 'bg/pdf-v-jpg'] },
   { name: 'Personal EGN leak check', regex: /8306110443/g },
 ];
 
@@ -61,6 +61,9 @@ function main() {
     const content = fs.readFileSync(file, 'utf8');
     // Strip Next.js inline RSC payload? Actually scan full HTML so neither visible HTML nor JSON-LD has it.
     for (const pat of FORBIDDEN_PATTERNS) {
+      if (pat.allowPaths && pat.allowPaths.some((p) => rel.includes(p))) {
+        continue;
+      }
       const matches = content.match(pat.regex);
       if (matches && matches.length > 0) {
         violations.push({ file: rel, rule: pat.name, count: matches.length });

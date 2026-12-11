@@ -1,5 +1,9 @@
 'use client';
 
+import { reconstructTextLinesFromItems, type PdfTextItemLike } from './engines/pdfToText';
+import { computeSafeDpiScale, type SupportedDpi, type ImageExportFormat } from './engines/pdfToImages';
+import { parsePageRanges } from './engines/validators';
+
 export interface RenderedPage {
   pageNumber: number;
   dataUrl: string;
@@ -107,62 +111,19 @@ async function extractStructuredPageText(page: any): Promise<string> {
     includeMarkedContent: true,
     disableCombineTextItems: false,
   });
-  const items = textContent.items as Array<{
-    str?: string;
-    transform?: number[];
-    hasEOL?: boolean;
-  }>;
-
-  if (!items || items.length === 0) {
-    return '';
-  }
-
-  const lines: string[] = [];
-  let currentLine = '';
-  let lastY: number | null = null;
-
-  for (const item of items) {
-    const str = item.str ?? '';
-    const y = item.transform ? Math.round(item.transform[5]) : null;
-
-    if (lastY !== null && y !== null && Math.abs(y - lastY) > 6) {
-      if (currentLine.trim().length > 0) {
-        lines.push(currentLine.trim());
-      }
-      currentLine = str;
-    } else {
-      if (currentLine.length > 0 && !currentLine.endsWith(' ') && !str.startsWith(' ')) {
-        currentLine += ' ';
-      }
-      currentLine += str;
-    }
-
-    if (item.hasEOL) {
-      if (currentLine.trim().length > 0) {
-        lines.push(currentLine.trim());
-      }
-      currentLine = '';
-      lastY = null;
-    } else {
-      lastY = y;
-    }
-  }
-
-  if (currentLine.trim().length > 0) {
-    lines.push(currentLine.trim());
-  }
-
-  return lines.join('\n');
+  const items = textContent.items as PdfTextItemLike[];
+  return reconstructTextLinesFromItems(items);
 }
 
 /**
- * Processes all pages of the PDF document locally in RAM via HTML5 Canvas + Text Extraction
+ * Processes selected pages of the PDF document locally in the browser via HTML5 Canvas + Text Extraction.
  */
 export async function processPdfInRam(
   file: File,
-  scale: number = 2.0,
+  scaleOrDpi: number = 2.0,
   jpegQuality: number = 0.92,
-  onProgress?: (progress: ProcessingProgress) => void
+  onProgress?: (progress: ProcessingProgress) => void,
+  options?: { dpi?: SupportedDpi; format?: ImageExportFormat; pageRange?: string }
 ): Promise<{
   meta: PdfDocumentMeta;
   pages: RenderedPage[];
@@ -170,23 +131,32 @@ export async function processPdfInRam(
 }> {
   const pdfDoc = await loadPdfFromRam(file);
   const totalPages = pdfDoc.numPages;
+  const pageNumbers = options?.pageRange
+    ? parsePageRanges(options.pageRange, totalPages)
+    : Array.from({ length: totalPages }, (_, i) => i + 1);
   const renderedPages: RenderedPage[] = [];
+  const mimeType = options?.format === 'png' ? 'image/png' : 'image/jpeg';
 
-  for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
+  for (let idx = 0; idx < pageNumbers.length; idx++) {
+    const pageNum = pageNumbers[idx];
     if (onProgress) {
       onProgress({
-        currentPage: pageNum,
-        totalPages,
-        percentage: Math.round(((pageNum - 1) / totalPages) * 100),
+        currentPage: idx + 1,
+        totalPages: pageNumbers.length,
+        percentage: Math.round((idx / pageNumbers.length) * 100),
         statusText: `Rendering page ${pageNum} of ${totalPages} in your browser...`,
       });
     }
 
     const page = await pdfDoc.getPage(pageNum);
-    const viewport = page.getViewport({ scale });
+    const baseViewport = page.getViewport({ scale: 1.0 });
+    const effectiveScale = options?.dpi
+      ? computeSafeDpiScale(baseViewport.width, baseViewport.height, options.dpi).scale
+      : scaleOrDpi;
+    const viewport = page.getViewport({ scale: effectiveScale });
 
     const canvas = document.createElement('canvas');
-    const context = canvas.getContext('2d', { alpha: false });
+    const context = canvas.getContext('2d', { alpha: mimeType === 'image/png' });
 
     if (!context) {
       throw new Error('Browser could not initialize 2D Canvas context.');
@@ -195,16 +165,20 @@ export async function processPdfInRam(
     canvas.width = Math.floor(viewport.width);
     canvas.height = Math.floor(viewport.height);
 
-    // Pure white background for clean JPEG export
-    context.fillStyle = '#FFFFFF';
-    context.fillRect(0, 0, canvas.width, canvas.height);
+    if (mimeType === 'image/jpeg') {
+      context.fillStyle = '#FFFFFF';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+    }
 
     await page.render({
       canvasContext: context,
       viewport,
     }).promise;
 
-    const dataUrl = canvas.toDataURL('image/jpeg', jpegQuality);
+    const dataUrl =
+      mimeType === 'image/png'
+        ? canvas.toDataURL('image/png')
+        : canvas.toDataURL('image/jpeg', jpegQuality);
     const pageText = await extractStructuredPageText(page);
 
     renderedPages.push({

@@ -15,43 +15,48 @@
   },
   "home": {
     "metaTitle": "PDFDaVinci — Free Browser-Based PDF Tools",
-    "metaDescription": "Free PDF tools that process files directly in your browser. Convert PDF to JPG, Word, or Text without sending files to our servers.",
+    "metaDescription": "Free PDF tools that process files directly in your browser. Merge, split, compress, rotate, or convert PDF to JPG, Word, or Text without sending files to our servers.",
     "h1": "All PDF tools. Free. Your files never leave your device.",
-    "subtitle": "Convert PDFs to JPG, Word, or plain text directly inside your browser. No sign-up, no server file transfers.",
-    "searchPlaceholder": "Search PDF tools (e.g. Word, JPG, Text)...",
+    "subtitle": "Merge, split, compress, rotate, unlock, or convert PDFs directly inside your browser. No sign-up, no server file transfers.",
+    "searchPlaceholder": "Search PDF tools (e.g. Merge, Compress, Word, JPG)...",
     "trustStrip": "No sign-up · Free · Files stay on your device",
     "howItWorksTitle": "How it works",
-    "step1Title": "1. Select your PDF",
-    "step1Desc": "Choose a file from your device or drag it into the workspace.",
+    "step1Title": "1. Select your file",
+    "step1Desc": "Choose one or more files from your device or drag them into the workspace.",
     "step2Title": "2. Process in your browser",
-    "step2Desc": "Your device renders pages or extracts text locally without sending files to a server.",
+    "step2Desc": "Your device processes pages locally without sending files to a server.",
     "step3Title": "3. Download your result",
-    "step3Desc": "Save your converted file immediately with no account required."
+    "step3Desc": "Save your output file immediately with no account required."
   },
   "dropzone": {
     "selectButton": "Select PDF File",
-    "dragHint": "or drag and drop a PDF file here",
+    "selectMultipleButton": "Select PDF Files",
+    "selectImagesButton": "Select JPG / PNG Images",
+    "dragHint": "or drag and drop files here",
     "privacyNote": "Your files are processed in your browser and are never sent to our servers. You can check this yourself in the Network tab.",
-    "processing": "Processing file in your browser...",
-    "cancel": "Cancel",
-    "invalidType": "Please select a valid PDF document (.pdf)."
+    "processing": "Processing in your browser...",
+    "cancel": "Start Over",
+    "invalidType": "Please select a valid file for this tool.",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "remove": "Remove"
   },
   "tools": {
     "pdf-to-jpg": {
       "name": "PDF to JPG",
-      "shortDesc": "Convert PDF pages into high-resolution JPG images or a ZIP archive.",
-      "metaTitle": "PDF to JPG – Free, No Server Transfers | PDFDaVinci",
-      "metaDescription": "Convert PDF pages to high-resolution JPG images locally in your browser. Download single images or a ZIP archive with no sign-up.",
+      "shortDesc": "Convert PDF pages into high-resolution JPG or PNG images or a ZIP archive.",
+      "metaTitle": "PDF to JPG – Free, 300 DPI, No Server Transfers | PDFDaVinci",
+      "metaDescription": "Convert PDF pages to 72, 150, or 300 DPI JPG or PNG images locally in your browser. Download single images or a ZIP archive with no sign-up.",
       "h1": "Convert PDF to JPG",
-      "cta": "Convert to JPG"
+      "cta": "Convert to JPG / PNG"
     },
     "pdf-to-word": {
       "name": "PDF to Word",
-      "shortDesc": "Convert PDF documents into editable Word (.doc) files in your browser.",
-      "metaTitle": "PDF to Word – Free, No Server Transfers | PDFDaVinci",
-      "metaDescription": "Convert PDF files to editable Word documents directly in your browser without sending confidential files to external servers.",
+      "shortDesc": "Convert PDF documents into true editable .docx files in your browser.",
+      "metaTitle": "PDF to Word (.docx) – Free, No Server Transfers | PDFDaVinci",
+      "metaDescription": "Convert PDF files to editable .docx Word documents directly in your browser without sending confidential files to external servers.",
       "h1": "Convert PDF to Word",
-      "cta": "Convert to Word"
+      "cta": "Download .DOCX"
     },
     "pdf-to-text": {
       "name": "PDF to Text",
@@ -59,7 +64,55 @@
       "metaTitle": "PDF to Text – Free, No Server Transfers | PDFDaVinci",
       "metaDescription": "Extract clean UTF-8 text from PDF files locally in your browser. Edit, copy, or download as .txt with zero sign-up.",
       "h1": "Extract Text from PDF",
-      "cta": "Extract Text"
+      "cta": "Copy / Download .TXT"
+    },
+    "merge-pdf": {
+      "name": "Merge PDF",
+      "shortDesc": "Combine multiple PDF files in your chosen order directly in your browser.",
+      "metaTitle": "Merge PDF Files – Free, No Server Transfers | PDFDaVinci",
+      "metaDescription": "Combine multiple PDF documents in any order locally in your browser. No sign-up, no file limits, and zero server transfers.",
+      "h1": "Merge PDF Files",
+      "cta": "Merge PDFs"
+    },
+    "split-pdf": {
+      "name": "Split PDF",
+      "shortDesc": "Extract page ranges, split every N pages, or export all pages as a ZIP.",
+      "metaTitle": "Split PDF – Extract Pages Free in Browser | PDFDaVinci",
+      "metaDescription": "Split PDF files by page ranges or extract every page into separate PDFs locally in your browser without sending files to a server.",
+      "h1": "Split PDF",
+      "cta": "Split & Download"
+    },
+    "compress-pdf": {
+      "name": "Compress PDF",
+      "shortDesc": "Reduce PDF file size locally with Light, Recommended, or Strong compression.",
+      "metaTitle": "Compress PDF – Reduce Size Free in Browser | PDFDaVinci",
+      "metaDescription": "Shrink PDF file sizes locally in your browser with Light, Recommended, or Strong compression levels and zero server transfers.",
+      "h1": "Compress PDF",
+      "cta": "Compress PDF"
+    },
+    "rotate-pdf": {
+      "name": "Rotate PDF",
+      "shortDesc": "Rotate all PDF pages by 90°, 180°, or 270° cleanly in your browser.",
+      "metaTitle": "Rotate PDF Pages – Free, No Server Transfers | PDFDaVinci",
+      "metaDescription": "Rotate PDF pages 90, 180, or 270 degrees directly in your browser without uploading files to external servers.",
+      "h1": "Rotate PDF",
+      "cta": "Rotate & Download"
+    },
+    "jpg-to-pdf": {
+      "name": "JPG to PDF",
+      "shortDesc": "Turn JPG and PNG images into a clean A4, Letter, or Fit PDF document.",
+      "metaTitle": "JPG to PDF – Convert Images Free in Browser | PDFDaVinci",
+      "metaDescription": "Convert JPG and PNG images into a multi-page PDF locally in your browser. Choose page size and orientation with zero server transfers.",
+      "h1": "Convert JPG to PDF",
+      "cta": "Create PDF"
+    },
+    "unlock-pdf": {
+      "name": "Unlock PDF",
+      "shortDesc": "Remove printing/copying restrictions from PDFs you own or unlock with your password.",
+      "metaTitle": "Unlock PDF – Remove Restrictions Free in Browser | PDFDaVinci",
+      "metaDescription": "Remove PDF permission restrictions locally in your browser for documents you own. No password cracking and zero server transfers.",
+      "h1": "Unlock PDF",
+      "cta": "Unlock PDF"
     }
   },
   "categories": {
