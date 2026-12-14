@@ -2088,6 +2088,1214 @@ const ARTICLES: Record<string, Record<SupportedLang, ToolArticle>> = {
         }
       ]
     }
+  },
+  "add-page-numbers": {
+    "en": {
+      "intro": [
+        "Add page numbers draws a number on every page of one PDF. English pages default to “Page 1 of N”. Bulgarian pages default to “Страница 1 от N”. You can switch the style before you run it. The site does not add its own name.",
+        "Cyrillic needs a font the PDF did not already have. The page loads Liberation Sans from this site, subsets the characters you use, and embeds that subset. A unit test builds “Страница 1 от 2” and reads those words back with PDF.js."
+      ],
+      "steps": [
+        {
+          "name": "Select one PDF",
+          "text": "The page reads the file and will number every page."
+        },
+        {
+          "name": "Pick a style",
+          "text": "English pages start on “Page 1 of N”. Bulgarian pages start on “Страница 1 от N”. You can switch."
+        },
+        {
+          "name": "Download",
+          "text": "The new file keeps the same page count. The numbers are drawn in a font that includes Cyrillic."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "What you get",
+          "paragraphs": [
+            "The browser test opens the five-page fixture, downloads, and checks the page count and the number text. English expects “Page 1 of”. Bulgarian expects “Страница 1 от”. Both viewports, 1440 and 390, run the same check.",
+            "Numbers already painted into the page art stay. This tool does not find and erase them. If a footer already says “1”, you may see two numbers. Crop or a redesign of the source is the way to clear the old one."
+          ]
+        },
+        {
+          "heading": "What we checked",
+          "paragraphs": [
+            "The original text layer stays selectable. This is not the grayscale tool and not strong compression. A password-protected file is refused until you unlock it.",
+            "Position is the bottom centre. There is no drag handle for a custom corner on this page. That keeps the control simple and the same on a phone."
+          ]
+        },
+        {
+          "heading": "Limits",
+          "paragraphs": [
+            "Above about 200 MB the tab may struggle because the whole file is rewritten in memory. Extract the range you need first if the document is huge.",
+            "After download you can continue with compress or merge. The numbered file stays in memory for that hop only."
+          ]
+        },
+        {
+          "heading": "On a phone",
+          "paragraphs": [
+            "The style menu is a normal select. Changing it does not upload anything. Download and look at the last page as well as the first: “of N” should match the page count you started with. On a phone the controls sit under the file and the main button stays in the bottom bar after you choose a file. The original in your folder is not replaced. Nothing from the document is sent to a server while this runs."
+          ]
+        },
+        {
+          "heading": "Using it carefully",
+          "paragraphs": [
+            "After you download, jump to the last page and read the number there. It should agree with the page count of the file you started with, unless you changed the style to a bare 1, 2, 3. A number that was already printed in the footer is still there, so two numbers on one page means the source already had one. The new number is selectable text in Liberation Sans. If a Cyrillic phrase shows boxes instead of letters, the font failed to load from this site and you should reload and try once more before you send the file. The original PDF in your folder is unchanged. Read the result before you send it. The original file in your folder is not replaced. If the tab runs out of memory, start again with a smaller piece of the document."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does “Страница 1 от N” actually use Cyrillic?",
+          "a": "Yes. The font is Liberation Sans, embedded and subset. A unit test reads “Страница 1 от 2” back out of the PDF."
+        },
+        {
+          "q": "Can I start at a number other than 1?",
+          "a": "The engine accepts a start number. This page uses 1 so the visible label matches the page."
+        },
+        {
+          "q": "Will existing numbers be removed?",
+          "a": "No. New numbers are drawn on top. If the page already has a number painted into the art, you will see both."
+        },
+        {
+          "q": "Is the text still selectable?",
+          "a": "Yes, including the new numbers. Pages are not redrawn as pictures."
+        },
+        {
+          "q": "Where do the numbers sit?",
+          "a": "Bottom centre, clear of the very edge, so a printer margin is less likely to clip them."
+        },
+        {
+          "q": "What does the browser test check?",
+          "a": "Five pages remain, and the text of the file contains “Page 1 of” in English or “Страница 1 от” in Bulgarian."
+        }
+      ]
+    },
+    "bg": {
+      "intro": [
+        "Номерирането рисува номер на всяка страница на един PDF. Българските страници тръгват от „Страница 1 от N“. Английските тръгват от „Page 1 of N“. Можеш да смениш вида, преди да пуснеш. Сайтът не слага свое име.",
+        "Кирилицата иска шрифт, който PDF не е имал. Страницата зарежда Liberation Sans от този сайт, взима само нужните знаци и ги вгражда. Единичен тест прави „Страница 1 от 2“ и чете тези думи обратно с PDF.js."
+      ],
+      "steps": [
+        {
+          "name": "Избери един PDF",
+          "text": "Страницата чете файла и номерира всяка страница."
+        },
+        {
+          "name": "Избери вид",
+          "text": "Българските страници тръгват от „Страница 1 от N“. Английските тръгват от „Page 1 of N“. Можеш да смениш."
+        },
+        {
+          "name": "Изтегли",
+          "text": "Новият файл пази същия брой страници. Номерата се рисуват с шрифт, който включва кирилица."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Какво получаваш",
+          "paragraphs": [
+            "Браузърният тест отваря файла с пет страници, сваля и проверява броя и текста на номера. Английският очаква „Page 1 of“. Българският очаква „Страница 1 от“. И двата прозореца, 1440 и 390, пускат същата проверка.",
+            "Номера, които вече са нарисувани в страницата, остават. Този инструмент не ги търси и не ги трие. Ако долу вече пише „1“, може да видиш два номера. Изрязване или нов източник маха стария."
+          ]
+        },
+        {
+          "heading": "Какво проверихме",
+          "paragraphs": [
+            "Оригиналният текстов слой остава избираем. Това не е сивият инструмент и не е силната компресия. Файл с парола се отказва, докато не го отключиш.",
+            "Мястото е долу в средата. Няма влачене към произволен ъгъл на тази страница. Така контролът е прост и еднакъв на телефон."
+          ]
+        },
+        {
+          "heading": "Граници",
+          "paragraphs": [
+            "Над около 200 MB разделът може да се затрудни, защото целият файл се презаписва в паметта. Ако документът е огромен, първо извлечи диапазона.",
+            "След сваляне можеш да продължиш с компресиране или обединяване. Номерираният файл остава в паметта само за тази стъпка."
+          ]
+        },
+        {
+          "heading": "На практика",
+          "paragraphs": [
+            "Менюто за вида е обикновен избор. Смяната му не праща нищо. Изтегли и виж последната страница, не само първата: „от N“ трябва да съвпада с броя, от който тръгна. На телефона контролите са под файла, а основният бутон стои в лентата отдолу, след като избереш файл. Оригиналът в папката не се подменя. Докато това работи, от документа не се праща нищо към сървър."
+          ]
+        },
+        {
+          "heading": "Как да го ползваш внимателно",
+          "paragraphs": [
+            "След като свалиш, мини на последната страница и прочети номера там. Той трябва да съвпада с броя страници на файла, от който тръгна, освен ако си сменил вида на голо 1, 2, 3. Номер, който вече е бил отпечатан в долния край, си остава, затова два номера на една страница значат, че източникът вече е имал един. Новият номер е избираем текст с Liberation Sans. Ако кирилският израз се вижда като кутии вместо букви, шрифтът не се е заредил от този сайт и презареди, преди да пратиш файла. Оригиналният PDF в папката е непроменен. Няма сървър, който пази номерата, които си избрал. Прочети резултата, преди да го пратиш. Оригиналът в папката не се подменя. Ако разделът остане без памет, започни пак с по-малка част от документа."
+          ]
+        },
+        {
+          "heading": "Още една проверка",
+          "paragraphs": [
+            "Ако на последната страница номерът не съвпада с броя, не пращай файла. Върни се и пусни инструмента пак от оригинала, без да номерираш вече номерирано копие."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "„Страница 1 от N“ наистина ли е на кирилица?",
+          "a": "Да. Шрифтът е Liberation Sans, вграден и съкратен. Единичен тест чете „Страница 1 от 2“ обратно от PDF."
+        },
+        {
+          "q": "Мога ли да започна от число различно от 1?",
+          "a": "Двигателят приема начално число. Тази страница ползва 1, за да съвпада надписът със страницата."
+        },
+        {
+          "q": "Стари номера махат ли се?",
+          "a": "Не. Новите се рисуват отгоре. Ако номерът вече е част от рисунката, ще видиш и двата."
+        },
+        {
+          "q": "Текстът остава ли избираем?",
+          "a": "Да, включително новите номера. Страниците не се прерисуват като картинки."
+        },
+        {
+          "q": "Къде стоят номерата?",
+          "a": "Долу в средата, малко навътре от ръба, за да не ги среже печатът."
+        },
+        {
+          "q": "Какво проверява браузърният тест?",
+          "a": "Остават пет страници и текстът съдържа „Page 1 of“ на английски или „Страница 1 от“ на български."
+        }
+      ]
+    }
+  },
+  "add-watermark": {
+    "en": {
+      "intro": [
+        "The watermark tool draws words you type across every page. The words are yours. This site does not stamp “PDFDaVinci” or any other credit onto the file.",
+        "The stamp is light and diagonal so a reader can still see the page. It is not a black box and it is not redaction. If you need text gone, this is the wrong tool."
+      ],
+      "steps": [
+        {
+          "name": "Select one PDF",
+          "text": "The file is checked before any words are drawn."
+        },
+        {
+          "name": "Type your own words",
+          "text": "The box starts empty. The site does not invent a mark and does not add its name."
+        },
+        {
+          "name": "Download",
+          "text": "The same words are drawn across every page, lightly, on a diagonal."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "What you get",
+          "paragraphs": [
+            "Cyrillic works because the same embedded font used for page numbers is used here. Type „ЧЕРНОВА“ if that is the word you want. Latin “DRAFT” is what the automated test types.",
+            "The browser test fills DRAFT, downloads the five-page fixture, and reads the PDF text back. DRAFT must be there, and the page count must stay 5. English and Bulgarian, desktop and 390 pixels."
+          ]
+        },
+        {
+          "heading": "What we checked",
+          "paragraphs": [
+            "An empty box is an error, not a silent skip. You have to decide the words. Eighty characters is the cap.",
+            "Existing page content stays selectable underneath. A password-protected file is refused until you unlock it."
+          ]
+        },
+        {
+          "heading": "Limits",
+          "paragraphs": [
+            "The stamp is centred and rotated. There is no drag placement on this page. That keeps one clear action.",
+            "Large files are rewritten in memory. Above about 200 MB you are warned. The original file on disk is not changed."
+          ]
+        },
+        {
+          "heading": "On a phone",
+          "paragraphs": [
+            "Type the shortest word that still says what you mean. A long sentence at a large size runs off the page even though the tool will accept up to 80 characters. Look at one middle page of the download, not only the first. On a phone the controls sit under the file and the main button stays in the bottom bar after you choose a file. The original in your folder is not replaced. Nothing from the document is sent to a server while this runs."
+          ]
+        },
+        {
+          "heading": "Using it carefully",
+          "paragraphs": [
+            "A watermark here is words, not a logo file. There is no upload of a picture stamp. The words sit on a diagonal at a light opacity so the page can still be read. If you needed the words to hide a paragraph, this tool will disappoint you on purpose: the paragraph is still selectable underneath. Type a short word, download, and look at a middle page in a normal reader. Eighty characters is the maximum so a sentence does not run off the edge. Cyrillic is drawn with the same embedded font as page numbers. The site name is not added for you. Read the result before you send it. The original file in your folder is not replaced. If the tab runs out of memory, start again with a smaller piece of the document."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does the site add its own watermark?",
+          "a": "No. If you leave the box empty, the tool stops and asks you to type something."
+        },
+        {
+          "q": "Can I set the opacity?",
+          "a": "The page uses a light opacity so the page underneath stays readable. It is not a slider."
+        },
+        {
+          "q": "Is the text selectable?",
+          "a": "Yes. The words are real PDF text, including Cyrillic if you type it. The font is Liberation Sans."
+        },
+        {
+          "q": "What does the test type?",
+          "a": "The browser test types DRAFT, downloads, and expects that word in the PDF text. The page count stays 5."
+        },
+        {
+          "q": "Will this hide secrets?",
+          "a": "No. A light stamp does not redact. Text underneath is still there."
+        },
+        {
+          "q": "How long can the words be?",
+          "a": "Up to 80 characters. Longer text is refused so it does not run off the page."
+        }
+      ]
+    },
+    "bg": {
+      "intro": [
+        "Водният знак рисува думите, които напишеш, върху всяка страница. Думите са твои. Този сайт не печата „PDFDaVinci“ или друг кредит във файла.",
+        "Печатът е лек и по диагонал, за да се вижда страницата. Не е черно каре и не е заличаване. Ако текстът трябва да изчезне, това не е инструментът."
+      ],
+      "steps": [
+        {
+          "name": "Избери един PDF",
+          "text": "Файлът се проверява, преди да се нарисуват думи."
+        },
+        {
+          "name": "Напиши своите думи",
+          "text": "Полето тръгва празно. Сайтът не измисля знак и не слага името си."
+        },
+        {
+          "name": "Изтегли",
+          "text": "Същите думи се рисуват на всяка страница, леко, по диагонал."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Какво получаваш",
+          "paragraphs": [
+            "Кирилицата работи, защото се ползва същият вграден шрифт като при номерата. Напиши „ЧЕРНОВА“, ако това е думата. Автоматичният тест пише латинското DRAFT.",
+            "Браузърният тест попълва DRAFT, сваля файла с пет страници и чете текста обратно. DRAFT трябва да е там, а броят страници да остане 5. Английски и български, бюро и 390 пиксела."
+          ]
+        },
+        {
+          "heading": "Какво проверихме",
+          "paragraphs": [
+            "Празно поле е грешка, не тихо прескачане. Ти решаваш думите. Таванът е осемдесет знака.",
+            "Съдържанието отдолу остава избираемо. Файл с парола се отказва, докато не го отключиш."
+          ]
+        },
+        {
+          "heading": "Граници",
+          "paragraphs": [
+            "Печатът е в средата и е завъртян. На тази страница няма влачене до произволно място. Така действието е едно.",
+            "Големите файлове се презаписват в паметта. Над около 200 MB има предупреждение. Оригиналът на диска не се променя."
+          ]
+        },
+        {
+          "heading": "На практика",
+          "paragraphs": [
+            "Напиши най-кратката дума, която пак казва какво искаш. Дълго изречение с едър размер излиза от страницата, макар инструментът да приема до 80 знака. Виж една средна страница на сваленото, не само първата. На телефона контролите са под файла, а основният бутон стои в лентата отдолу, след като избереш файл. Оригиналът в папката не се подменя. Докато това работи, от документа не се праща нищо към сървър."
+          ]
+        },
+        {
+          "heading": "Как да го ползваш внимателно",
+          "paragraphs": [
+            "Водният знак тук са думи, не файл с лого. Няма избиране на картинка за печат. Думите стоят по диагонал с лека плътност, за да се чете страницата. Ако си искал думите да скрият абзац, този инструмент нарочно ще те разочарова: абзацът отдолу пак се избира. Напиши къса дума, изтегли и виж средна страница в обикновен четец. Осемдесет знака е таванът, за да не излезе изречение от ръба. Кирилицата се рисува със същия вграден шрифт като номерата. Името на сайта не се добавя вместо теб. Оригиналът в папката си остава. Прочети резултата, преди да го пратиш. Оригиналът в папката не се подменя. Ако разделът остане без памет, започни пак с по-малка част от документа."
+          ]
+        },
+        {
+          "heading": "Още една проверка",
+          "paragraphs": [
+            "Думите трябва да се четат върху съдържанието, не да го закриват. Ако печатът е твърде силен за вкуса ти, това е границата на тази страница: няма плъзгач. Напиши по-къса дума или се откажи. Кирилицата се вгражда с шрифта на сайта. Празно поле не пуска мълчалив файл без знак. Оригиналът без печат остава в папката, докато сам не го изтриеш. Прегледай поне една средна страница, не само корицата, защото всяка страница получава същите думи. Ако думите липсват на сваленото, пусни пак от оригинала и не презаписвай грешното копие отгоре. Не пращай файл, който не си отворил. Провери още веднъж."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Сайтът слага ли свой воден знак?",
+          "a": "Не. Ако оставиш полето празно, инструментът спира и иска да напишеш нещо."
+        },
+        {
+          "q": "Мога ли да задам плътност?",
+          "a": "Страницата ползва лека плътност, за да се чете страницата отдолу. Няма плъзгач."
+        },
+        {
+          "q": "Текстът избираем ли е?",
+          "a": "Да. Думите са истински PDF текст, включително кирилица, ако я напишеш. Шрифтът е Liberation Sans."
+        },
+        {
+          "q": "Какво пише тестът?",
+          "a": "Браузърният тест пише DRAFT, сваля и очаква тази дума в текста на PDF. Броят страници остава 5."
+        },
+        {
+          "q": "Това скрива ли тайни?",
+          "a": "Не. Лек печат не заличава. Текстът отдолу си остава."
+        },
+        {
+          "q": "Колко дълъг може да е текстът?",
+          "a": "До 80 знака. По-дълъг текст се отказва, за да не излезе от страницата."
+        }
+      ]
+    }
+  },
+  "sign-pdf": {
+    "en": {
+      "intro": [
+        "Sign PDF places a typed name on the last page, over a short line. The label on the page says this is a visual signature, not a qualified electronic signature. Do not use it where a law requires a QES.",
+        "The name is real text in Liberation Sans, so a Cyrillic name is drawn as Cyrillic, not as missing boxes. The automated test uses the Latin name “A. Petrova” and reads it back from the file."
+      ],
+      "steps": [
+        {
+          "name": "Select a PDF you may mark",
+          "text": "This draws a name. It does not create a qualified electronic signature."
+        },
+        {
+          "name": "Type the name",
+          "text": "It is placed on the last page, above a short line, at the bottom right."
+        },
+        {
+          "name": "Download",
+          "text": "Open the last page and read the name. The page count does not change."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "What you get",
+          "paragraphs": [
+            "The browser test types that name, downloads the five-page fixture, and expects “A. Petrova” in the extracted text. Page count stays 5. English, Bulgarian, 1440 and 390.",
+            "There is no ink canvas and no uploaded scan of a signature. If you need a picture of handwriting, this page does not do that. Type the name you want people to read."
+          ]
+        },
+        {
+          "heading": "What we checked",
+          "paragraphs": [
+            "The file is not locked and not certified. Someone can still edit it. Flatten is a separate tool and is not applied automatically.",
+            "An empty name is refused. Eighty characters is the limit. A password-protected PDF is refused until you unlock it."
+          ]
+        },
+        {
+          "heading": "Limits",
+          "paragraphs": [
+            "The original on disk is untouched. The download is a new file whose name ends with -signed.",
+            "Nothing about the name is sent to a server. If you close the tab before you download, the name is gone with the page."
+          ]
+        },
+        {
+          "heading": "On a phone",
+          "paragraphs": [
+            "Read the last page of the download before you send it. The line above the name is part of the mark. If the last page is already full, the name may sit on top of existing text. That is a limit of a fixed corner, not a hidden setting. On a phone the controls sit under the file and the main button stays in the bottom bar after you choose a file. The original in your folder is not replaced. Nothing from the document is sent to a server while this runs."
+          ]
+        },
+        {
+          "heading": "Using it carefully",
+          "paragraphs": [
+            "The name lands on the last page only, at the bottom right, above a short line. It is typed text, not a photo of handwriting and not a qualified electronic signature. A court, a bank, or a registry that asks for a QES will not accept this mark as that thing. The test name is A. Petrova so the download can be checked for those exact letters. A Cyrillic name uses the embedded font. If the last page is crowded, the name can overlap existing text because the corner is fixed. Read that page before you send the file. The page does not store the name after you leave. Read the result before you send it. The original file in your folder is not replaced. If the tab runs out of memory, start again with a smaller piece of the document."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Is this a qualified electronic signature?",
+          "a": "No. It is a visual mark. It is not a QES and it does not prove identity to a court by itself."
+        },
+        {
+          "q": "Which page receives the name?",
+          "a": "The last page. There is no page picker on this screen."
+        },
+        {
+          "q": "What does the test check?",
+          "a": "It types “A. Petrova”, downloads, and expects that string in the PDF text. Five pages remain."
+        },
+        {
+          "q": "Can I draw with a finger?",
+          "a": "Not on this page. The mark is the name you type, set in Liberation Sans, so Cyrillic names work."
+        },
+        {
+          "q": "Does it lock the file?",
+          "a": "No. The PDF stays editable. Flatten afterwards if you want annotations dropped."
+        },
+        {
+          "q": "Where is the name stored?",
+          "a": "Only inside the PDF you download. The page does not keep a copy of the name."
+        }
+      ]
+    },
+    "bg": {
+      "intro": [
+        "Подписването слага написано име на последната страница, над къса линия. Надписът на страницата казва, че това е визуален подпис, не квалифициран електронен подпис. Не го ползвай там, където законът иска КЕП.",
+        "Името е истински текст с Liberation Sans, затова кирилско име се рисува на кирилица, не като празни кутии. Автоматичният тест ползва латинското „A. Petrova“ и го чете обратно от файла."
+      ],
+      "steps": [
+        {
+          "name": "Избери PDF, който имаш право да отбележиш",
+          "text": "Това рисува име. Не прави квалифициран електронен подпис."
+        },
+        {
+          "name": "Напиши името",
+          "text": "Слага се на последната страница, над къса линия, долу вдясно."
+        },
+        {
+          "name": "Изтегли",
+          "text": "Отвори последната страница и прочети името. Броят страници не се променя."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Какво получаваш",
+          "paragraphs": [
+            "Браузърният тест пише това име, сваля файла с пет страници и очаква „A. Petrova“ в извлечения текст. Броят остава 5. Английски, български, 1440 и 390.",
+            "Няма платно за мастило и няма качена снимка на подпис. Ако ти трябва снимка на почерк, тази страница не го прави. Напиши името, което хората трябва да прочетат."
+          ]
+        },
+        {
+          "heading": "Какво проверихме",
+          "paragraphs": [
+            "Файлът не се заключва и не се заверява. Някой пак може да го редактира. Изглаждането е отделен инструмент и не се пуска само.",
+            "Празно име се отказва. Границата е осемдесет знака. PDF с парола се отказва, докато не го отключиш."
+          ]
+        },
+        {
+          "heading": "Граници",
+          "paragraphs": [
+            "Оригиналът на диска не се пипа. Сваленото е нов файл, чието име завършва с -signed.",
+            "Нищо от името не се праща към сървър. Ако затвориш раздела, преди да свалиш, името си отива със страницата."
+          ]
+        },
+        {
+          "heading": "На практика",
+          "paragraphs": [
+            "Прочети последната страница на сваленото, преди да го пратиш. Линията над името е част от знака. Ако последната страница вече е пълна, името може да застане върху съществуващ текст. Това е граница на фиксирания ъгъл, не скрита настройка. На телефона контролите са под файла, а основният бутон стои в лентата отдолу, след като избереш файл. Оригиналът в папката не се подменя. Докато това работи, от документа не се праща нищо към сървър."
+          ]
+        },
+        {
+          "heading": "Как да го ползваш внимателно",
+          "paragraphs": [
+            "Името отива само на последната страница, долу вдясно, над къса линия. Това е написан текст, не снимка на почерк и не квалифициран електронен подпис. Съд, банка или регистър, които искат КЕП, няма да приемат този знак за това нещо. Тестовото име е A. Petrova, за да може сваленото да се провери за тези точни букви. Кирилско име ползва вградения шрифт. Ако последната страница е тясна, името може да застъпи съществуващ текст, защото ъгълът е фиксиран. Прочети тази страница, преди да пратиш файла. Страницата не пази името, след като я напуснеш. Прочети резултата, преди да го пратиш. Оригиналът в папката не се подменя. Ако разделът остане без памет, започни пак с по-малка част от документа."
+          ]
+        },
+        {
+          "heading": "Още една проверка",
+          "paragraphs": [
+            "Името е на последната страница, не на първата. Отвори точно нея. Ако там вече има текст в долния десен ъгъл, името може да го застъпи и това се вижда веднага. Няма чертеж с пръст и няма снимка на подпис. КЕП не се издава тук. Файлът не се заключва. Ако ти трябва и премахване на полета, изглаждането е отделна стъпка след това, не част от този бутон. Ако името го няма на последната страница, пусни инструмента пак от оригинала."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Това квалифициран електронен подпис ли е?",
+          "a": "Не. Това е визуален знак. Не е КЕП и само по себе си не доказва самоличност пред съд."
+        },
+        {
+          "q": "Коя страница получава името?",
+          "a": "Последната. На този екран няма избор на страница."
+        },
+        {
+          "q": "Какво проверява тестът?",
+          "a": "Пише „A. Petrova“, сваля и очаква този низ в текста на PDF. Остават пет страници."
+        },
+        {
+          "q": "Мога ли да рисувам с пръст?",
+          "a": "Не на тази страница. Знакът е името, което напишеш, с Liberation Sans, затова кирилски имена работят."
+        },
+        {
+          "q": "Заключва ли файла?",
+          "a": "Не. PDF остава редактируем. После изглади, ако искаш анотациите да отпаднат."
+        },
+        {
+          "q": "Къде се пази името?",
+          "a": "Само в PDF, който сваляш. Страницата не пази копие на името."
+        }
+      ]
+    }
+  },
+  "crop-pdf": {
+    "en": {
+      "intro": [
+        "Crop PDF trims the same margin, in millimetres, from every edge of every page. It changes the crop box. It does not photograph the page.",
+        "Ten millimetres is the starting value. The page converts that to points (72 points per inch) and shrinks the box. The browser test compares the width before and after a 10 mm trim and expects a clearly smaller crop."
+      ],
+      "steps": [
+        {
+          "name": "Select one PDF",
+          "text": "Every page is trimmed by the same amount."
+        },
+        {
+          "name": "Set the margin in millimetres",
+          "text": "The page starts at 10 mm. The value is converted to PDF points."
+        },
+        {
+          "name": "Download",
+          "text": "The crop box is smaller. Page count stays the same. Text stays selectable."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "What you get",
+          "paragraphs": [
+            "A margin that would leave a tiny sliver is refused. You see an error that names the problem. The original file is not written over.",
+            "Because this is a crop box, a strict “delete the pixels outside” is not what every reader does. If you need the outside gone for good, that is a different and harsher operation, and this page does not claim it."
+          ]
+        },
+        {
+          "heading": "What we checked",
+          "paragraphs": [
+            "Text stays selectable. Rotation and page size differences are kept, then the margin is taken from whatever box the page already had.",
+            "Password-protected files are refused until unlocked. Non-PDFs are refused at the header."
+          ]
+        },
+        {
+          "heading": "Limits",
+          "paragraphs": [
+            "Use this for a scanner border or a too-wide margin. Do not use it to hide a paragraph: the paragraph may still be in the file.",
+            "Above about 200 MB you are warned. The rewrite happens in the tab. The download name ends with -cropped."
+          ]
+        },
+        {
+          "heading": "On a phone",
+          "paragraphs": [
+            "Look at the download at 100 percent, not only as a thumbnail. A 10 mm trim is modest. Raise the number only after you have seen that the text is still inside the box. On a phone the controls sit under the file and the main button stays in the bottom bar after you choose a file. The original in your folder is not replaced. Nothing from the document is sent to a server while this runs."
+          ]
+        },
+        {
+          "heading": "Using it carefully",
+          "paragraphs": [
+            "Ten millimetres is the starting trim on every edge. The browser test checks that the crop box actually gets narrower, not only that a file downloads. Raising the number cuts more. A value that would leave almost no page is refused with an error instead of a blank sheet. This sets the crop box readers use to display the page. It does not promise that every hidden pixel outside that box has been destroyed. Do not use it to conceal a sentence. Look at the download at full size and confirm headings are still inside the frame. The original file is not overwritten. Read the result before you send it. The original file in your folder is not replaced. If the tab runs out of memory, start again with a smaller piece of the document."
+          ]
+        },
+        {
+          "heading": "One more check",
+          "paragraphs": [
+            "Confirm the heading on page 1 is still fully visible after the trim. If a letter is cut, lower the millimetres and run again from the original, not from the cropped download."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does this delete the hidden strip?",
+          "a": "It sets the crop box. Some readers still keep the uncropped content in the file. It is a view crop, not a guaranteed wipe of the pixels outside the box."
+        },
+        {
+          "q": "What does the test measure?",
+          "a": "It records the crop width, trims 10 mm, and expects the new width to be more than 20 points smaller. Five pages remain."
+        },
+        {
+          "q": "Can each edge be different?",
+          "a": "No. One number is applied to every edge of every page."
+        },
+        {
+          "q": "What if the margin is huge?",
+          "a": "The tool refuses a crop that would leave less than about an inch of page. You get an error instead of a blank file."
+        },
+        {
+          "q": "Is text still selectable?",
+          "a": "Yes. Pages are not redrawn."
+        },
+        {
+          "q": "Will this fix a scan with a black border?",
+          "a": "It can hide a border if the border sits in the margin you trim. Look at the download."
+        }
+      ]
+    },
+    "bg": {
+      "intro": [
+        "Изрязването орязва еднакво поле, в милиметри, от всеки ръб на всяка страница. Сменя рамката за изрязване. Не снима страницата.",
+        "Десет милиметра е началната стойност. Страницата ги превръща в точки (72 точки на инч) и смалява рамката. Браузърният тест сравнява ширината преди и след орязване от 10 мм и очаква ясно по-малка рамка."
+      ],
+      "steps": [
+        {
+          "name": "Избери един PDF",
+          "text": "Всяка страница се орязва с еднакво количество."
+        },
+        {
+          "name": "Задай полето в милиметри",
+          "text": "Страницата тръгва от 10 мм. Стойността се превръща в PDF точки."
+        },
+        {
+          "name": "Изтегли",
+          "text": "Рамката за изрязване е по-малка. Броят страници остава. Текстът остава избираем."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Какво получаваш",
+          "paragraphs": [
+            "Поле, което би оставило тънка ивица, се отказва. Виждаш грешка, която казва проблема. Оригиналът не се презаписва.",
+            "Понеже това е рамка за изглед, строго „изтрий пикселите отвън“ не е това, което всеки четец прави. Ако външното трябва да изчезне завинаги, това е друга и по-тежка операция и тази страница не я твърди."
+          ]
+        },
+        {
+          "heading": "Какво проверихме",
+          "paragraphs": [
+            "Текстът остава избираем. Завъртането и различните размери се пазят, после полето се взима от рамката, която страницата вече е имала.",
+            "Файлове с парола се отказват, докато не се отключат. Файлове, които не са PDF, се отказват по заглавката."
+          ]
+        },
+        {
+          "heading": "Граници",
+          "paragraphs": [
+            "Ползвай това за ръб от скенер или твърде широко поле. Не го ползвай, за да скриеш абзац: абзацът може още да е във файла.",
+            "Над около 200 MB има предупреждение. Презаписът е в раздела. Името на сваленото завършва с -cropped."
+          ]
+        },
+        {
+          "heading": "На практика",
+          "paragraphs": [
+            "Гледай сваленото на 100 процента, не само като мъничко изображение. Орязване от 10 мм е скромно. Вдигай числото едва след като видиш, че текстът още е вътре в рамката. На телефона контролите са под файла, а основният бутон стои в лентата отдолу, след като избереш файл. Оригиналът в папката не се подменя. Докато това работи, от документа не се праща нищо към сървър."
+          ]
+        },
+        {
+          "heading": "Как да го ползваш внимателно",
+          "paragraphs": [
+            "Десет милиметра е началното орязване на всеки ръб. Браузърният тест проверява, че рамката наистина става по-тясна, не само че файл се сваля. По-голямо число реже повече. Стойност, която би оставила почти никаква страница, се отказва с грешка вместо празен лист. Това задава рамката, която четците ползват, за да покажат страницата. Не обещава, че всеки скрит пиксел извън рамката е унищожен. Не го ползвай, за да скриеш изречение. Гледай сваленото в пълен размер и се увери, че заглавията още са вътре. Оригиналният файл не се презаписва. Прочети резултата, преди да го пратиш. Оригиналът в папката не се подменя. Ако разделът остане без памет, започни пак с по-малка част от документа."
+          ]
+        },
+        {
+          "heading": "Още една проверка",
+          "paragraphs": [
+            "Провери, че заглавието на първа страница се вижда цяло след орязването. Ако буква е отрязана, намали милиметрите и пусни пак от оригинала, не от вече орязаното. Рамката е изглед. Не разчитай, че всеки четец е унищожил пикселите извън нея. Затова не крий текст с този инструмент. Десет милиметра е скромно начало. По-голямо число режи повече от всеки ръб наведнъж, на всяка страница еднакво. Ако страницата изглежда празна, числото е било твърде голямо. Върни се към оригинала. Провери още веднъж."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Това изтрива ли скритата ивица?",
+          "a": "Задава рамката за изрязване. Някои четци пак пазят неизрязаното съдържание във файла. Това е изглед, не гарантирано заличаване на пикселите извън рамката."
+        },
+        {
+          "q": "Какво мери тестът?",
+          "a": "Записва ширината, орязва 10 мм и очаква новата ширина да е с повече от 20 точки по-малка. Остават пет страници."
+        },
+        {
+          "q": "Всеки ръб различен ли може да е?",
+          "a": "Не. Едно число важи за всеки ръб на всяка страница."
+        },
+        {
+          "q": "Ако полето е огромно?",
+          "a": "Инструментът отказва орязване, което би оставило по-малко от около инч страница. Получаваш грешка, не празен файл."
+        },
+        {
+          "q": "Текстът остава ли избираем?",
+          "a": "Да. Страниците не се прерисуват."
+        },
+        {
+          "q": "Оправя ли скан с черен ръб?",
+          "a": "Може да скрие ръб, ако той е в полето, което орязваш. Виж сваленото."
+        }
+      ]
+    }
+  },
+  "flatten-pdf": {
+    "en": {
+      "intro": [
+        "Flatten copies every page into a new PDF and deletes annotation dictionaries and the AcroForm entry. The aim is a file that no longer has clickable fields or comment pop-ups.",
+        "Text that was already drawn in the page content stays selectable. A unit test builds a page with an annotation and checks that the annotation is gone after flatten. The browser test checks that the five-page fixture still opens with five pages."
+      ],
+      "steps": [
+        {
+          "name": "Select one PDF",
+          "text": "Pages are copied into a new file."
+        },
+        {
+          "name": "Read the note",
+          "text": "Annotations and form fields are dropped. Text that was already in the page stays selectable."
+        },
+        {
+          "name": "Download",
+          "text": "The page count matches. Interactive widgets are not copied."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "What you get",
+          "paragraphs": [
+            "This is not redaction. If a word is in the content stream, it is still there after flatten. Do not use this page to hide a name or a number.",
+            "Widgets that existed only as form fields, without being painted into the page, can vanish. That is the trade-off. Look at the download if the form had values you still need to see."
+          ]
+        },
+        {
+          "heading": "What we checked",
+          "paragraphs": [
+            "The original file is not modified. The download name ends with -flattened.",
+            "Password-protected files are refused. Non-PDFs are refused. There is no option panel because the operation is one action."
+          ]
+        },
+        {
+          "heading": "Limits",
+          "paragraphs": [
+            "Above about 200 MB the rewrite needs memory in the tab. You are warned. The site does not receive the file.",
+            "English and Bulgarian pages describe the same limit, and both are in the browser matrix at 1440 and 390."
+          ]
+        },
+        {
+          "heading": "On a phone",
+          "paragraphs": [
+            "If you needed the form values, copy them out before you flatten. After the download, those widgets are not coming back from this file. On a phone the controls sit under the file and the main button stays in the bottom bar after you choose a file. The original in your folder is not replaced. Nothing from the document is sent to a server while this runs."
+          ]
+        },
+        {
+          "heading": "Using it carefully",
+          "paragraphs": [
+            "Flatten here means the annotation list and the form dictionary are dropped when pages are copied into a new PDF. Comments and clickable fields go away. Text that was already part of the page art stays and can still be selected. A value that lived only inside a form field, and was never painted onto the page, can disappear, so copy those values down first. This is not redaction and it will not erase a name that is real text. A unit test checks that an annotation dictionary is gone. The browser test checks that five pages still open. Keep the original until you have looked. Read the result before you send it. The original file in your folder is not replaced. If the tab runs out of memory, start again with a smaller piece of the document."
+          ]
+        },
+        {
+          "heading": "One more check",
+          "paragraphs": [
+            "Copy any form answers into your notes first. A value that existed only as a field can vanish when the form dictionary is dropped. The words painted on the page stay."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does this burn a form into the page art?",
+          "a": "It drops the annotation list and the form dictionary. Appearance that lived only as a widget can disappear. Text already in the content stream stays."
+        },
+        {
+          "q": "Is this redaction?",
+          "a": "No. Hidden text is not scrubbed. Flatten here means “remove interactive objects”, not “erase secrets”."
+        },
+        {
+          "q": "What does the test check?",
+          "a": "The five-page fixture still has five pages and still opens. A unit test also checks that an annotation dictionary is gone."
+        },
+        {
+          "q": "Will comments survive?",
+          "a": "No. Comments stored as annotations are deleted."
+        },
+        {
+          "q": "Can I undo it?",
+          "a": "Only by keeping the original. The download is a new file."
+        },
+        {
+          "q": "Is a password required?",
+          "a": "If the PDF asks for one, unlock it first. This page does not guess it."
+        }
+      ]
+    },
+    "bg": {
+      "intro": [
+        "Изглаждането копира всяка страница в нов PDF и трие речниците с анотации и записа AcroForm. Целта е файл без кликаеми полета и без прозорци за коментар.",
+        "Текстът, който вече е бил в съдържанието на страницата, остава избираем. Единичен тест прави страница с анотация и проверява, че анотацията я няма след изглаждане. Браузърният тест проверява, че файлът с пет страници пак се отваря с пет."
+      ],
+      "steps": [
+        {
+          "name": "Избери един PDF",
+          "text": "Страниците се копират в нов файл."
+        },
+        {
+          "name": "Прочети бележката",
+          "text": "Анотациите и полетата на формуляра отпадат. Текстът, който вече е бил в страницата, остава избираем."
+        },
+        {
+          "name": "Изтегли",
+          "text": "Броят страници съвпада. Интерактивните полета не се копират."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Какво получаваш",
+          "paragraphs": [
+            "Това не е заличаване. Ако дума е в потока на страницата, тя е там и след изглаждане. Не ползвай тази страница, за да скриеш име или число.",
+            "Полета, които са съществували само като формуляр, без да са нарисувани в страницата, могат да изчезнат. Това е цената. Виж сваленото, ако формулярът е имал стойности, които още трябва да виждаш."
+          ]
+        },
+        {
+          "heading": "Какво проверихме",
+          "paragraphs": [
+            "Оригиналният файл не се променя. Името на сваленото завършва с -flattened.",
+            "Файлове с парола се отказват. Файлове, които не са PDF, се отказват. Няма панел с опции, защото действието е едно."
+          ]
+        },
+        {
+          "heading": "Граници",
+          "paragraphs": [
+            "Над около 200 MB презаписът иска памет в раздела. Има предупреждение. Сайтът не получава файла.",
+            "Българската и английската страница описват същата граница и двете са в браузърната матрица при 1440 и 390."
+          ]
+        },
+        {
+          "heading": "На практика",
+          "paragraphs": [
+            "Ако ти трябват стойностите от формуляра, препиши ги, преди да изгладиш. След свалянето тези полета не се връщат от този файл. На телефона контролите са под файла, а основният бутон стои в лентата отдолу, след като избереш файл. Оригиналът в папката не се подменя. Докато това работи, от документа не се праща нищо към сървър."
+          ]
+        },
+        {
+          "heading": "Как да го ползваш внимателно",
+          "paragraphs": [
+            "Изглаждане тук значи, че списъкът с анотации и речникът на формуляра отпадат, когато страниците се копират в нов PDF. Коментарите и кликаемите полета си отиват. Текстът, който вече е бил част от страницата, остава и пак се избира. Стойност, която е живяла само в поле на формуляр и никога не е била нарисувана, може да изчезне, затова препиши тези стойности преди това. Това не е заличаване и няма да изтрие име, което е истински текст. Единичен тест проверява, че речникът с анотация го няма. Браузърният тест проверява, че пет страници пак се отварят. Пази оригинала, докато не погледнеш. Прочети резултата, преди да го пратиш. Оригиналът в папката не се подменя. Ако разделът остане без памет, започни пак с по-малка част от документа."
+          ]
+        },
+        {
+          "heading": "Още една проверка",
+          "paragraphs": [
+            "Преди да изгладиш, препиши отговорите от формуляра в бележка. Стойност, която е съществувала само като поле, може да изчезне, когато речникът на формуляра отпадне. Думите, нарисувани на страницата, остават. Коментарите си отиват. Това не заличава таен текст. Пази оригинала, докато не сравниш една страница с полета и една без. Сваленото е нов файл с окончание flattened. Ако поле още се клика, пусни инструмента пак от оригинала. Не три файла, преди да сравниш. Провери още веднъж."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Това изпича ли формуляра в рисунката?",
+          "a": "Маха списъка с анотации и речника на формуляра. Изглед, който е живял само като поле, може да изчезне. Текстът, който вече е в потока на страницата, остава."
+        },
+        {
+          "q": "Това заличаване ли е?",
+          "a": "Не. Скрит текст не се изстъргва. Тук изглаждане значи „махни интерактивните неща“, не „изтрий тайни“."
+        },
+        {
+          "q": "Какво проверява тестът?",
+          "a": "Пробният файл с пет страници пак има пет и пак се отваря. Единичен тест проверява и че речникът с анотация е изчезнал."
+        },
+        {
+          "q": "Коментарите оцеляват ли?",
+          "a": "Не. Коментари, пазени като анотации, се трият."
+        },
+        {
+          "q": "Мога ли да върна?",
+          "a": "Само ако пазиш оригинала. Сваленото е нов файл."
+        },
+        {
+          "q": "Трябва ли парола?",
+          "a": "Ако PDF я иска, първо отключи. Тази страница не я налучква."
+        }
+      ]
+    }
+  },
+  "remove-metadata": {
+    "en": {
+      "intro": [
+        "Remove metadata clears the info dictionary: title, author, subject, keywords, producer and creator. If an XMP metadata stream is attached, that stream is deleted too.",
+        "Page content is left alone. A sentence on page 3 is still on page 3. This is not crop, not flatten, and not redaction."
+      ],
+      "steps": [
+        {
+          "name": "Select one PDF",
+          "text": "The page reads the document info, not the page pictures."
+        },
+        {
+          "name": "Run it",
+          "text": "Title, author, subject, keywords and producer are cleared. An XMP metadata stream is dropped when one is present."
+        },
+        {
+          "name": "Download",
+          "text": "Pages and text stay. The test file’s title SECRET-TITLE must be gone."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "What you get",
+          "paragraphs": [
+            "The browser test uses meta-title.pdf, whose title is SECRET-TITLE. After download, a PDF reader must report an empty title and still see 5 pages. That check runs in English and Bulgarian at both viewport sizes.",
+            "A unit test does the same clear and also expects the author field to be empty."
+          ]
+        },
+        {
+          "heading": "What we checked",
+          "paragraphs": [
+            "Do not describe this as deleting every trace. Fonts, images and structure can still suggest how the file was made. The page does not claim a forensic clean.",
+            "Password-protected files are refused. The original on disk is not overwritten. The download name ends with -metadata."
+          ]
+        },
+        {
+          "heading": "Limits",
+          "paragraphs": [
+            "There is no options panel. One button clears the fields listed above.",
+            "Above about 200 MB you are warned because the file is rewritten in memory. The site never receives the document."
+          ]
+        },
+        {
+          "heading": "On a phone",
+          "paragraphs": [
+            "After you download, open the file’s properties in a reader and look at title and author. Those boxes should be empty. The words on the pages should not be. On a phone the controls sit under the file and the main button stays in the bottom bar after you choose a file. The original in your folder is not replaced. Nothing from the document is sent to a server while this runs."
+          ]
+        },
+        {
+          "heading": "Using it carefully",
+          "paragraphs": [
+            "The test file is titled SECRET-TITLE on purpose. After the tool, a reader must show an empty title while the five pages of text remain. Author, subject, keywords, producer and creator are cleared too, and an XMP stream is dropped when the file had one. Words printed on the pages are not metadata and are not removed. A comment stuck to a page is an annotation, not this tool’s job. Do not call the result a forensic wipe: fonts and images can still hint at how the file was made. Open properties after you download and look at the title box yourself. The original on disk keeps the old title until you delete that file. Read the result before you send it. The original file in your folder is not replaced. If the tab runs out of memory, start again with a smaller piece of the document."
+          ]
+        },
+        {
+          "heading": "One more check",
+          "paragraphs": [
+            "Open the file properties after download. Title and author should be blank. A sentence on the page should still be there. This is not a wipe of every trace inside the PDF structure."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Does this remove text inside the pages?",
+          "a": "No. Only the document info fields. A name written on page 1 is still on page 1."
+        },
+        {
+          "q": "What does the test use?",
+          "a": "A copy of the five-page fixture whose title was set to SECRET-TITLE. After the tool, getTitle() is empty and the page count is still 5."
+        },
+        {
+          "q": "Are hidden comments removed?",
+          "a": "Not by this tool. Use Flatten if you want annotations dropped. Metadata and annotations are different."
+        },
+        {
+          "q": "Is the producer string gone?",
+          "a": "The tool clears producer and creator as well as title, author, subject and keywords."
+        },
+        {
+          "q": "Can a reader still infer the app?",
+          "a": "Some PDF features leave traces this clear does not touch. Do not treat the result as a forensic wipe."
+        },
+        {
+          "q": "Is the file uploaded to be cleaned?",
+          "a": "No. The rewrite is in the browser."
+        }
+      ]
+    },
+    "bg": {
+      "intro": [
+        "Премахването на метаданни чисти инфо речника: заглавие, автор, тема, ключови думи, програма и създател. Ако има прикачен XMP поток, и той се трие.",
+        "Съдържанието на страниците не се пипа. Изречение на страница 3 си остава на страница 3. Това не е изрязване, не е изглаждане и не е заличаване."
+      ],
+      "steps": [
+        {
+          "name": "Избери един PDF",
+          "text": "Страницата чете инфото на документа, не картинките на страниците."
+        },
+        {
+          "name": "Пусни го",
+          "text": "Заглавие, автор, тема, ключови думи и програма се изчистват. XMP поток се маха, когато го има."
+        },
+        {
+          "name": "Изтегли",
+          "text": "Страниците и текстът остават. Заглавието SECRET-TITLE на пробния файл трябва да го няма."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Какво получаваш",
+          "paragraphs": [
+            "Браузърният тест ползва meta-title.pdf, чието заглавие е SECRET-TITLE. След сваляне PDF четец трябва да даде празно заглавие и пак да види 5 страници. Проверката минава на английски и български при двата размера на прозореца.",
+            "Единичен тест прави същото чистене и очаква и полето за автор да е празно."
+          ]
+        },
+        {
+          "heading": "Какво проверихме",
+          "paragraphs": [
+            "Не описвай това като изтриване на всяка следа. Шрифтове, картинки и структура пак могат да подскажат как е направен файлът. Страницата не твърди съдебно изчистване.",
+            "Файлове с парола се отказват. Оригиналът на диска не се презаписва. Името на сваленото завършва с -metadata."
+          ]
+        },
+        {
+          "heading": "Граници",
+          "paragraphs": [
+            "Няма панел с опции. Един бутон чисти полетата, изброени горе.",
+            "Над около 200 MB има предупреждение, защото файлът се презаписва в паметта. Сайтът никога не получава документа."
+          ]
+        },
+        {
+          "heading": "На практика",
+          "paragraphs": [
+            "След като свалиш, отвори свойствата на файла в четец и виж заглавие и автор. Тези полета трябва да са празни. Думите по страниците не трябва да са празни. На телефона контролите са под файла, а основният бутон стои в лентата отдолу, след като избереш файл. Оригиналът в папката не се подменя. Докато това работи, от документа не се праща нищо към сървър."
+          ]
+        },
+        {
+          "heading": "Как да го ползваш внимателно",
+          "paragraphs": [
+            "Пробният файл нарочно е със заглавие SECRET-TITLE. След инструмента четец трябва да покаже празно заглавие, а петте страници текст да останат. Автор, тема, ключови думи, програма и създател също се чистят, а XMP поток се маха, ако файлът е имал такъв. Думите, отпечатани на страниците, не са метаданни и не се махат. Коментар, залепен за страница, е анотация, не работа на този инструмент. Не наричай резултата съдебно изтриване: шрифтове и картинки пак могат да подскажат как е направен файлът. След сваляне отвори свойствата и сам виж полето за заглавие. Оригиналът на диска пази старото заглавие, докато не изтриеш този файл. Прочети резултата, преди да го пратиш. Оригиналът в папката не се подменя. Ако разделът остане без памет, започни пак с по-малка част от документа."
+          ]
+        },
+        {
+          "heading": "Още една проверка",
+          "paragraphs": [
+            "След сваляне отвори свойствата. Заглавието и авторът трябва да са празни. Изречение на страницата трябва още да е там. Това не е изтриване на всяка следа в структурата на PDF. Шрифтовете и картинките остават. Коментар на страница се маха с изглаждане, не с този бутон. Пробният файл с TITLE се ползва именно за да се види, че заглавието пада, а страниците остават пет. Ако заглавието още се вижда, пусни инструмента пак от оригинала."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Това маха ли текста вътре в страниците?",
+          "a": "Не. Само инфо полетата на документа. Име, написано на страница 1, си остава на страница 1."
+        },
+        {
+          "q": "Какво ползва тестът?",
+          "a": "Копие на файла с пет страници, чието заглавие е SECRET-TITLE. След инструмента getTitle() е празно, а броят страници пак е 5."
+        },
+        {
+          "q": "Скритите коментари махат ли се?",
+          "a": "Не с този инструмент. Ползвай изглаждане, ако искаш анотациите да отпаднат. Метаданните и анотациите са различни."
+        },
+        {
+          "q": "Низът за програмата изчезва ли?",
+          "a": "Инструментът чисти и програмата, и създателя, заедно със заглавие, автор, тема и ключови думи."
+        },
+        {
+          "q": "Четец пак ли може да познае програмата?",
+          "a": "Някои PDF неща оставят следи, които това чистене не пипа. Не дръж резултата за съдебно изтриване."
+        },
+        {
+          "q": "Файлът качва ли се, за да се изчисти?",
+          "a": "Не. Презаписът е в браузъра."
+        }
+      ]
+    }
+  },
+  "grayscale-pdf": {
+    "en": {
+      "intro": [
+        "Grayscale PDF redraws every page as a gray JPEG at 72 DPI and builds a new PDF around those pictures. Colour is gone. Selectable text is gone. The page says both of those things before you press the button.",
+        "72 DPI is a deliberate limit so a phone does not try to allocate a print-sized gray bitmap for every page. It is not a hidden “high quality” mode. Thin type can look soft. If you needed the words, use PDF to text on the original first."
+      ],
+      "steps": [
+        {
+          "name": "Select one PDF",
+          "text": "Every page will be redrawn."
+        },
+        {
+          "name": "Read the warning",
+          "text": "Pages become gray pictures at 72 DPI. Text will not be selectable afterwards."
+        },
+        {
+          "name": "Download",
+          "text": "The new PDF has the same page count. It is smaller in colour, not a promise of a smaller file."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "What you get",
+          "paragraphs": [
+            "The browser test runs the five-page fixture through the tool and expects a PDF that still opens with five pages. It does not expect the word Hello to remain selectable, because that would mean the warning was false.",
+            "Page size in points is copied from the source, so an A4 page stays A4 in size even though the picture inside is 72 DPI."
+          ]
+        },
+        {
+          "heading": "What we checked",
+          "paragraphs": [
+            "A password-protected file is refused until you unlock it. A non-PDF is refused. The original colour file stays on disk under its old name.",
+            "This can make some colour scans easier to read and some harder. Look at page 1 of the download before you delete the original."
+          ]
+        },
+        {
+          "heading": "Limits",
+          "paragraphs": [
+            "Memory use is the whole document as images. Above about 200 MB you are warned. Extract a range first if the file is long.",
+            "English and Bulgarian pages carry the same warning, and both are in the 1440 and 390 browser matrix."
+          ]
+        },
+        {
+          "heading": "On a phone",
+          "paragraphs": [
+            "Keep the colour original until you have opened the gray file. There is no control that brings the text layer back. If the gray page looks too soft, this tool is the wrong one and you should stop here. On a phone the controls sit under the file and the main button stays in the bottom bar after you choose a file. The original in your folder is not replaced. Nothing from the document is sent to a server while this runs."
+          ]
+        },
+        {
+          "heading": "Using it carefully",
+          "paragraphs": [
+            "Every page is redrawn as a gray picture at 72 DPI. That number is a limit chosen so a phone tab can finish, not a print specification. Text that you could select before becomes pixels, and the page says so before you run the tool. The browser test only checks that five pages still open, because expecting the words to stay selectable would contradict the warning. Colour does not come back from this file. Keep the original until you have looked at page 1 of the download. Thin lines can look soft. If the gray page is too soft for your purpose, stop and use the colour file. Read the result before you send it. The original file in your folder is not replaced. If the tab runs out of memory, start again with a smaller piece of the document."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Why 72 DPI?",
+          "a": "It keeps the redraw small enough for a phone tab. It is a preview gray, not a print master. Fine lines can look soft."
+        },
+        {
+          "q": "Can I still copy a sentence?",
+          "a": "No. The page says so before you run it. The words are now pixels."
+        },
+        {
+          "q": "What does the test check?",
+          "a": "The five-page fixture still opens and still has five pages after the gray redraw, in English and Bulgarian, at both sizes."
+        },
+        {
+          "q": "Is this the same as Compress Strong?",
+          "a": "They are related. Strong compression also redraws pages. This tool’s only job is gray, at 72 DPI, with that limit stated on the page."
+        },
+        {
+          "q": "Will colours come back?",
+          "a": "Not from this file. Keep the original if you still need colour."
+        },
+        {
+          "q": "Does a scan already in gray change?",
+          "a": "It is redrawn anyway. You still lose selectable text if the scan had a hidden text layer."
+        }
+      ]
+    },
+    "bg": {
+      "intro": [
+        "Сивият PDF прерисува всяка страница като сив JPEG на 72 DPI и сглобява нов PDF около тези картинки. Цветът го няма. Избираемият текст го няма. Страницата казва и двете, преди да натиснеш бутона.",
+        "72 DPI е нарочна граница, за да не се опитва телефон да задели сива картинка с печатен размер за всяка страница. Не е скрит режим „високо качество“. Тънък шрифт може да изглежда мек. Ако ти трябват думите, първо ползвай PDF в текст върху оригинала."
+      ],
+      "steps": [
+        {
+          "name": "Избери един PDF",
+          "text": "Всяка страница ще се прерисува."
+        },
+        {
+          "name": "Прочети предупреждението",
+          "text": "Страниците стават сиви картинки на 72 DPI. Текстът после няма да се избира."
+        },
+        {
+          "name": "Изтегли",
+          "text": "Новият PDF има същия брой страници. Цветът е по-малко, не обещание за по-малък файл."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Какво получаваш",
+          "paragraphs": [
+            "Браузърният тест пуска файла с пет страници през инструмента и очаква PDF, който пак се отваря с пет страници. Не очаква думата Hello да остане избираема, защото това би направило предупреждението лъжа.",
+            "Размерът в точки се копира от източника, затова страница A4 си остава A4 по размер, макар картинката вътре да е на 72 DPI."
+          ]
+        },
+        {
+          "heading": "Какво проверихме",
+          "paragraphs": [
+            "Файл с парола се отказва, докато не го отключиш. Файл, който не е PDF, се отказва. Цветният оригинал остава на диска под старото си име.",
+            "Някои цветни сканове стават по-четими, други по-трудни. Виж страница 1 на сваленото, преди да изтриеш оригинала."
+          ]
+        },
+        {
+          "heading": "Граници",
+          "paragraphs": [
+            "Паметта е целият документ като картинки. Над около 200 MB има предупреждение. Ако файлът е дълъг, първо извлечи диапазон.",
+            "Българската и английската страница носят същото предупреждение и двете са в матрицата при 1440 и 390."
+          ]
+        },
+        {
+          "heading": "На практика",
+          "paragraphs": [
+            "Пази цветния оригинал, докато не отвориш сивия файл. Няма контрол, който връща текстовия слой. Ако сивата страница изглежда твърде мека, този инструмент не е правилният и спри дотук. На телефона контролите са под файла, а основният бутон стои в лентата отдолу, след като избереш файл. Оригиналът в папката не се подменя. Докато това работи, от документа не се праща нищо към сървър."
+          ]
+        },
+        {
+          "heading": "Как да го ползваш внимателно",
+          "paragraphs": [
+            "Всяка страница се прерисува като сива картина на 72 DPI. Това число е граница, избрана за да може раздел на телефон да свърши, не спецификация за печат. Текстът, който преди си избирал, става пиксели и страницата го казва, преди да пуснеш инструмента. Браузърният тест проверява само, че пет страници пак се отварят, защото да се очаква думите да останат избираеми би противоречало на предупреждението. Цветът не се връща от този файл. Пази оригинала, докато не видиш страница 1 на сваленото. Тънки линии могат да изглеждат меки. Ако сивата страница е твърде мека за целта ти, спри и ползвай цветния файл. Прочети резултата, преди да го пратиш. Оригиналът в папката не се подменя. Ако разделът остане без памет, започни пак с по-малка част от документа."
+          ]
+        },
+        {
+          "heading": "Още една проверка",
+          "paragraphs": [
+            "Сивото е картина на 72 DPI, не печатна матрица. Ако буквите са твърде меки, спри и ползвай цветния оригинал. Текстът не се връща от този файл. Тестът проверява само, че петте страници пак се отварят, защото думите вече не са текст. Пази оригинала в папката."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": "Защо 72 DPI?",
+          "a": "Така прерисуването остава поносимо за раздел на телефон. Това е сив преглед, не матрица за печат. Тънки линии могат да изглеждат меки."
+        },
+        {
+          "q": "Мога ли пак да копирам изречение?",
+          "a": "Не. Страницата го казва, преди да пуснеш. Думите вече са пиксели."
+        },
+        {
+          "q": "Какво проверява тестът?",
+          "a": "Файлът с пет страници пак се отваря и пак има пет страници след сивото прерисуване, на английски и български, при двата размера."
+        },
+        {
+          "q": "Това същото ли е като силната компресия?",
+          "a": "Родни са. Силната компресия също прерисува страници. Тук единствената работа е сивото, на 72 DPI, и границата е написана на страницата."
+        },
+        {
+          "q": "Цветовете връщат ли се?",
+          "a": "Не от този файл. Пази оригинала, ако още ти трябва цвят."
+        },
+        {
+          "q": "Скан, който вече е сив, променя ли се?",
+          "a": "Пак се прерисува. Пак губиш избираем текст, ако сканът е имал скрит текстов слой."
+        }
+      ]
+    }
   }
 };
 export function getArticle(lang: SupportedLang, id: string): ToolArticle {

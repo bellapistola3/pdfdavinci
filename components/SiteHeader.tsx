@@ -26,18 +26,19 @@ export default function SiteHeader({ lang, alternateHref }: { lang: SupportedLan
         {dict.nav.skipToContent}
       </a>
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:h-16 sm:px-6">
-        <Link href={home} className="flex min-h-8 items-center gap-2 font-black tracking-tight text-slate-900">
+        <Link href={home} prefetch={false} className="flex min-h-8 items-center gap-2 font-black tracking-tight text-slate-900">
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-[10px] font-black text-white">PDF</span>
           <span>{dict.brand.name}</span>
         </Link>
         <nav aria-label={dict.nav.allTools} className="hidden items-center gap-5 text-sm font-semibold text-slate-700 md:flex">
-          <Link href={tools} className="hover:text-indigo-700">{dict.nav.allTools}</Link>
-          <Link href={guides} className="hover:text-indigo-700">{dict.nav.guides}</Link>
-          <Link href={lang === 'bg' ? '/bg/za-nas/' : '/en/about/'} className="hover:text-indigo-700">{dict.nav.about}</Link>
+          <Link href={tools} prefetch={false} className="hover:text-indigo-700">{dict.nav.allTools}</Link>
+          <Link href={guides} prefetch={false} className="hover:text-indigo-700">{dict.nav.guides}</Link>
+          <Link href={lang === 'bg' ? '/bg/za-nas/' : '/en/about/'} prefetch={false} className="hover:text-indigo-700">{dict.nav.about}</Link>
         </nav>
         <div className="flex items-center gap-2">
           <Link
             href={alternateHref}
+            prefetch={false}
             hrefLang={lang === 'bg' ? 'en' : 'bg'}
             onClick={() => track('lang_switch', { lang: lang === 'bg' ? 'en' : 'bg' })}
             className="inline-flex min-h-9 items-center rounded-lg border border-slate-300 px-3 text-xs font-bold text-slate-800"

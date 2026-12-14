@@ -1,11 +1,11 @@
 # Owner Action Checklist (`docs/OWNER_TODO.md`)
 
-Status on 14 December 2026: the upgrade branch is ready for review. Nothing has been deployed. Bulgarian pages use “ти” and still need your read. ЕИК is blank on purpose.
+Status on 14 December 2026: the upgrade branch lists 20 tools that pass a real-file browser test in English and Bulgarian, on a desktop width and on a phone width. Nothing has been deployed. Bulgarian pages use “ти” and still need your read. ЕИК is blank on purpose.
 
 Tasks below require the owner's credentials, legal entity details, or external dashboards and **cannot** be automated by the agent.
 
 - [ ] **1. Legal Identity (`site.config.ts`):** Provide `legalName`, `legalForm` (e.g., ЕООД / ООД / ФЛ), `eik` (ЕИК), optional `vatId`, `address`, `contactEmail`, and confirm `governingLaw` (Bulgaria/EU). Have a Bulgarian lawyer review the updated Terms & Privacy pages.
-- [ ] **2. Hosting Migration (Cloudflare Pages):** Create a free Cloudflare Pages project connected to `bellapistola3/pdfdavinci` (build command: `npm run build`, output directory: `out`). Test the preview URL, then switch Porkbun DNS only after Phase 2 QA passes. Keep `pdf-master-pro` GitHub Pages as a 1-week rollback.
+- [ ] **2. Publish a build you have checked (not done by this pull request):** In `pdfdavinci`, run `npm ci` and `npm run build`. Copy everything inside `out/` into `bellapistola3/pdf-master-pro`, folder `docs`, and keep `docs/CNAME` as the single line `pdfdavinci.com`. Commit and push `pdf-master-pro` `main`. That is the site GitHub Pages serves today. Optional, for real 301 redirects and the headers in `public/_headers`: create a Cloudflare Pages project (build `npm run build`, output `out`), check the preview, then switch Porkbun DNS. Keep the GitHub Pages copy for a week as rollback.
 - [ ] **3. Google AdSense Certified CMP (F11):** Log in to [Google AdSense](https://adsense.google.com/) → **Privacy & messaging** → **GDPR / European regulations** → Create and publish a consent message for `pdfdavinci.com`. Keep `ads.txt` live.
 - [ ] **4. Analytics Account (F18):** Create a Plausible (EU-hosted) or self-hosted Umami property (or GA4 property) for `pdfdavinci.com` and share the public site ID / domain for `site.config.ts`.
 - [ ] **5. Google Search Console & Bing Webmaster Tools:**

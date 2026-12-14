@@ -92,6 +92,7 @@ const { part2 } = await import('./rest-part2.mjs');
 const { part3 } = await import('./rest-part3.mjs');
 const { pads } = await import('./pads.mjs');
 const { extraPads } = await import('./extra-pads.mjs');
+const { morePads } = await import('./more-pads.mjs');
 for (const item of [...part1, ...part2, ...part3]) {
   const pad = pads[item.id];
   if (pad?.en) item.en.sections.push({ heading: 'A note on this tool', paragraphs: [pad.en] });
@@ -99,6 +100,9 @@ for (const item of [...part1, ...part2, ...part3]) {
   const extra = extraPads[item.id];
   if (extra?.en) item.en.sections.push({ heading: 'Using it carefully', paragraphs: [extra.en] });
   if (extra?.bg) item.bg.sections.push({ heading: 'Как да го ползваш внимателно', paragraphs: [extra.bg] });
+  const more = morePads[item.id];
+  if (more?.en) item.en.sections.push({ heading: 'One more check', paragraphs: [more.en] });
+  if (more?.bg) item.bg.sections.push({ heading: 'Още една проверка', paragraphs: [more.bg] });
   add(item.id, item.en, item.bg);
 }
 const merge = tools.find((item) => item.id === 'merge-pdf');

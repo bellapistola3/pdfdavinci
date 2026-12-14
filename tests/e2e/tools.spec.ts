@@ -42,6 +42,19 @@ async function pdfPages(p: string) {
   return doc;
 }
 
+async function pdfText(p: string) {
+  const pdfjs = require('pdfjs-dist/legacy/build/pdf.js') as typeof import('pdfjs-dist');
+  const data = new Uint8Array(fs.readFileSync(p));
+  const doc = await pdfjs.getDocument({ data, isEvalSupported: false } as Parameters<typeof pdfjs.getDocument>[0]).promise;
+  const parts: string[] = [];
+  for (let i = 1; i <= doc.numPages; i++) {
+    const page = await doc.getPage(i);
+    const content = await page.getTextContent();
+    parts.push(content.items.map((item) => ('str' in item ? item.str : '')).join(' '));
+  }
+  return parts.join('\n');
+}
+
 test.describe('tools', () => {
   test.describe.configure({ timeout: 180000 });
 
@@ -127,17 +140,22 @@ test.describe('tools', () => {
           expect(doc.getPageCount()).toBe(5);
         } else if (tool.id === 'add-page-numbers') {
           const out = await run(page, url, [file('sample-en-5p.pdf')]);
-          expect((await pdfPages(out)).getPageCount()).toBe(5);
+          const doc = await pdfPages(out);
+          expect(doc.getPageCount()).toBe(5);
+          const text = await pdfText(out);
+          expect(text).toMatch(lang === 'bg' ? /Страница 1 от/ : /Page 1 of/);
         } else if (tool.id === 'add-watermark') {
           const out = await run(page, url, [file('sample-en-5p.pdf')], async () => {
             await page.getByTestId('watermark-text').fill('DRAFT');
           });
           expect((await pdfPages(out)).getPageCount()).toBe(5);
+          expect(await pdfText(out)).toContain('DRAFT');
         } else if (tool.id === 'sign-pdf') {
           const out = await run(page, url, [file('sample-en-5p.pdf')], async () => {
             await page.getByTestId('sign-text').fill('A. Petrova');
           });
           expect((await pdfPages(out)).getPageCount()).toBe(5);
+          expect(await pdfText(out)).toContain('A. Petrova');
         } else if (tool.id === 'crop-pdf') {
           const before = await PDFDocument.load(fs.readFileSync(file('sample-en-5p.pdf')));
           const width = before.getPage(0).getCropBox().width;

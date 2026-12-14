@@ -4,88 +4,40 @@ import React, { useEffect, useRef, useState } from 'react';
 
 type SceneId = 'merge' | 'images' | 'word';
 
-function drawScene(ctx: CanvasRenderingContext2D, scene: SceneId, t: number, w: number, h: number) {
-  const g = ctx.createLinearGradient(0, 0, w, h);
-  g.addColorStop(0, '#1e1b4b');
-  g.addColorStop(1, '#312e81');
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, w, h);
-  ctx.fillStyle = 'rgba(255,255,255,0.08)';
-  ctx.beginPath();
-  ctx.arc(w * 0.8, h * 0.2, 80, 0, Math.PI * 2);
-  ctx.fill();
-
-  const paper = (x: number, y: number, pw: number, ph: number, tilt: number) => {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(tilt);
-    ctx.fillStyle = 'rgba(15,23,42,0.25)';
-    ctx.fillRect(8, 10, pw, ph);
-    ctx.fillStyle = '#f8fafc';
-    ctx.fillRect(0, 0, pw, ph);
-    ctx.fillStyle = '#c7d2fe';
-    for (let i = 0; i < 5; i++) ctx.fillRect(12, 16 + i * 14, pw - 36, 4);
-    ctx.restore();
-  };
-
-  if (scene === 'merge') {
-    const slide = Math.sin(t) * 28;
-    paper(w * 0.22 + slide, h * 0.28, 90, 120, -0.12);
-    paper(w * 0.42, h * 0.24, 96, 128, 0.02);
-    paper(w * 0.6 - slide, h * 0.3, 90, 120, 0.14);
-  } else if (scene === 'images') {
-    paper(w * 0.18, h * 0.26, 100, 130, -0.04);
-    const tiles = 4;
-    for (let i = 0; i < tiles; i++) {
-      const x = w * 0.48 + (i % 2) * 70;
-      const y = h * 0.22 + Math.floor(i / 2) * 78 + Math.sin(t + i) * 4;
-      ctx.fillStyle = i % 2 ? '#fde68a' : '#bfdbfe';
-      ctx.fillRect(x, y, 62, 70);
-      ctx.strokeStyle = '#fff';
-      ctx.strokeRect(x, y, 62, 70);
-    }
-  } else {
-    paper(w * 0.28, h * 0.22, 110, 150, -0.05);
-    ctx.fillStyle = '#eef2ff';
-    ctx.fillRect(w * 0.52, h * 0.24, 150, 150);
-    ctx.fillStyle = '#312e81';
-    const lines = 6;
-    for (let i = 0; i < lines; i++) {
-      const width = 40 + ((Math.sin(t + i) + 1) / 2) * 80;
-      ctx.fillRect(w * 0.56, h * 0.32 + i * 16, width, 5);
-    }
-  }
-}
-
 export function HeroCanvas() {
-  const ref = useRef<HTMLCanvasElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [mode, setMode] = useState<'off' | 'still' | 'play'>('off');
   useEffect(() => {
-    const canvas = ref.current;
-    if (!canvas) return;
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (media.matches || window.matchMedia('(max-width: 767px)').matches) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    let frame = 0;
-    let raf = 0;
-    const start = () => {
-      const tick = (time: number) => {
-        drawScene(ctx, 'merge', time / 900, canvas.width, canvas.height);
-        raf = requestAnimationFrame(tick);
-      };
-      raf = requestAnimationFrame(tick);
-    };
-    const idle = window.requestIdleCallback?.(() => start()) ?? window.setTimeout(start, 400);
+    if (window.matchMedia('(max-width: 767px)').matches) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const start = () => setMode(reduce ? 'still' : 'play');
+    const idle = window.requestIdleCallback?.(() => start()) ?? window.setTimeout(start, 700);
     return () => {
-      cancelAnimationFrame(raf);
       if (typeof idle === 'number') {
         window.cancelIdleCallback?.(idle);
         window.clearTimeout(idle);
       }
-      frame += 0;
     };
   }, []);
-  return <canvas ref={ref} width={640} height={360} className="hidden h-full w-full rounded-2xl md:block" aria-hidden />;
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || mode !== 'play') return;
+    video.load();
+    video.play().catch(() => undefined);
+  }, [mode]);
+  return (
+    <div className="relative hidden h-full min-h-[200px] overflow-hidden rounded-2xl bg-gradient-to-br from-[#1e1b4b] via-indigo-800 to-indigo-400 shadow-[0_28px_50px_-24px_rgba(30,27,75,0.85)] ring-1 ring-indigo-950/15 md:block" aria-hidden>
+      {mode === 'still' && <img src="/media/merge.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />}
+      {mode === 'play' && (
+        <video ref={videoRef} className="absolute inset-0 h-full w-full object-cover" muted playsInline loop autoPlay poster="/media/merge.webp">
+          <source src="/media/merge.webm" type="video/webm" />
+          <source src="/media/merge.mp4" type="video/mp4" />
+        </video>
+      )}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#0f172a]/45 via-transparent to-white/20" />
+      {mode === 'play' && <div className="cinematic-sheen pointer-events-none absolute inset-y-0 w-1/4 bg-gradient-to-r from-transparent via-white/35 to-transparent" />}
+    </div>
+  );
 }
 
 const SCENES: { id: SceneId; webm: string; mp4: string; poster: string }[] = [
@@ -101,7 +53,13 @@ export function ShowcaseBands({ labels }: { labels: Record<SceneId, string> }) {
   return (
     <div className="mt-8 grid gap-4 md:grid-cols-3">
       {SCENES.map((scene) => (
-        <SceneCard key={scene.id} scene={scene} label={labels[scene.id]} play={Boolean(active[scene.id]) && !reduce} onVisible={() => setActive((prev) => ({ ...prev, [scene.id]: true }))} />
+        <SceneCard
+          key={scene.id}
+          scene={scene}
+          label={labels[scene.id]}
+          play={Boolean(active[scene.id]) && !reduce}
+          onVisible={() => setActive((prev) => (prev[scene.id] ? prev : { ...prev, [scene.id]: true }))}
+        />
       ))}
     </div>
   );
@@ -119,7 +77,14 @@ function SceneCard({
   onVisible: () => void;
 }) {
   const ref = useRef<HTMLElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
   const [shift, setShift] = useState(0);
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !play) return;
+    video.load();
+    video.play().catch(() => undefined);
+  }, [play]);
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
@@ -143,24 +108,34 @@ function SceneCard({
   }, [onVisible]);
 
   return (
-    <figure ref={ref} className="overflow-hidden rounded-2xl border border-slate-200 bg-[#1e1b4b] shadow-sm" style={{ transform: `translateY(${shift}px)` }}>
-      <video
-        className="aspect-video w-full object-cover"
-        muted
-        playsInline
-        loop
-        preload="none"
-        poster={scene.poster}
-        aria-label={label}
-        autoPlay={play}
-      >
-        {play && (
-          <>
-            <source src={scene.webm} type="video/webm" />
-            <source src={scene.mp4} type="video/mp4" />
-          </>
-        )}
-      </video>
+    <figure
+      ref={ref}
+      className="scene-card overflow-hidden rounded-2xl border border-indigo-950/40 bg-[#1e1b4b] shadow-[0_18px_40px_-24px_rgba(30,27,75,0.9)]"
+      style={{ transform: `translateY(${shift}px)` }}
+    >
+      <div className="relative aspect-video">
+        <img src={scene.poster} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+        <video
+          ref={videoRef}
+          className={`absolute inset-0 h-full w-full object-cover ${play ? 'opacity-100' : 'opacity-0'}`}
+          muted
+          playsInline
+          loop
+          preload="none"
+          poster={scene.poster}
+          aria-label={label}
+          autoPlay={play}
+        >
+          {play && (
+            <>
+              <source src={scene.webm} type="video/webm" />
+              <source src={scene.mp4} type="video/mp4" />
+            </>
+          )}
+        </video>
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1e1b4b]/55 via-transparent to-white/10" />
+        {play && <div className="cinematic-sheen pointer-events-none absolute inset-y-0 w-1/5 bg-gradient-to-r from-transparent via-white/30 to-transparent" />}
+      </div>
       <figcaption className="px-3 py-2 text-xs font-semibold text-slate-100">{label}</figcaption>
     </figure>
   );

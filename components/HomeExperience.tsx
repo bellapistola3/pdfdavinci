@@ -134,7 +134,7 @@ export default function HomeExperience({ lang }: { lang: SupportedLang }) {
           const Icon = ICONS[tool.id] || Files;
           return (
             <li key={tool.id}>
-              <Link data-testid="tool-card" href={getToolUrl(lang, tool)} className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-3 shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-400">
+              <Link data-testid="tool-card" href={getToolUrl(lang, tool)} prefetch={false} className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-3 shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-400">
                 <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-white" style={{ background: tool.accentHex }}>
                   <Icon className="h-4 w-4" aria-hidden />
                 </span>

@@ -6,8 +6,9 @@ import { SITE_CONFIG } from '@/lib/siteConfig';
 import ConsentBanner from '@/components/ConsentBanner';
 
 const inter = Inter({
-  subsets: ['latin', 'latin-ext', 'cyrillic'],
+  subsets: ['latin', 'cyrillic'],
   display: 'swap',
+  adjustFontFallback: true,
   variable: '--font-inter',
 });
 
