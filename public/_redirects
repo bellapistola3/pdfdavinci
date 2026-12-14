@@ -15,7 +15,7 @@
 /pages/compress-pdf-online/ /en/compress-pdf/ 301
 /compress-pdf/ /en/compress-pdf/ 301
 /pages/unlock-pdf-online/ /en/unlock-pdf/ 301
-/pages/word-to-pdf-converter/ /en/word-to-pdf/ 301
+/pages/word-to-pdf-converter/ /en/guides/word-to-pdf-on-your-computer/ 301
 
 # BG Legacy URL Consolidation
 /bg/pdf-v-snimka-jpg/ /bg/pdf-v-jpg/ 301
@@ -23,6 +23,12 @@
 /bg/namalqne-na-razmer-na-pdf/ /bg/kompresirane-na-pdf/ 301
 
 # Guides & Legal Consolidation
+/guides/client-side-vs-cloud-pdf-security/ /en/guides/is-it-safe/ 301
+/guides/how-to-convert-pdf-to-300-dpi-jpg-for-print/ /en/guides/which-dpi/ 301
+/guides/convert-pdf-to-editable-word-without-losing-formatting/ /en/guides/pdf-to-word/ 301
+/guides/extract-clean-utf8-text-from-pdf-for-ai-llms/ /en/guides/pdf-to-text/ 301
+/guides/gdpr-compliant-document-workflows-for-law-and-accounting/ /en/guides/is-it-safe/ 301
+/guides/pdf-rendering-architecture-webassembly-pdfjs/ /en/guides/is-it-safe/ 301
 /guides/ /en/guides/ 301
 /guides/* /en/guides/:splat 301
 /about/ /en/about/ 301

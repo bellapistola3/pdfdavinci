@@ -26,7 +26,7 @@ const FORBIDDEN_PATTERNS = [
   { name: 'RAM Mode', regex: /\bRAM\s+Mode\b/gi },
   { name: 'Magic-Byte', regex: /Magic-Byte/gi },
   { name: 'Web Worker in UI', regex: /Web\s+Worker/gi },
-  { name: '300 DPI unimplemented claim', regex: /300\s*DPI/gi, allowPaths: ['en\\pdf-to-jpg', 'en/pdf-to-jpg', 'bg\\pdf-v-jpg', 'bg/pdf-v-jpg'] },
+  { name: '300 DPI unimplemented claim', regex: /300\s*DPI/gi, allowPaths: ['en/pdf-to-jpg', 'en\\pdf-to-jpg', 'bg/pdf-v-jpg', 'bg\\pdf-v-jpg', 'en/pdf-to-png', 'en\\pdf-to-png', 'bg/pdf-v-png', 'bg\\pdf-v-png', 'en/guides/which-dpi', 'bg/ruchovodstva/koi-dpi'] },
   { name: 'Personal EGN leak check', regex: /8306110443/g },
 ];
 

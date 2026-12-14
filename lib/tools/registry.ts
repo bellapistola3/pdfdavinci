@@ -8,7 +8,7 @@ export type ToolCategory =
   | 'edit'
   | 'security';
 
-export type ToolStatus = 'ready' | 'planned';
+export type ToolStatus = 'ready';
 
 export interface ToolRegistryEntry {
   id: string;
@@ -18,52 +18,23 @@ export interface ToolRegistryEntry {
   legacyRedirects: string[];
   relatedIds: string[];
   accentHex: string;
-  defaultFormat?: 'jpg' | 'word' | 'text' | 'gallery';
+  input: 'pdf' | 'images';
+  multiple: boolean;
+  synonyms: Record<SupportedLang, string[]>;
 }
 
 export const TOOL_REGISTRY: ToolRegistryEntry[] = [
-  {
-    id: 'pdf-to-jpg',
-    category: 'convert_from_pdf',
-    status: 'ready',
-    slugs: { en: 'pdf-to-jpg', bg: 'pdf-v-jpg' },
-    legacyRedirects: ['/pdf-to-jpg/', '/bg/pdf-v-snimka-jpg/'],
-    relatedIds: ['pdf-to-word', 'pdf-to-text'],
-    accentHex: '#B45309',
-    defaultFormat: 'jpg',
-  },
-  {
-    id: 'pdf-to-word',
-    category: 'convert_from_pdf',
-    status: 'ready',
-    slugs: { en: 'pdf-to-word', bg: 'pdf-v-word' },
-    legacyRedirects: [
-      '/pdf-to-word/',
-      '/pages/convert-pdf-to-word/',
-      '/pages/pdf-to-word-converter-client-side/',
-    ],
-    relatedIds: ['pdf-to-jpg', 'pdf-to-text'],
-    accentHex: '#1D4ED8',
-    defaultFormat: 'word',
-  },
-  {
-    id: 'pdf-to-text',
-    category: 'convert_from_pdf',
-    status: 'ready',
-    slugs: { en: 'pdf-to-text', bg: 'pdf-v-tekst' },
-    legacyRedirects: ['/pdf-to-text/'],
-    relatedIds: ['pdf-to-word', 'pdf-to-jpg'],
-    accentHex: '#059669',
-    defaultFormat: 'text',
-  },
   {
     id: 'merge-pdf',
     category: 'organize',
     status: 'ready',
     slugs: { en: 'merge-pdf', bg: 'obedinyavane-na-pdf' },
     legacyRedirects: ['/pages/merge-pdf-online/', '/merge-pdf/', '/bg/obedinqvane-na-pdf/'],
-    relatedIds: ['split-pdf', 'rotate-pdf'],
+    relatedIds: ['split-pdf', 'rotate-pdf', 'organize-pdf', 'compress-pdf'],
     accentHex: '#4F46E5',
+    input: 'pdf',
+    multiple: true,
+    synonyms: { en: ['combine pdf', 'join pdf'], bg: ['слепване', 'събиране на pdf'] },
   },
   {
     id: 'split-pdf',
@@ -71,17 +42,47 @@ export const TOOL_REGISTRY: ToolRegistryEntry[] = [
     status: 'ready',
     slugs: { en: 'split-pdf', bg: 'razdelyane-na-pdf' },
     legacyRedirects: ['/pages/split-pdf-online/'],
-    relatedIds: ['merge-pdf', 'pdf-to-jpg'],
+    relatedIds: ['extract-pdf-pages', 'merge-pdf', 'delete-pdf-pages', 'organize-pdf'],
     accentHex: '#7C3AED',
+    input: 'pdf',
+    multiple: false,
+    synonyms: { en: ['divide pdf', 'separate pages'], bg: ['разделяне', 'отделяне на страници'] },
   },
   {
-    id: 'compress-pdf',
-    category: 'optimize',
+    id: 'organize-pdf',
+    category: 'organize',
     status: 'ready',
-    slugs: { en: 'compress-pdf', bg: 'kompresirane-na-pdf' },
-    legacyRedirects: ['/pages/compress-pdf-online/', '/compress-pdf/', '/bg/namalqne-na-razmer-na-pdf/'],
-    relatedIds: ['merge-pdf', 'pdf-to-jpg'],
-    accentHex: '#059669',
+    slugs: { en: 'organize-pdf', bg: 'podrezhdane-na-stranitsi-v-pdf' },
+    legacyRedirects: [],
+    relatedIds: ['rotate-pdf', 'delete-pdf-pages', 'extract-pdf-pages', 'merge-pdf'],
+    accentHex: '#4338CA',
+    input: 'pdf',
+    multiple: false,
+    synonyms: { en: ['reorder pages', 'arrange pdf'], bg: ['пренареждане', 'ред на страници'] },
+  },
+  {
+    id: 'delete-pdf-pages',
+    category: 'organize',
+    status: 'ready',
+    slugs: { en: 'delete-pdf-pages', bg: 'iztrivane-na-stranitsi-ot-pdf' },
+    legacyRedirects: [],
+    relatedIds: ['extract-pdf-pages', 'organize-pdf', 'split-pdf'],
+    accentHex: '#6D28D9',
+    input: 'pdf',
+    multiple: false,
+    synonyms: { en: ['remove pages'], bg: ['махни страници', 'изтрий страница'] },
+  },
+  {
+    id: 'extract-pdf-pages',
+    category: 'organize',
+    status: 'ready',
+    slugs: { en: 'extract-pdf-pages', bg: 'izvlichane-na-stranitsi-ot-pdf' },
+    legacyRedirects: [],
+    relatedIds: ['split-pdf', 'delete-pdf-pages', 'merge-pdf'],
+    accentHex: '#5B21B6',
+    input: 'pdf',
+    multiple: false,
+    synonyms: { en: ['extract pages', 'save pages'], bg: ['извади страници'] },
   },
   {
     id: 'rotate-pdf',
@@ -89,8 +90,71 @@ export const TOOL_REGISTRY: ToolRegistryEntry[] = [
     status: 'ready',
     slugs: { en: 'rotate-pdf', bg: 'zavartane-na-pdf' },
     legacyRedirects: [],
-    relatedIds: ['merge-pdf', 'split-pdf'],
+    relatedIds: ['organize-pdf', 'merge-pdf', 'crop-pdf'],
     accentHex: '#0284C7',
+    input: 'pdf',
+    multiple: false,
+    synonyms: { en: ['turn pages'], bg: ['завърти', 'ориентация'] },
+  },
+  {
+    id: 'compress-pdf',
+    category: 'optimize',
+    status: 'ready',
+    slugs: { en: 'compress-pdf', bg: 'kompresirane-na-pdf' },
+    legacyRedirects: ['/pages/compress-pdf-online/', '/compress-pdf/', '/bg/namalqne-na-razmer-na-pdf/'],
+    relatedIds: ['grayscale-pdf', 'pdf-to-jpg', 'merge-pdf'],
+    accentHex: '#059669',
+    input: 'pdf',
+    multiple: false,
+    synonyms: { en: ['reduce pdf size', 'shrink pdf'], bg: ['намаляване на размера', 'смали pdf'] },
+  },
+  {
+    id: 'pdf-to-jpg',
+    category: 'convert_from_pdf',
+    status: 'ready',
+    slugs: { en: 'pdf-to-jpg', bg: 'pdf-v-jpg' },
+    legacyRedirects: ['/pdf-to-jpg/', '/bg/pdf-v-snimka-jpg/'],
+    relatedIds: ['pdf-to-png', 'jpg-to-pdf', 'pdf-to-word'],
+    accentHex: '#B45309',
+    input: 'pdf',
+    multiple: false,
+    synonyms: { en: ['pdf to jpeg', 'pdf to image'], bg: ['pdf в снимка', 'pdf в jpeg'] },
+  },
+  {
+    id: 'pdf-to-png',
+    category: 'convert_from_pdf',
+    status: 'ready',
+    slugs: { en: 'pdf-to-png', bg: 'pdf-v-png' },
+    legacyRedirects: [],
+    relatedIds: ['pdf-to-jpg', 'jpg-to-pdf', 'pdf-to-text'],
+    accentHex: '#C2410C',
+    input: 'pdf',
+    multiple: false,
+    synonyms: { en: ['pdf to png image'], bg: ['pdf в png'] },
+  },
+  {
+    id: 'pdf-to-word',
+    category: 'convert_from_pdf',
+    status: 'ready',
+    slugs: { en: 'pdf-to-word', bg: 'pdf-v-word' },
+    legacyRedirects: ['/pdf-to-word/', '/pages/convert-pdf-to-word/', '/pages/pdf-to-word-converter-client-side/'],
+    relatedIds: ['pdf-to-text', 'pdf-to-jpg', 'merge-pdf'],
+    accentHex: '#1D4ED8',
+    input: 'pdf',
+    multiple: false,
+    synonyms: { en: ['pdf to docx', 'pdf to word'], bg: ['pdf в word', 'pdf в докс'] },
+  },
+  {
+    id: 'pdf-to-text',
+    category: 'convert_from_pdf',
+    status: 'ready',
+    slugs: { en: 'pdf-to-text', bg: 'pdf-v-tekst' },
+    legacyRedirects: ['/pdf-to-text/'],
+    relatedIds: ['pdf-to-word', 'extract-pdf-pages'],
+    accentHex: '#047857',
+    input: 'pdf',
+    multiple: false,
+    synonyms: { en: ['extract text', 'pdf to txt'], bg: ['извлечи текст', 'pdf в txt'] },
   },
   {
     id: 'jpg-to-pdf',
@@ -98,8 +162,11 @@ export const TOOL_REGISTRY: ToolRegistryEntry[] = [
     status: 'ready',
     slugs: { en: 'jpg-to-pdf', bg: 'jpg-v-pdf' },
     legacyRedirects: [],
-    relatedIds: ['pdf-to-jpg', 'compress-pdf'],
+    relatedIds: ['pdf-to-jpg', 'compress-pdf', 'merge-pdf'],
     accentHex: '#D97706',
+    input: 'images',
+    multiple: true,
+    synonyms: { en: ['png to pdf', 'image to pdf', 'photo to pdf'], bg: ['снимка в pdf', 'png в pdf'] },
   },
   {
     id: 'unlock-pdf',
@@ -107,19 +174,32 @@ export const TOOL_REGISTRY: ToolRegistryEntry[] = [
     status: 'ready',
     slugs: { en: 'unlock-pdf', bg: 'otklyuchvane-na-pdf' },
     legacyRedirects: ['/pages/unlock-pdf-online/'],
-    relatedIds: ['pdf-to-word', 'pdf-to-text'],
+    relatedIds: ['pdf-to-word', 'compress-pdf', 'merge-pdf'],
     accentHex: '#DC2626',
+    input: 'pdf',
+    multiple: false,
+    synonyms: { en: ['remove pdf password', 'unlock pdf'], bg: ['премахни парола', 'отключи pdf'] },
   },
 ];
 
 export function getReadyTools(): ToolRegistryEntry[] {
-  return TOOL_REGISTRY.filter((t) => t.status === 'ready');
+  return TOOL_REGISTRY.filter((tool) => tool.status === 'ready');
+}
+
+export function getToolById(id: string): ToolRegistryEntry | undefined {
+  return TOOL_REGISTRY.find((tool) => tool.id === id && tool.status === 'ready');
 }
 
 export function getToolBySlug(lang: SupportedLang, slug: string): ToolRegistryEntry | undefined {
-  return TOOL_REGISTRY.find((t) => t.slugs[lang] === slug && t.status === 'ready');
+  return TOOL_REGISTRY.find((tool) => tool.slugs[lang] === slug && tool.status === 'ready');
 }
 
 export function getToolUrl(lang: SupportedLang, tool: ToolRegistryEntry): string {
   return `/${lang}/${tool.slugs[lang]}/`;
+}
+
+export function getRelatedTools(tool: ToolRegistryEntry): ToolRegistryEntry[] {
+  return tool.relatedIds
+    .map((id) => getToolById(id))
+    .filter((entry): entry is ToolRegistryEntry => Boolean(entry));
 }

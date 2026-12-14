@@ -5,7 +5,8 @@
   "homepage": "https://pdfdavinci.com",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node --experimental-strip-types scripts/generate-sitemaps.mjs && next build && node scripts/stamp-html.cjs",
+    "test:e2e": "playwright test",
     "start": "next start",
     "lint": "next lint",
     "test": "vitest run"
@@ -22,6 +23,7 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.0",
     "@types/jszip": "^3.4.0",
     "@types/node": "^22.10.2",
     "@types/react": "^19.0.2",

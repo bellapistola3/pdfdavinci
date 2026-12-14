@@ -1,87 +1,46 @@
-import React from 'react';
 import type { Metadata } from 'next';
-import BgLandingPageStudio from '@/components/BgLandingPageStudio';
-import { BG_PAGES_DATA } from '@/lib/bgPagesData';
-import { SITE_NAME, SITE_URL } from '@/lib/seoConfig';
+import HomeExperience from '@/components/HomeExperience';
+import SiteHeader from '@/components/SiteHeader';
+import SiteFooter from '@/components/SiteFooter';
+import { homeSchemas } from '@/lib/seo/jsonld';
+import { getDictionary } from '@/lib/i18n';
+import { SITE_URL } from '@/lib/seoConfig';
 
-const pageData = BG_PAGES_DATA['home'];
+const dict = getDictionary('bg');
 
 export const metadata: Metadata = {
-  title: {
-    absolute: pageData.metaTitle,
-  },
-  description: pageData.metaDescription,
+  title: { absolute: dict.home.metaTitle },
+  description: dict.home.metaDescription,
   alternates: {
-    canonical: `${SITE_URL}${pageData.urlPath}`,
+    canonical: `${SITE_URL}/bg/`,
     languages: {
-      'bg-BG': `${SITE_URL}${pageData.urlPath}`,
-      'en-US': `${SITE_URL}/`,
+      en: `${SITE_URL}/en/`,
+      bg: `${SITE_URL}/bg/`,
+      'x-default': `${SITE_URL}/en/`,
     },
   },
   openGraph: {
-    title: pageData.metaTitle,
-    description: pageData.metaDescription,
-    url: `${SITE_URL}${pageData.urlPath}`,
-    siteName: SITE_NAME,
+    title: dict.home.metaTitle,
+    description: dict.home.metaDescription,
+    url: `${SITE_URL}/bg/`,
     locale: 'bg_BG',
-    type: 'website',
-    images: [
-      {
-        url: `${SITE_URL}/og-banner.png`,
-        width: 1200,
-        height: 630,
-        alt: pageData.h1,
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: pageData.metaTitle,
-    description: pageData.metaDescription,
-    images: [`${SITE_URL}/og-banner.png`],
+    alternateLocale: ['en_US'],
+    images: [{ url: `${SITE_URL}/og-banner.png`, width: 1200, height: 630, alt: dict.home.h1 }],
   },
 };
 
-export default function BgHomePage() {
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: pageData.faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.answer,
-      },
-    })),
-  };
-
-  const softwareSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: `${SITE_NAME} - ${pageData.h1}`,
-    operatingSystem: 'Всички браузъри (Web Browser)',
-    applicationCategory: 'UtilitiesApplication',
-    inLanguage: 'bg',
-    offers: {
-      '@type': 'Offer',
-      price: '0.00',
-      priceCurrency: 'BGN',
-    },
-    description: pageData.metaDescription,
-  };
-
+export default function Page() {
+  const schemas = homeSchemas('bg');
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
-      />
-      <BgLandingPageStudio pageData={pageData} initialFormat="jpg" />
-    </>
+    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
+      {schemas.map((schema, index) => (
+        <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      ))}
+      <SiteHeader lang="bg" alternateHref="/en/" />
+      <main id="main-content" className="flex-1">
+        <HomeExperience lang="bg" />
+      </main>
+      <SiteFooter lang="bg" />
+    </div>
   );
 }

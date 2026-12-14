@@ -78,46 +78,6 @@ export const metadata: Metadata = {
   },
 };
 
-const globalWebsiteSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: SITE_NAME,
-  alternateName: 'PDFDaVinci Client-Side PDF Converter',
-  url: `${SITE_URL}/`,
-  inLanguage: 'en-US',
-  publisher: {
-    '@type': 'Organization',
-    name: SITE_NAME,
-    url: `${SITE_URL}/`,
-    legalName: SITE_CONFIG.operator.legalName,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'zh.k. Bratya Miladinovi, bl. 117, ent. 7',
-      addressLocality: 'Burgas',
-      addressCountry: 'BG',
-    },
-    email: SITE_CONFIG.operator.contactEmail,
-    contactPoint: [
-      {
-        '@type': 'ContactPoint',
-        email: SITE_CONFIG.operator.contactEmail,
-        contactType: 'corporate & legal inquiries',
-        availableLanguage: ['English', 'Bulgarian'],
-      },
-      {
-        '@type': 'ContactPoint',
-        email: SITE_CONFIG.operator.supportEmail,
-        contactType: 'customer support',
-        availableLanguage: ['English', 'Bulgarian'],
-      },
-    ],
-    logo: {
-      '@type': 'ImageObject',
-      url: `${SITE_URL}/icon.svg`,
-    },
-  },
-};
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -157,10 +117,6 @@ export default function RootLayout({
               })();
             `,
           }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(globalWebsiteSchema) }}
         />
       </head>
       <body className="min-h-screen font-sans antialiased">

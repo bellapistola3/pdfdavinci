@@ -1,139 +1,300 @@
 {
   "brand": {
     "name": "PDFDaVinci",
-    "tagline": "Browser-based PDF tools",
-    "badge": "Browser-Local"
+    "tagline": "PDF tools in your browser",
+    "badge": "On your device"
   },
   "nav": {
     "home": "Home",
-    "allTools": "All Tools",
+    "allTools": "All tools",
     "guides": "Guides",
     "about": "About",
     "contact": "Contact",
     "skipToContent": "Skip to main content",
-    "switchLang": "Български"
+    "switchLang": "Български",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "home": {
-    "metaTitle": "PDFDaVinci — Free Browser-Based PDF Tools",
-    "metaDescription": "Free PDF tools that process files directly in your browser. Merge, split, compress, rotate, or convert PDF to JPG, Word, or Text without sending files to our servers.",
+    "metaTitle": "Free PDF tools in your browser | PDFDaVinci",
+    "metaDescription": "Merge, split, compress, rotate and convert PDFs in your browser. Free, no account, and files are not sent to a server.",
     "h1": "All PDF tools. Free. Your files never leave your device.",
-    "subtitle": "Merge, split, compress, rotate, unlock, or convert PDFs directly inside your browser. No sign-up, no server file transfers.",
-    "searchPlaceholder": "Search PDF tools (e.g. Merge, Compress, Word, JPG)...",
+    "subtitle": "Pick a tool, choose a file, and download the result. Nothing is sent to our servers.",
+    "searchPlaceholder": "Search tools",
+    "searchLabel": "Search tools",
     "trustStrip": "No sign-up · Free · Files stay on your device",
     "howItWorksTitle": "How it works",
-    "step1Title": "1. Select your file",
-    "step1Desc": "Choose one or more files from your device or drag them into the workspace.",
-    "step2Title": "2. Process in your browser",
-    "step2Desc": "Your device processes pages locally without sending files to a server.",
-    "step3Title": "3. Download your result",
-    "step3Desc": "Save your output file immediately with no account required."
+    "step1Title": "Select a file",
+    "step1Desc": "Choose a PDF or images from your device.",
+    "step2Title": "Your browser does the work",
+    "step2Desc": "Pages are processed on this device. You can watch the Network tab stay quiet.",
+    "step3Title": "Download the result",
+    "step3Desc": "Save the new file. No account.",
+    "suggestTitle": "Not sure which tool?",
+    "suggestBody": "Select a PDF here and we will list tools that can open it.",
+    "privateTitle": "Why it stays on your device",
+    "privateBody": "The tools run in the page you already have open. We do not receive the file, its name, or its text.",
+    "checkTitle": "Check it yourself",
+    "compareTitle": "How files are handled",
+    "compareNote": "December 2026. This describes where a file goes. It is not a claim about speed or quality.",
+    "faqTitle": "Questions",
+    "guidesTitle": "Guides",
+    "showAll": "Show all",
+    "showLess": "Show fewer",
+    "noResults": "No tool matches that search.",
+    "sceneMerge": "Pages joining into one PDF",
+    "sceneImages": "A PDF becoming page images",
+    "sceneWord": "A PDF becoming an editable document"
   },
   "dropzone": {
-    "selectButton": "Select PDF File",
-    "selectMultipleButton": "Select PDF Files",
-    "selectImagesButton": "Select JPG / PNG Images",
-    "dragHint": "or drag and drop files here",
+    "selectButton": "Select PDF",
+    "selectMultipleButton": "Select PDFs",
+    "selectImagesButton": "Select JPG or PNG",
+    "dragHint": "or drop files here",
     "privacyNote": "Your files are processed in your browser and are never sent to our servers. You can check this yourself in the Network tab.",
-    "processing": "Processing in your browser...",
-    "cancel": "Start Over",
-    "invalidType": "Please select a valid file for this tool.",
+    "processing": "Working in your browser…",
+    "cancel": "Start over",
+    "invalidType": "This file is not the type this tool can open.",
     "moveUp": "Move up",
     "moveDown": "Move down",
     "remove": "Remove"
   },
+  "ui": {
+    "failed": "Something went wrong. Try a smaller file or a different browser.",
+    "tooLarge": "This file is over 200 MB. Try a smaller one so the tab does not run out of memory.",
+    "pageLabel": "Page",
+    "deletePage": "Delete",
+    "format": "Format",
+    "pagesOptional": "Pages (optional)",
+    "mode": "Mode",
+    "byRange": "By ranges (1-3, 5)",
+    "everyN": "Every N pages",
+    "allPages": "Each page as its own PDF",
+    "range": "Pages",
+    "compression": "Compression",
+    "light": "Light — structure only, text stays selectable",
+    "recommended": "Recommended — redraw pages at 150 DPI",
+    "strong": "Strong — redraw at 72 DPI, text will not be selectable",
+    "angle": "Turn all pages",
+    "pageSize": "Page size",
+    "fitImage": "Fit the image",
+    "wordImages": "Also embed a picture of each page",
+    "wordNote": "Works best on PDFs that already contain text. Scanned pages need OCR, which this tool does not do.",
+    "password": "Open password, if the file asks for one",
+    "passwordHint": "We never try passwords. If an open password is required, pages are redrawn into a new PDF and text may not stay selectable.",
+    "pageNumberFormat": "Number style",
+    "fmtN": "1, 2, 3",
+    "fmtPage": "Page 1 of N",
+    "fmtBg": "Страница 1 от N",
+    "watermark": "Watermark text",
+    "signature": "Name to place on the last page",
+    "signatureNote": "This is a visual signature only. It is not a qualified electronic signature.",
+    "cropMargin": "Trim each edge (mm)",
+    "grayscaleNote": "Pages are redrawn as gray images at 72 DPI. Text will not be selectable afterwards.",
+    "flattenNote": "Annotations and form fields are dropped. The page content stays, so existing text remains selectable.",
+    "metadataNote": "Clears the title, author, subject, keywords and producer fields stored in the PDF.",
+    "download": "Download",
+    "copyText": "Copy text",
+    "copied": "Copied",
+    "continueWith": "Continue with",
+    "share": "Share this page",
+    "wasUseful": "Was this useful?",
+    "yes": "Yes",
+    "no": "No",
+    "savedLocally": "Saved on this device only. It is not sent to us.",
+    "advertisement": "Advertisement",
+    "addToHome": "You can add PDFDaVinci to your home screen from the browser menu.",
+    "related": "Related tools",
+    "howTo": "How to use it",
+    "faq": "Common questions",
+    "moved": "This page has moved.",
+    "continue": "Continue"
+  },
   "tools": {
-    "pdf-to-jpg": {
-      "name": "PDF to JPG",
-      "shortDesc": "Convert PDF pages into high-resolution JPG or PNG images or a ZIP archive.",
-      "metaTitle": "PDF to JPG – Free, 300 DPI, No Server Transfers | PDFDaVinci",
-      "metaDescription": "Convert PDF pages to 72, 150, or 300 DPI JPG or PNG images locally in your browser. Download single images or a ZIP archive with no sign-up.",
-      "h1": "Convert PDF to JPG",
-      "cta": "Convert to JPG / PNG"
-    },
-    "pdf-to-word": {
-      "name": "PDF to Word",
-      "shortDesc": "Convert PDF documents into true editable .docx files in your browser.",
-      "metaTitle": "PDF to Word (.docx) – Free, No Server Transfers | PDFDaVinci",
-      "metaDescription": "Convert PDF files to editable .docx Word documents directly in your browser without sending confidential files to external servers.",
-      "h1": "Convert PDF to Word",
-      "cta": "Download .DOCX"
-    },
-    "pdf-to-text": {
-      "name": "PDF to Text",
-      "shortDesc": "Extract clean UTF-8 plain text from PDF pages with one-click copy.",
-      "metaTitle": "PDF to Text – Free, No Server Transfers | PDFDaVinci",
-      "metaDescription": "Extract clean UTF-8 text from PDF files locally in your browser. Edit, copy, or download as .txt with zero sign-up.",
-      "h1": "Extract Text from PDF",
-      "cta": "Copy / Download .TXT"
-    },
     "merge-pdf": {
       "name": "Merge PDF",
-      "shortDesc": "Combine multiple PDF files in your chosen order directly in your browser.",
-      "metaTitle": "Merge PDF Files – Free, No Server Transfers | PDFDaVinci",
-      "metaDescription": "Combine multiple PDF documents in any order locally in your browser. No sign-up, no file limits, and zero server transfers.",
-      "h1": "Merge PDF Files",
+      "shortDesc": "Join PDFs in the order you choose.",
+      "metaTitle": "Merge PDF Files – Free, No Upload | PDFDaVinci",
+      "metaDescription": "Join PDF files in the order you set, inside your browser. No account, and the documents are not sent to a server.",
+      "h1": "Merge PDF files",
       "cta": "Merge PDFs"
     },
     "split-pdf": {
       "name": "Split PDF",
-      "shortDesc": "Extract page ranges, split every N pages, or export all pages as a ZIP.",
-      "metaTitle": "Split PDF – Extract Pages Free in Browser | PDFDaVinci",
-      "metaDescription": "Split PDF files by page ranges or extract every page into separate PDFs locally in your browser without sending files to a server.",
+      "shortDesc": "Pull out ranges or save every page.",
+      "metaTitle": "Split PDF – Free, in your browser | PDFDaVinci",
+      "metaDescription": "Split a PDF by page ranges, every N pages, or into one file per page. The document stays in your browser.",
       "h1": "Split PDF",
-      "cta": "Split & Download"
+      "cta": "Split PDF"
     },
-    "compress-pdf": {
-      "name": "Compress PDF",
-      "shortDesc": "Reduce PDF file size locally with Light, Recommended, or Strong compression.",
-      "metaTitle": "Compress PDF – Reduce Size Free in Browser | PDFDaVinci",
-      "metaDescription": "Shrink PDF file sizes locally in your browser with Light, Recommended, or Strong compression levels and zero server transfers.",
-      "h1": "Compress PDF",
-      "cta": "Compress PDF"
+    "organize-pdf": {
+      "name": "Organize PDF",
+      "shortDesc": "Reorder pages with buttons, not only dragging.",
+      "metaTitle": "Organize PDF Pages – Free | PDFDaVinci",
+      "metaDescription": "Change the page order of a PDF in your browser. Move pages up or down with buttons and download one file.",
+      "h1": "Organize PDF pages",
+      "cta": "Save new order"
+    },
+    "delete-pdf-pages": {
+      "name": "Delete PDF pages",
+      "shortDesc": "Remove the pages you tick and keep the rest.",
+      "metaTitle": "Delete PDF Pages – Free | PDFDaVinci",
+      "metaDescription": "Remove selected pages from a PDF in your browser and download the pages you kept. At least one page must remain.",
+      "h1": "Delete PDF pages",
+      "cta": "Delete pages"
+    },
+    "extract-pdf-pages": {
+      "name": "Extract PDF pages",
+      "shortDesc": "Save a chosen range as a new PDF.",
+      "metaTitle": "Extract PDF Pages – Free | PDFDaVinci",
+      "metaDescription": "Copy the pages you name, such as 1-3 or 5, into a new PDF. The original file stays on your device.",
+      "h1": "Extract PDF pages",
+      "cta": "Extract pages"
     },
     "rotate-pdf": {
       "name": "Rotate PDF",
-      "shortDesc": "Rotate all PDF pages by 90°, 180°, or 270° cleanly in your browser.",
-      "metaTitle": "Rotate PDF Pages – Free, No Server Transfers | PDFDaVinci",
-      "metaDescription": "Rotate PDF pages 90, 180, or 270 degrees directly in your browser without uploading files to external servers.",
+      "shortDesc": "Turn every page by 90, 180 or 270 degrees.",
+      "metaTitle": "Rotate PDF Pages – Free | PDFDaVinci",
+      "metaDescription": "Rotate every page of a PDF by 90, 180 or 270 degrees in your browser and download the turned file.",
       "h1": "Rotate PDF",
-      "cta": "Rotate & Download"
+      "cta": "Rotate PDF"
+    },
+    "compress-pdf": {
+      "name": "Compress PDF",
+      "shortDesc": "Make a smaller copy, or keep the file if it is already small.",
+      "metaTitle": "Compress PDF – Free, in browser | PDFDaVinci",
+      "metaDescription": "Reduce a PDF in your browser with light, recommended or strong settings. If the copy would be larger, you get the original.",
+      "h1": "Compress PDF",
+      "cta": "Compress PDF"
+    },
+    "pdf-to-jpg": {
+      "name": "PDF to JPG",
+      "shortDesc": "Save pages as JPG or PNG at screen or print resolution.",
+      "metaTitle": "PDF to JPG – 72, 150, 300 DPI | PDFDaVinci",
+      "metaDescription": "Turn PDF pages into JPG or PNG at 72, 150 or 300 DPI. Images download in a zip. Processing stays in your browser.",
+      "h1": "PDF to JPG",
+      "cta": "Create images"
+    },
+    "pdf-to-png": {
+      "name": "PDF to PNG",
+      "shortDesc": "Save pages as PNG, or switch to JPG.",
+      "metaTitle": "PDF to PNG – Free, real DPI | PDFDaVinci",
+      "metaDescription": "Export PDF pages as PNG or JPG at 72, 150 or 300 DPI. A zip downloads to your device. Files are not sent to a server.",
+      "h1": "PDF to PNG",
+      "cta": "Create PNG files"
+    },
+    "pdf-to-word": {
+      "name": "PDF to Word",
+      "shortDesc": "Build a real .docx from the text in the PDF.",
+      "metaTitle": "PDF to Word .docx – Free | PDFDaVinci",
+      "metaDescription": "Create a real .docx from a text PDF in your browser. Scanned pages are not recognized. No watermark is added to the file.",
+      "h1": "PDF to Word",
+      "cta": "Create .docx"
+    },
+    "pdf-to-text": {
+      "name": "PDF to text",
+      "shortDesc": "Copy the text layer, with punctuation kept next to words.",
+      "metaTitle": "PDF to Text – Free extract | PDFDaVinci",
+      "metaDescription": "Extract the text layer of a PDF to UTF-8, copy it, or download a .txt file. The PDF is read only in your browser.",
+      "h1": "PDF to text",
+      "cta": "Extract text"
     },
     "jpg-to-pdf": {
       "name": "JPG to PDF",
-      "shortDesc": "Turn JPG and PNG images into a clean A4, Letter, or Fit PDF document.",
-      "metaTitle": "JPG to PDF – Convert Images Free in Browser | PDFDaVinci",
-      "metaDescription": "Convert JPG and PNG images into a multi-page PDF locally in your browser. Choose page size and orientation with zero server transfers.",
-      "h1": "Convert JPG to PDF",
+      "shortDesc": "Place JPG or PNG images on A4, Letter or a fitted page.",
+      "metaTitle": "JPG to PDF – Free, in browser | PDFDaVinci",
+      "metaDescription": "Turn JPG and PNG images into a PDF on A4, Letter or a page fitted to the picture. Reorder files before you create it.",
+      "h1": "JPG to PDF",
       "cta": "Create PDF"
+    },
+    "add-page-numbers": {
+      "name": "Page numbers",
+      "shortDesc": "Add 1, Page 1 of N, or Страница 1 от N.",
+      "metaTitle": "Add PDF Page Numbers – Free | PDFDaVinci",
+      "metaDescription": "Print page numbers on a PDF in your browser, including Cyrillic “Страница 1 от N”. Download the numbered file.",
+      "h1": "Add page numbers",
+      "cta": "Add numbers"
+    },
+    "add-watermark": {
+      "name": "Watermark",
+      "shortDesc": "Stamp your own words across each page.",
+      "metaTitle": "Add a PDF Watermark – Free | PDFDaVinci",
+      "metaDescription": "Place your own words across each page of a PDF. The site does not add its own mark. The file stays in your browser.",
+      "h1": "Add a watermark",
+      "cta": "Add watermark"
+    },
+    "sign-pdf": {
+      "name": "Sign PDF",
+      "shortDesc": "Place a typed name. Not a qualified signature.",
+      "metaTitle": "Sign a PDF visually – Free | PDFDaVinci",
+      "metaDescription": "Place a typed name on the last page of a PDF. This is a visual mark, not a qualified electronic signature.",
+      "h1": "Sign a PDF",
+      "cta": "Place name"
+    },
+    "crop-pdf": {
+      "name": "Crop PDF",
+      "shortDesc": "Trim the same margin from every edge.",
+      "metaTitle": "Crop PDF Margins – Free | PDFDaVinci",
+      "metaDescription": "Trim the same margin, in millimetres, from every edge of every page. The PDF is cropped in your browser.",
+      "h1": "Crop a PDF",
+      "cta": "Crop PDF"
+    },
+    "flatten-pdf": {
+      "name": "Flatten PDF",
+      "shortDesc": "Drop annotations and form fields. Text stays selectable.",
+      "metaTitle": "Flatten a PDF – Free | PDFDaVinci",
+      "metaDescription": "Remove annotations and form fields by copying pages into a new PDF. Existing text stays selectable. Files stay on your device.",
+      "h1": "Flatten a PDF",
+      "cta": "Flatten PDF"
+    },
+    "remove-metadata": {
+      "name": "Remove metadata",
+      "shortDesc": "Clear title, author and other info fields.",
+      "metaTitle": "Remove PDF Metadata – Free | PDFDaVinci",
+      "metaDescription": "Clear the title, author, subject, keywords and producer stored in a PDF. The page content is left as it is.",
+      "h1": "Remove PDF metadata",
+      "cta": "Clear info fields"
+    },
+    "grayscale-pdf": {
+      "name": "Grayscale PDF",
+      "shortDesc": "Redraw pages in gray. Text will not be selectable.",
+      "metaTitle": "Grayscale PDF – Free, in browser | PDFDaVinci",
+      "metaDescription": "Redraw each page as a gray image at 72 DPI and save a new PDF. Text will not be selectable after this step.",
+      "h1": "Grayscale PDF",
+      "cta": "Make grayscale"
     },
     "unlock-pdf": {
       "name": "Unlock PDF",
-      "shortDesc": "Remove printing/copying restrictions from PDFs you own or unlock with your password.",
-      "metaTitle": "Unlock PDF – Remove Restrictions Free in Browser | PDFDaVinci",
-      "metaDescription": "Remove PDF permission restrictions locally in your browser for documents you own. No password cracking and zero server transfers.",
-      "h1": "Unlock PDF",
+      "shortDesc": "Open a file you already have the password for.",
+      "metaTitle": "Unlock PDF – password you know | PDFDaVinci",
+      "metaDescription": "Open a PDF with the password you already know, or clear owner restrictions when the file opens without one. No guessing.",
+      "h1": "Unlock a PDF",
       "cta": "Unlock PDF"
     }
   },
   "categories": {
-    "all": "All Tools",
-    "convert_from_pdf": "Convert from PDF",
+    "all": "All",
+    "convert_from_pdf": "From PDF",
     "organize": "Organize",
     "optimize": "Optimize",
-    "convert_to_pdf": "Convert to PDF",
+    "convert_to_pdf": "To PDF",
+    "edit": "Edit",
     "security": "Security"
   },
   "footer": {
-    "cookieSettings": "Cookie Settings",
-    "privacy": "Privacy Policy",
-    "terms": "Terms of Service",
-    "about": "About Us",
+    "cookieSettings": "Cookie settings",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "about": "About",
     "contact": "Contact",
-    "licenses": "Open Source Licenses"
+    "licenses": "Licences",
+    "security": "Security",
+    "guides": "Guides",
+    "tools": "All tools"
   },
   "notFound": {
     "title": "Page not found",
-    "description": "The page you requested does not exist. Choose one of our browser-based PDF tools below.",
-    "backHome": "Go to Home"
+    "description": "That address is not on PDFDaVinci. Search the tools or go back home.",
+    "backHome": "Back to home"
   }
 }

@@ -1,31 +1,19 @@
 'use client';
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import {
-  ArrowDown,
-  ArrowUp,
-  Check,
-  FileUp,
-  Globe,
-  ShieldCheck,
-  Trash2,
-} from 'lucide-react';
+import { ArrowDown, ArrowUp, Check, FileUp, Trash2 } from 'lucide-react';
 import type { SupportedLang, ToolRegistryEntry } from '@/lib/tools/registry';
-import { getToolUrl } from '@/lib/tools/registry';
+import { getReadyTools, getToolUrl } from '@/lib/tools/registry';
 import { getDictionary } from '@/lib/i18n';
 import { fileSession } from '@/lib/session/fileSession';
-import type { SupportedDpi, ImageExportFormat } from '@/lib/engines/pdfToImages';
-import type { SplitMode } from '@/lib/engines/splitPdf';
-import type { CompressionLevel } from '@/lib/engines/compressPdf';
-import type { RotationAngle } from '@/lib/engines/rotatePdf';
-import type { PageSizeOption } from '@/lib/engines/imagesToPdf';
+import { executeTool, type ToolOptions } from '@/lib/tools/executeTool';
+import { track } from '@/lib/analytics';
 
 interface ToolShellProps {
   lang: SupportedLang;
   tool: ToolRegistryEntry;
-  otherLangHref: string;
 }
 
 function formatBytes(bytes: number): string {
@@ -35,14 +23,14 @@ function formatBytes(bytes: number): string {
   return `${(kb / 1024).toFixed(2)} MB`;
 }
 
-export default function ToolShell({ lang, tool, otherLangHref }: ToolShellProps) {
+export default function ToolShell({ lang, tool }: ToolShellProps) {
   const dict = getDictionary(lang);
+  const ui = dict.ui;
   const router = useRouter();
   const toolStrings = dict.tools[tool.id as keyof typeof dict.tools];
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
-
-  const isMultiFile = tool.id === 'merge-pdf' || tool.id === 'jpg-to-pdf';
-  const isImageInput = tool.id === 'jpg-to-pdf';
+  const fileInputRef = React.useRef<HTMLInputElement | null>(null);
+  const isMultiFile = tool.multiple;
+  const isImageInput = tool.input === 'images';
 
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -50,31 +38,59 @@ export default function ToolShell({ lang, tool, otherLangHref }: ToolShellProps)
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [resultSummary, setResultSummary] = useState<string | null>(null);
   const [resultBlob, setResultBlob] = useState<Blob | null>(null);
-  const [resultFileName, setResultFileName] = useState<string>('output.pdf');
-  const [extractedText, setExtractedText] = useState<string>('');
+  const [resultFileName, setResultFileName] = useState('output.pdf');
+  const [extractedText, setExtractedText] = useState('');
   const [copied, setCopied] = useState(false);
+  const [downloaded, setDownloaded] = useState(false);
+  const [feedback, setFeedback] = useState<'yes' | 'no' | null>(null);
+  const [showHomeHint, setShowHomeHint] = useState(false);
+  const [pageOrder, setPageOrder] = useState<number[]>([]);
+  const [deletePages, setDeletePages] = useState<number[]>([]);
 
-  // Tool-specific options
-  const [dpi, setDpi] = useState<SupportedDpi>(150);
-  const [imgFormat, setImgFormat] = useState<ImageExportFormat>('jpeg');
-  const [pageRange, setPageRange] = useState('');
-  const [includeWordImages, setIncludeWordImages] = useState(false);
-  const [splitMode, setSplitMode] = useState<SplitMode>('ranges');
-  const [splitEveryN, setSplitEveryN] = useState(1);
-  const [compressLevel, setCompressLevel] = useState<CompressionLevel>('recommended');
-  const [rotateAngle, setRotateAngle] = useState<RotationAngle>(90);
-  const [pageSize, setPageSize] = useState<PageSizeOption>('a4');
-  const [unlockPassword, setUnlockPassword] = useState('');
+  const [options, setOptions] = useState<ToolOptions>({
+    dpi: 72,
+    imgFormat: tool.id === 'pdf-to-png' ? 'png' : 'jpeg',
+    pageRange: '',
+    includeWordImages: false,
+    splitMode: 'ranges',
+    splitEveryN: 1,
+    compressLevel: 'light',
+    rotateAngle: 90,
+    pageSize: 'a4',
+    password: '',
+    pageOrder: [],
+    deletePages: [],
+    pageNumberFormat: lang === 'bg' ? 'bg_n_of_n' : 'page_n_of_n',
+    watermarkText: '',
+    signText: '',
+    cropMarginMm: 10,
+  });
 
-  // Support tool chaining via in-memory fileSession
   useEffect(() => {
     const chained = fileSession.getLastResult();
     if (chained && !isImageInput && chained.fileName.toLowerCase().endsWith('.pdf')) {
-      const f = new File([chained.blob], chained.fileName, { type: 'application/pdf' });
-      setSelectedFiles([f]);
+      setSelectedFiles([new File([chained.blob], chained.fileName, { type: 'application/pdf' })]);
       fileSession.clear();
     }
   }, [isImageInput]);
+
+  useEffect(() => {
+    if (selectedFiles.length !== 1 || tool.input !== 'pdf') return;
+    if (tool.id !== 'organize-pdf' && tool.id !== 'delete-pdf-pages') return;
+    let cancel = false;
+    (async () => {
+      const { getPdfPageCount } = await import('@/lib/engines/pageOps');
+      const count = await getPdfPageCount(await selectedFiles[0].arrayBuffer());
+      if (cancel) return;
+      setPageOrder(Array.from({ length: count }, (_, index) => index + 1));
+      setDeletePages([]);
+    })().catch((err: unknown) => {
+      if (!cancel) setErrorMsg(err instanceof Error ? err.message : ui.failed);
+    });
+    return () => {
+      cancel = true;
+    };
+  }, [selectedFiles, tool.id, tool.input, ui.failed]);
 
   const handleFilesAdded = useCallback(
     async (fileList: FileList | null) => {
@@ -82,632 +98,450 @@ export default function ToolShell({ lang, tool, otherLangHref }: ToolShellProps)
       setErrorMsg(null);
       setResultBlob(null);
       setResultSummary(null);
-
+      setDownloaded(false);
       const { detectFileMagicBytes } = await import('@/lib/engines/validators');
       const incoming = Array.from(fileList);
       const valid: File[] = [];
-
-      for (const f of incoming) {
-        const header = await f.slice(0, 1024).arrayBuffer();
+      for (const file of incoming) {
+        const header = await file.slice(0, 1024).arrayBuffer();
         const kind = detectFileMagicBytes(header);
         if (isImageInput) {
           if (kind !== 'jpeg' && kind !== 'png') {
-            setErrorMsg(`"${f.name}": ${dict.dropzone.invalidType}`);
+            setErrorMsg(`"${file.name}": ${dict.dropzone.invalidType}`);
             return;
           }
         } else if (kind !== 'pdf') {
-          setErrorMsg(`"${f.name}": ${dict.dropzone.invalidType}`);
+          setErrorMsg(`"${file.name}": ${dict.dropzone.invalidType}`);
           return;
         }
-        valid.push(f);
+        if (file.size > 200 * 1024 * 1024) {
+          setErrorMsg(ui.tooLarge);
+          return;
+        }
+        valid.push(file);
       }
-
+      track('file_selected', { tool: tool.id, count: valid.length });
       setSelectedFiles((prev) => (isMultiFile ? [...prev, ...valid] : [valid[0]]));
     },
-    [dict.dropzone.invalidType, isImageInput, isMultiFile]
+    [dict.dropzone.invalidType, isImageInput, isMultiFile, tool.id, ui.tooLarge]
   );
 
-  const moveFile = (idx: number, dir: -1 | 1) => {
+  const moveFile = (index: number, dir: -1 | 1) => {
     setSelectedFiles((prev) => {
       const next = [...prev];
-      const target = idx + dir;
+      const target = index + dir;
       if (target < 0 || target >= next.length) return prev;
-      [next[idx], next[target]] = [next[target], next[idx]];
+      [next[index], next[target]] = [next[target], next[index]];
       return next;
     });
   };
 
-  const removeFile = (idx: number) => {
-    setSelectedFiles((prev) => prev.filter((_, i) => i !== idx));
+  const movePage = (index: number, dir: -1 | 1) => {
+    setPageOrder((prev) => {
+      const next = [...prev];
+      const target = index + dir;
+      if (target < 0 || target >= next.length) return prev;
+      [next[index], next[target]] = [next[target], next[index]];
+      return next;
+    });
   };
 
   const handleRunTool = async () => {
-    if (selectedFiles.length === 0) return;
     setErrorMsg(null);
     setIsProcessing(true);
     setStatusText(dict.dropzone.processing);
-
+    track('tool_started', { tool: tool.id });
+    const started = performance.now();
     try {
-      const zipHelper = await import('@/lib/zipHelper');
-      const primary = selectedFiles[0];
-      const baseName = primary.name.replace(/\.[^.]+$/, '') || 'document';
-
-      if (tool.id === 'pdf-to-jpg') {
-        const engine = await import('@/lib/pdfEngine');
-        const res = await engine.processPdfInRam(
-          primary,
-          2.0,
-          0.92,
-          (p) => setStatusText(`${p.percentage}% — ${p.statusText}`),
-          { dpi, format: imgFormat, pageRange }
-        );
-        const blob = await zipHelper.generateImagesZipBlob(primary.name, res.pages, false);
-        setResultBlob(blob);
-        setResultFileName(`${baseName}-${dpi}dpi.zip`);
-        setResultSummary(`${res.pages.length} ${lang === 'bg' ? 'страници' : 'pages'} @ ${dpi} DPI`);
-      } else if (tool.id === 'pdf-to-word') {
-        const engine = await import('@/lib/pdfEngine');
-        const { createTrueDocxBlob } = await import('@/lib/engines/pdfToDocx');
-        const res = await engine.processPdfInRam(primary, 2.0, 0.9, (p) =>
-          setStatusText(`${p.percentage}% — ${p.statusText}`)
-        );
-        const blob = await createTrueDocxBlob(res.pages, includeWordImages);
-        setResultBlob(blob);
-        setResultFileName(`${baseName}.docx`);
-        setResultSummary(`${res.meta.pageCount} ${lang === 'bg' ? 'страници → .DOCX' : 'pages → .DOCX'}`);
-      } else if (tool.id === 'pdf-to-text') {
-        const engine = await import('@/lib/pdfEngine');
-        const { formatExtractedDocumentText } = await import('@/lib/engines/pdfToText');
-        const res = await engine.processPdfInRam(primary, 1.0, 0.8, (p) =>
-          setStatusText(`${p.percentage}% — ${p.statusText}`)
-        );
-        const cleanTxt = formatExtractedDocumentText(res.pages, true);
-        setExtractedText(cleanTxt);
-        const blob = new Blob([cleanTxt], { type: 'text/plain;charset=utf-8' });
-        setResultBlob(blob);
-        setResultFileName(`${baseName}.txt`);
-        setResultSummary(`${res.meta.pageCount} ${lang === 'bg' ? 'страници' : 'pages'}`);
-      } else if (tool.id === 'merge-pdf') {
-        const { mergePdfBuffers } = await import('@/lib/engines/mergePdf');
-        const buffers = await Promise.all(selectedFiles.map((f) => f.arrayBuffer()));
-        const merged = await mergePdfBuffers(buffers);
-        const blob = new Blob([merged.buffer as ArrayBuffer], { type: 'application/pdf' });
-        setResultBlob(blob);
-        setResultFileName(`${baseName}-merged.pdf`);
-        setResultSummary(`${selectedFiles.length} PDF → ${formatBytes(blob.size)}`);
-      } else if (tool.id === 'split-pdf') {
-        const { splitPdfBuffer } = await import('@/lib/engines/splitPdf');
-        const res = await splitPdfBuffer(await primary.arrayBuffer(), splitMode, {
-          rangeStr: pageRange,
-          everyN: splitEveryN,
-          baseName,
-        });
-        if (res.files.length === 1) {
-          const blob = new Blob([res.files[0].bytes.buffer as ArrayBuffer], { type: 'application/pdf' });
-          setResultBlob(blob);
-          setResultFileName(res.files[0].name);
-          setResultSummary(`1 PDF (${formatBytes(blob.size)})`);
-        } else {
-          setResultBlob(res.zipBlob);
-          setResultFileName(`${baseName}-split.zip`);
-          setResultSummary(`${res.files.length} PDFs (.ZIP)`);
-        }
-      } else if (tool.id === 'compress-pdf') {
-        const { compressPdfBuffer } = await import('@/lib/engines/compressPdf');
-        const buf = await primary.arrayBuffer();
-        let rasterized: Array<{ bytes: Uint8Array; widthPt: number; heightPt: number }> | undefined;
-        if (compressLevel !== 'light') {
-          const engine = await import('@/lib/pdfEngine');
-          const targetDpi: SupportedDpi = compressLevel === 'strong' ? 72 : 150;
-          const quality = compressLevel === 'strong' ? 0.6 : 0.78;
-          const res = await engine.processPdfInRam(primary, 1.5, quality, undefined, { dpi: targetDpi });
-          rasterized = await Promise.all(
-            res.pages.map(async (p) => {
-              const r = await fetch(p.dataUrl);
-              const ab = await r.arrayBuffer();
-              return { bytes: new Uint8Array(ab), widthPt: 595.28, heightPt: 841.89 };
-            })
-          );
-        }
-        const comp = await compressPdfBuffer(buf, compressLevel, rasterized);
-        const blob = new Blob([comp.bytes.buffer as ArrayBuffer], { type: 'application/pdf' });
-        setResultBlob(blob);
-        setResultFileName(`${baseName}-compressed.pdf`);
-        setResultSummary(
-          comp.alreadyOptimized
-            ? `${formatBytes(comp.originalSize)} (${lang === 'bg' ? 'Вече оптимизиран' : 'Already optimized'})`
-            : `${formatBytes(comp.originalSize)} → ${formatBytes(comp.compressedSize)} (−${comp.savedPercentage}%)`
-        );
-      } else if (tool.id === 'rotate-pdf') {
-        const { rotatePdfBuffer } = await import('@/lib/engines/rotatePdf');
-        const rotated = await rotatePdfBuffer(await primary.arrayBuffer(), rotateAngle);
-        const blob = new Blob([rotated.buffer as ArrayBuffer], { type: 'application/pdf' });
-        setResultBlob(blob);
-        setResultFileName(`${baseName}-rotated.pdf`);
-        setResultSummary(`${rotateAngle}° (${formatBytes(blob.size)})`);
-      } else if (tool.id === 'jpg-to-pdf') {
-        const { imagesToPdfBuffers } = await import('@/lib/engines/imagesToPdf');
-        const imgs = await Promise.all(
-          selectedFiles.map(async (f) => ({ buffer: await f.arrayBuffer(), name: f.name }))
-        );
-        const pdfBytes = await imagesToPdfBuffers(imgs, { pageSize });
-        const blob = new Blob([pdfBytes.buffer as ArrayBuffer], { type: 'application/pdf' });
-        setResultBlob(blob);
-        setResultFileName(`${baseName}.pdf`);
-        setResultSummary(`${selectedFiles.length} → PDF (${formatBytes(blob.size)})`);
-      } else if (tool.id === 'unlock-pdf') {
-        const { unlockPdfBuffer } = await import('@/lib/engines/unlockPdf');
-        const unlocked = await unlockPdfBuffer(await primary.arrayBuffer(), unlockPassword);
-        const blob = new Blob([unlocked.bytes.buffer as ArrayBuffer], { type: 'application/pdf' });
-        setResultBlob(blob);
-        setResultFileName(`${baseName}-unlocked.pdf`);
-        setResultSummary(formatBytes(blob.size));
-      }
+      const result = await executeTool(
+        tool.id,
+        selectedFiles,
+        lang,
+        { ...options, pageOrder, deletePages },
+        setStatusText
+      );
+      setResultBlob(result.blob);
+      setResultFileName(result.fileName);
+      setResultSummary(result.summary);
+      setExtractedText(result.text || '');
+      track('tool_succeeded', { tool: tool.id, ms: Math.round(performance.now() - started) });
+      const uses = Number(window.localStorage.getItem('pdfdavinci_success_count') || '0') + 1;
+      window.localStorage.setItem('pdfdavinci_success_count', String(uses));
+      setShowHomeHint(uses >= 2);
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : 'Operation failed.');
+      track('tool_failed', { tool: tool.id });
+      setErrorMsg(err instanceof Error ? err.message : ui.failed);
     } finally {
       setIsProcessing(false);
       setStatusText('');
     }
   };
 
-  const handleDownloadResult = async () => {
+  const handleDownload = async () => {
     if (!resultBlob) return;
     const { triggerBrowserDownload } = await import('@/lib/zipHelper');
     triggerBrowserDownload(resultBlob, resultFileName);
+    setDownloaded(true);
+    track('download_clicked', { tool: tool.id });
   };
 
-  const handleChainTool = (targetId: 'compress-pdf' | 'rotate-pdf' | 'split-pdf') => {
-    if (!resultBlob || !resultFileName.toLowerCase().endsWith('.pdf')) return;
-    fileSession.setLastResult(resultBlob, resultFileName);
-    const targetSlug =
-      lang === 'bg'
-        ? targetId === 'compress-pdf'
-          ? 'kompresirane-na-pdf'
-          : targetId === 'rotate-pdf'
-          ? 'zavartane-na-pdf'
-          : 'razdelyane-na-pdf'
-        : targetId;
-    router.push(`/${lang}/${targetSlug}/`);
-  };
+  const chainTargets = useMemo(
+    () => getReadyTools().filter((entry) => entry.input === 'pdf' && !entry.multiple && entry.id !== tool.id).slice(0, 4),
+    [tool.id]
+  );
 
-  const handleCopyText = async () => {
-    try {
-      await navigator.clipboard.writeText(extractedText);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Ignore clipboard failure
-    }
-  };
+  const selectLabel = isImageInput
+    ? dict.dropzone.selectImagesButton
+    : isMultiFile
+      ? dict.dropzone.selectMultipleButton
+      : dict.dropzone.selectButton;
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-indigo-600 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
-      >
-        {dict.nav.skipToContent}
-      </a>
+    <section aria-labelledby="tool-heading" className="mx-auto w-full max-w-3xl px-4 pb-28 pt-4 sm:px-6 sm:pt-6">
+      <p className="text-center text-xs font-semibold text-slate-600">{dict.home.trustStrip}</p>
+      <h1 id="tool-heading" className="mx-auto mt-2 max-w-2xl text-center text-2xl font-black tracking-tight text-slate-900 sm:text-4xl">
+        {toolStrings.h1}
+      </h1>
+      <p className="mx-auto mt-2 max-w-2xl text-center text-sm text-slate-700">{toolStrings.shortDesc}</p>
 
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:h-16 sm:px-6">
-          <Link href={`/${lang}/`} className="flex min-h-[24px] items-center gap-2 font-black text-slate-900">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-xs font-black text-white">
-              PDF
-            </span>
-            <span className="text-lg tracking-tight">{dict.brand.name}</span>
-          </Link>
+      <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+        <input
+          ref={fileInputRef}
+          data-testid="tool-file-input"
+          type="file"
+          multiple={isMultiFile}
+          accept={isImageInput ? 'image/jpeg,image/png,.jpg,.jpeg,.png' : 'application/pdf,.pdf'}
+          onChange={(event) => handleFilesAdded(event.target.files)}
+          className="sr-only"
+        />
 
-          <Link
-            href={otherLangHref}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-slate-100"
-          >
-            <Globe className="h-3.5 w-3.5 text-indigo-600" />
-            <span>{dict.nav.switchLang}</span>
-          </Link>
-        </div>
-      </header>
+        {selectedFiles.length === 0 ? (
+          <div className="flex flex-col items-center py-2 text-center">
+            <button
+              type="button"
+              data-testid="tool-select"
+              onClick={() => fileInputRef.current?.click()}
+              className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-base font-bold text-white hover:bg-indigo-700"
+            >
+              <FileUp className="h-5 w-5" aria-hidden />
+              <span>{selectLabel}</span>
+            </button>
+            <p className="mt-3 text-xs text-slate-600">{dict.dropzone.dragHint}</p>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            <ul className="space-y-2">
+              {selectedFiles.map((file, index) => (
+                <li key={`${file.name}-${index}`} className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm">
+                  <span className="truncate font-semibold text-slate-900">
+                    {index + 1}. {file.name} ({formatBytes(file.size)})
+                  </span>
+                  <span className="flex items-center gap-1">
+                    {isMultiFile && (
+                      <>
+                        <button type="button" aria-label={dict.dropzone.moveUp} onClick={() => moveFile(index, -1)} disabled={index === 0} className="inline-flex h-8 w-8 items-center justify-center rounded border border-slate-300 bg-white disabled:opacity-40">
+                          <ArrowUp className="h-4 w-4" />
+                        </button>
+                        <button type="button" aria-label={dict.dropzone.moveDown} onClick={() => moveFile(index, 1)} disabled={index === selectedFiles.length - 1} className="inline-flex h-8 w-8 items-center justify-center rounded border border-slate-300 bg-white disabled:opacity-40">
+                          <ArrowDown className="h-4 w-4" />
+                        </button>
+                      </>
+                    )}
+                    <button type="button" aria-label={dict.dropzone.remove} onClick={() => setSelectedFiles((prev) => prev.filter((_, i) => i !== index))} className="inline-flex h-8 w-8 items-center justify-center rounded border border-slate-300 bg-white text-red-700">
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </span>
+                </li>
+              ))}
+            </ul>
 
-      <main id="main-content" className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:py-12">
-        <div className="text-center">
-          <h1 className="text-2xl font-black tracking-tight text-slate-900 sm:text-4xl">
-            {toolStrings.h1}
-          </h1>
-          <p className="mx-auto mt-2 max-w-2xl text-sm text-slate-700 sm:text-base">
-            {toolStrings.shortDesc}
-          </p>
-        </div>
-
-        {/* Upload & Options Workspace */}
-        <section className="mt-6 rounded-2xl border-2 border-dashed border-indigo-300 bg-white p-6 shadow-sm sm:p-8">
-          <input
-            ref={fileInputRef}
-            type="file"
-            multiple={isMultiFile}
-            accept={isImageInput ? 'image/jpeg,image/png,.jpg,.jpeg,.png' : 'application/pdf,.pdf'}
-            onChange={(e) => handleFilesAdded(e.target.files)}
-            className="hidden"
-          />
-
-          {selectedFiles.length === 0 ? (
-            <div className="flex flex-col items-center py-4 text-center">
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                className="inline-flex min-h-[48px] items-center gap-2.5 rounded-xl bg-indigo-600 px-7 py-3.5 text-base font-bold text-white shadow-md transition hover:bg-indigo-700"
-              >
-                <FileUp className="h-5 w-5" />
-                <span>
-                  {isImageInput
-                    ? dict.dropzone.selectImagesButton
-                    : isMultiFile
-                    ? dict.dropzone.selectMultipleButton
-                    : dict.dropzone.selectButton}
-                </span>
-              </button>
-              <p className="mt-3 text-xs font-medium text-slate-600">{dict.dropzone.dragHint}</p>
-            </div>
-          ) : (
-            <div className="space-y-5">
-              {/* File List with WCAG Keyboard Reorder Controls */}
-              <ul className="space-y-2">
-                {selectedFiles.map((f, idx) => (
-                  <li
-                    key={`${f.name}-${idx}`}
-                    className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm"
-                  >
-                    <span className="truncate font-semibold text-slate-900">
-                      {idx + 1}. {f.name} ({formatBytes(f.size)})
-                    </span>
-                    <div className="flex items-center gap-1">
-                      {isMultiFile && (
+            {(tool.id === 'organize-pdf' || tool.id === 'delete-pdf-pages') && (
+              <ol data-testid="page-list" className="space-y-2">
+                {pageOrder.map((pageNumber, index) => (
+                  <li key={`${pageNumber}-${index}`} className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm">
+                    <span className="font-semibold">{ui.pageLabel} {pageNumber}</span>
+                    <span className="flex items-center gap-1">
+                      {tool.id === 'delete-pdf-pages' ? (
+                        <label className="inline-flex min-h-8 items-center gap-2 text-xs font-semibold">
+                          <input
+                            data-testid={`page-delete-${pageNumber}`}
+                            type="checkbox"
+                            checked={deletePages.includes(pageNumber)}
+                            onChange={(event) => {
+                              setDeletePages((prev) =>
+                                event.target.checked ? [...prev, pageNumber] : prev.filter((n) => n !== pageNumber)
+                              );
+                            }}
+                          />
+                          {ui.deletePage}
+                        </label>
+                      ) : (
                         <>
-                          <button
-                            type="button"
-                            aria-label={dict.dropzone.moveUp}
-                            onClick={() => moveFile(idx, -1)}
-                            disabled={idx === 0}
-                            className="min-h-[28px] min-w-[28px] rounded border border-slate-300 bg-white p-1 text-slate-700 disabled:opacity-40"
-                          >
-                            <ArrowUp className="h-3.5 w-3.5" />
+                          <button type="button" data-testid={`page-up-${index}`} aria-label={dict.dropzone.moveUp} onClick={() => movePage(index, -1)} disabled={index === 0} className="inline-flex h-8 w-8 items-center justify-center rounded border border-slate-300 bg-white disabled:opacity-40">
+                            <ArrowUp className="h-4 w-4" />
                           </button>
-                          <button
-                            type="button"
-                            aria-label={dict.dropzone.moveDown}
-                            onClick={() => moveFile(idx, 1)}
-                            disabled={idx === selectedFiles.length - 1}
-                            className="min-h-[28px] min-w-[28px] rounded border border-slate-300 bg-white p-1 text-slate-700 disabled:opacity-40"
-                          >
-                            <ArrowDown className="h-3.5 w-3.5" />
+                          <button type="button" data-testid={`page-down-${index}`} aria-label={dict.dropzone.moveDown} onClick={() => movePage(index, 1)} disabled={index === pageOrder.length - 1} className="inline-flex h-8 w-8 items-center justify-center rounded border border-slate-300 bg-white disabled:opacity-40">
+                            <ArrowDown className="h-4 w-4" />
                           </button>
                         </>
                       )}
-                      <button
-                        type="button"
-                        aria-label={dict.dropzone.remove}
-                        onClick={() => removeFile(idx)}
-                        className="min-h-[28px] min-w-[28px] rounded border border-slate-300 bg-white p-1 text-red-600 hover:bg-red-50"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
+                    </span>
                   </li>
                 ))}
-              </ul>
+              </ol>
+            )}
 
-              {isMultiFile && (
-                <button
-                  type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  className="text-xs font-bold text-indigo-700 hover:underline"
-                >
-                  + {isImageInput ? dict.dropzone.selectImagesButton : dict.dropzone.selectMultipleButton}
-                </button>
-              )}
-
-              {/* Tool-Specific Options */}
-              {tool.id === 'pdf-to-jpg' && (
-                <div className="grid gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-3">
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700">DPI</label>
-                    <select
-                      value={dpi}
-                      onChange={(e) => setDpi(Number(e.target.value) as SupportedDpi)}
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
-                    >
-                      <option value={72}>72 DPI</option>
-                      <option value={150}>150 DPI</option>
-                      <option value={300}>300 DPI</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700">Format</label>
-                    <select
-                      value={imgFormat}
-                      onChange={(e) => setImgFormat(e.target.value as ImageExportFormat)}
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
-                    >
-                      <option value="jpeg">JPG</option>
-                      <option value="png">PNG</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700">
-                      {lang === 'bg' ? 'Страници (по избор)' : 'Pages (optional)'}
-                    </label>
-                    <input
-                      type="text"
-                      value={pageRange}
-                      onChange={(e) => setPageRange(e.target.value)}
-                      placeholder="1-3, 5"
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
-                    />
-                  </div>
-                </div>
-              )}
-
-              {tool.id === 'pdf-to-word' && (
-                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-left text-xs text-slate-700">
-                  <label className="flex cursor-pointer items-center gap-2 font-semibold">
-                    <input
-                      type="checkbox"
-                      checked={includeWordImages}
-                      onChange={(e) => setIncludeWordImages(e.target.checked)}
-                      className="h-4 w-4 rounded border-slate-300 text-indigo-600"
-                    />
-                    <span>
-                      {lang === 'bg'
-                        ? 'Вгради изображения на страниците в .docx файла'
-                        : 'Embed page visual snapshots inside the .docx file'}
-                    </span>
-                  </label>
-                  <p className="mt-2 text-slate-600">
-                    {lang === 'bg'
-                      ? 'Работи най-добре с текстови PDF файлове; сканираните PDF документи изискват OCR.'
-                      : 'Works best on text PDFs; scanned PDFs require OCR.'}
-                  </p>
-                </div>
-              )}
-
-              {tool.id === 'split-pdf' && (
-                <div className="grid gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-2">
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700">
-                      {lang === 'bg' ? 'Режим' : 'Mode'}
-                    </label>
-                    <select
-                      value={splitMode}
-                      onChange={(e) => setSplitMode(e.target.value as SplitMode)}
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
-                    >
-                      <option value="ranges">{lang === 'bg' ? 'По диапазон (напр. 1-3, 5)' : 'By page ranges (e.g. 1-3, 5)'}</option>
-                      <option value="every_n">{lang === 'bg' ? 'На всеки N страници' : 'Every N pages'}</option>
-                      <option value="all_pages">{lang === 'bg' ? 'Всяка страница поотделно (ZIP)' : 'Extract every page (ZIP)'}</option>
-                    </select>
-                  </div>
-                  {splitMode === 'ranges' && (
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700">
-                        {lang === 'bg' ? 'Диапазон' : 'Range'}
-                      </label>
-                      <input
-                        type="text"
-                        value={pageRange}
-                        onChange={(e) => setPageRange(e.target.value)}
-                        placeholder="1-3, 5"
-                        className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
-                      />
-                    </div>
-                  )}
-                  {splitMode === 'every_n' && (
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700">N</label>
-                      <input
-                        type="number"
-                        min={1}
-                        value={splitEveryN}
-                        onChange={(e) => setSplitEveryN(Math.max(1, Number(e.target.value)))}
-                        className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
-                      />
-                    </div>
-                  )}
-                </div>
-              )}
-
-              {tool.id === 'compress-pdf' && (
-                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-left">
-                  <label className="block text-xs font-bold text-slate-700">
-                    {lang === 'bg' ? 'Ниво на компресия' : 'Compression Level'}
-                  </label>
-                  <select
-                    value={compressLevel}
-                    onChange={(e) => setCompressLevel(e.target.value as CompressionLevel)}
-                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
-                  >
-                    <option value="light">{lang === 'bg' ? 'Леко (без загуба на качество)' : 'Light (Lossless structure)'}</option>
-                    <option value="recommended">{lang === 'bg' ? 'Препоръчително (150 DPI)' : 'Recommended (150 DPI)'}</option>
-                    <option value="strong">{lang === 'bg' ? 'Силно (текстът става изображение)' : 'Strong (rasterises text to images)'}</option>
+            {(tool.id === 'pdf-to-jpg' || tool.id === 'pdf-to-png') && (
+              <div className="grid gap-3 sm:grid-cols-3">
+                <label className="text-xs font-bold text-slate-700">
+                  DPI
+                  <select data-testid="dpi" value={options.dpi} onChange={(e) => setOptions({ ...options, dpi: Number(e.target.value) as ToolOptions['dpi'] })} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium">
+                    <option value={72}>72 DPI</option>
+                    <option value={150}>150 DPI</option>
+                    <option value={300}>300 DPI</option>
                   </select>
-                </div>
-              )}
-
-              {tool.id === 'rotate-pdf' && (
-                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-left">
-                  <label className="block text-xs font-bold text-slate-700">
-                    {lang === 'bg' ? 'Ъгъл на завъртане' : 'Rotation Angle'}
-                  </label>
-                  <select
-                    value={rotateAngle}
-                    onChange={(e) => setRotateAngle(Number(e.target.value) as RotationAngle)}
-                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
-                  >
-                    <option value={90}>90°</option>
-                    <option value={180}>180°</option>
-                    <option value={270}>270°</option>
+                </label>
+                <label className="text-xs font-bold text-slate-700">
+                  {ui.format}
+                  <select data-testid="image-format" value={options.imgFormat} onChange={(e) => setOptions({ ...options, imgFormat: e.target.value as ToolOptions['imgFormat'] })} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium">
+                    <option value="jpeg">JPG</option>
+                    <option value="png">PNG</option>
                   </select>
-                </div>
-              )}
-
-              {tool.id === 'jpg-to-pdf' && (
-                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-left">
-                  <label className="block text-xs font-bold text-slate-700">
-                    {lang === 'bg' ? 'Размер на страницата' : 'Page Size'}
-                  </label>
-                  <select
-                    value={pageSize}
-                    onChange={(e) => setPageSize(e.target.value as PageSizeOption)}
-                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
-                  >
-                    <option value="a4">A4</option>
-                    <option value="letter">US Letter</option>
-                    <option value="fit">{lang === 'bg' ? 'Според снимката' : 'Fit to image'}</option>
-                  </select>
-                </div>
-              )}
-
-              {tool.id === 'unlock-pdf' && (
-                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-left text-xs text-slate-700">
-                  <label className="block font-bold">
-                    {lang === 'bg' ? 'Парола (ако файлът изисква)' : 'Password (if required)'}
-                  </label>
-                  <input
-                    type="password"
-                    value={unlockPassword}
-                    onChange={(e) => setUnlockPassword(e.target.value)}
-                    placeholder="••••••••"
-                    className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
-                  />
-                  <p className="mt-2 text-slate-600">
-                    {lang === 'bg'
-                      ? 'Само за PDF документи, които притежаваш — не извършваме разбиване на пароли.'
-                      : 'Only for PDFs you own or have the password for — no password cracking.'}
-                  </p>
-                </div>
-              )}
-
-              {/* Primary Action Row */}
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                <button
-                  type="button"
-                  disabled={isProcessing}
-                  onClick={handleRunTool}
-                  className="min-h-[44px] rounded-xl bg-indigo-600 px-7 py-3 text-sm font-bold text-white shadow-md hover:bg-indigo-700 disabled:opacity-60"
-                >
-                  {isProcessing ? statusText || dict.dropzone.processing : toolStrings.cta}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedFiles([]);
-                    setResultBlob(null);
-                    setResultSummary(null);
-                    setErrorMsg(null);
-                  }}
-                  className="min-h-[44px] rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-100"
-                >
-                  {dict.dropzone.cancel}
-                </button>
+                </label>
+                <label className="text-xs font-bold text-slate-700">
+                  {ui.pagesOptional}
+                  <input data-testid="page-range" value={options.pageRange} onChange={(e) => setOptions({ ...options, pageRange: e.target.value })} placeholder="1-3, 5" className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium" />
+                </label>
               </div>
-            </div>
-          )}
+            )}
 
-          {errorMsg && (
-            <p role="alert" className="mt-4 text-center text-sm font-bold text-red-700">
-              {errorMsg}
-            </p>
-          )}
-
-          {/* Result Screen + Tool Chaining */}
-          {resultBlob && (
-            <div aria-live="polite" className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50 p-5 text-center">
-              <p className="text-sm font-bold text-emerald-900">
-                {resultFileName} {resultSummary ? `— ${resultSummary}` : ''}
-              </p>
-              <div className="mt-4 flex flex-wrap justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={handleDownloadResult}
-                  className="min-h-[44px] rounded-xl bg-emerald-600 px-6 py-2.5 text-sm font-bold text-white hover:bg-emerald-700"
-                >
-                  {lang === 'bg' ? 'Изтегли резултата' : 'Download Result'}
-                </button>
-                {tool.id === 'pdf-to-text' && (
-                  <button
-                    type="button"
-                    onClick={handleCopyText}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-bold text-slate-900"
-                  >
-                    {copied && <Check className="h-4 w-4 text-emerald-600" />}
-                    <span>{copied ? 'Copied!' : lang === 'bg' ? 'Копирай текста' : 'Copy Text'}</span>
-                  </button>
+            {tool.id === 'split-pdf' && (
+              <div className="grid gap-3 sm:grid-cols-2">
+                <label className="text-xs font-bold text-slate-700">
+                  {ui.mode}
+                  <select data-testid="split-mode" value={options.splitMode} onChange={(e) => setOptions({ ...options, splitMode: e.target.value as ToolOptions['splitMode'] })} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium">
+                    <option value="ranges">{ui.byRange}</option>
+                    <option value="every_n">{ui.everyN}</option>
+                    <option value="all_pages">{ui.allPages}</option>
+                  </select>
+                </label>
+                {options.splitMode === 'ranges' && (
+                  <label className="text-xs font-bold text-slate-700">
+                    {ui.range}
+                    <input data-testid="page-range" value={options.pageRange} onChange={(e) => setOptions({ ...options, pageRange: e.target.value })} placeholder="1-2" className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium" />
+                  </label>
+                )}
+                {options.splitMode === 'every_n' && (
+                  <label className="text-xs font-bold text-slate-700">
+                    N
+                    <input data-testid="split-every" type="number" min={1} value={options.splitEveryN} onChange={(e) => setOptions({ ...options, splitEveryN: Math.max(1, Number(e.target.value)) })} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium" />
+                  </label>
                 )}
               </div>
+            )}
 
-              {resultFileName.toLowerCase().endsWith('.pdf') && (
-                <div className="mt-4 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-700">
-                  <span className="font-semibold">
-                    {lang === 'bg' ? 'Продължи с:' : 'Continue with:'}
-                  </span>
-                  {tool.id !== 'compress-pdf' && (
-                    <button
-                      type="button"
-                      onClick={() => handleChainTool('compress-pdf')}
-                      className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-bold hover:bg-slate-100"
-                    >
-                      {dict.tools['compress-pdf'].name}
-                    </button>
-                  )}
-                  {tool.id !== 'rotate-pdf' && (
-                    <button
-                      type="button"
-                      onClick={() => handleChainTool('rotate-pdf')}
-                      className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-bold hover:bg-slate-100"
-                    >
-                      {dict.tools['rotate-pdf'].name}
-                    </button>
-                  )}
-                  {tool.id !== 'split-pdf' && (
-                    <button
-                      type="button"
-                      onClick={() => handleChainTool('split-pdf')}
-                      className="rounded-lg border border-slate-300 bg-white px-2.5 py-1 font-bold hover:bg-slate-100"
-                    >
-                      {dict.tools['split-pdf'].name}
-                    </button>
-                  )}
-                </div>
+            {tool.id === 'extract-pdf-pages' && (
+              <label className="block text-xs font-bold text-slate-700">
+                {ui.range}
+                <input data-testid="page-range" value={options.pageRange} onChange={(e) => setOptions({ ...options, pageRange: e.target.value })} placeholder="1-2, 4" className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium" />
+              </label>
+            )}
+
+            {tool.id === 'compress-pdf' && (
+              <label className="block text-xs font-bold text-slate-700">
+                {ui.compression}
+                <select data-testid="compress-level" value={options.compressLevel} onChange={(e) => setOptions({ ...options, compressLevel: e.target.value as ToolOptions['compressLevel'] })} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium">
+                  <option value="light">{ui.light}</option>
+                  <option value="recommended">{ui.recommended}</option>
+                  <option value="strong">{ui.strong}</option>
+                </select>
+              </label>
+            )}
+
+            {tool.id === 'rotate-pdf' && (
+              <label className="block text-xs font-bold text-slate-700">
+                {ui.angle}
+                <select data-testid="rotate-angle" value={options.rotateAngle} onChange={(e) => setOptions({ ...options, rotateAngle: Number(e.target.value) as ToolOptions['rotateAngle'] })} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium">
+                  <option value={90}>90°</option>
+                  <option value={180}>180°</option>
+                  <option value={270}>270°</option>
+                </select>
+              </label>
+            )}
+
+            {tool.id === 'jpg-to-pdf' && (
+              <label className="block text-xs font-bold text-slate-700">
+                {ui.pageSize}
+                <select data-testid="page-size" value={options.pageSize} onChange={(e) => setOptions({ ...options, pageSize: e.target.value as ToolOptions['pageSize'] })} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium">
+                  <option value="a4">A4</option>
+                  <option value="letter">Letter</option>
+                  <option value="fit">{ui.fitImage}</option>
+                </select>
+              </label>
+            )}
+
+            {tool.id === 'pdf-to-word' && (
+              <label className="flex items-start gap-2 text-sm text-slate-700">
+                <input type="checkbox" className="mt-1" checked={options.includeWordImages} onChange={(e) => setOptions({ ...options, includeWordImages: e.target.checked })} />
+                <span>{ui.wordImages}</span>
+              </label>
+            )}
+
+            {tool.id === 'unlock-pdf' && (
+              <label className="block text-xs font-bold text-slate-700">
+                {ui.password}
+                <input data-testid="password-input" type="password" value={options.password} autoComplete="off" onChange={(e) => setOptions({ ...options, password: e.target.value })} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium" />
+                <span className="mt-1 block font-medium text-slate-600">{ui.passwordHint}</span>
+              </label>
+            )}
+
+            {tool.id === 'add-page-numbers' && (
+              <label className="block text-xs font-bold text-slate-700">
+                {ui.pageNumberFormat}
+                <select data-testid="page-number-format" value={options.pageNumberFormat} onChange={(e) => setOptions({ ...options, pageNumberFormat: e.target.value as ToolOptions['pageNumberFormat'] })} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium">
+                  <option value="n">{ui.fmtN}</option>
+                  <option value="page_n_of_n">{ui.fmtPage}</option>
+                  <option value="bg_n_of_n">{ui.fmtBg}</option>
+                </select>
+              </label>
+            )}
+
+            {tool.id === 'add-watermark' && (
+              <label className="block text-xs font-bold text-slate-700">
+                {ui.watermark}
+                <input data-testid="watermark-text" value={options.watermarkText} onChange={(e) => setOptions({ ...options, watermarkText: e.target.value })} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium" />
+              </label>
+            )}
+
+            {tool.id === 'sign-pdf' && (
+              <label className="block text-xs font-bold text-slate-700">
+                {ui.signature}
+                <input data-testid="sign-text" value={options.signText} onChange={(e) => setOptions({ ...options, signText: e.target.value })} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium" />
+                <span className="mt-1 block font-medium text-slate-600">{ui.signatureNote}</span>
+              </label>
+            )}
+
+            {tool.id === 'crop-pdf' && (
+              <label className="block text-xs font-bold text-slate-700">
+                {ui.cropMargin}
+                <input data-testid="crop-margin" type="number" min={1} max={40} value={options.cropMarginMm} onChange={(e) => setOptions({ ...options, cropMarginMm: Number(e.target.value) })} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium" />
+              </label>
+            )}
+
+            {tool.id === 'grayscale-pdf' && <p className="text-xs text-slate-600">{ui.grayscaleNote}</p>}
+            {tool.id === 'flatten-pdf' && <p className="text-xs text-slate-600">{ui.flattenNote}</p>}
+            {tool.id === 'remove-metadata' && <p className="text-xs text-slate-600">{ui.metadataNote}</p>}
+            {tool.id === 'pdf-to-word' && <p className="text-xs text-slate-600">{ui.wordNote}</p>}
+
+            <div className="tool-actions sticky bottom-0 z-20 -mx-4 flex items-center justify-center gap-3 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0">
+              <button type="button" data-testid="tool-run" disabled={isProcessing} onClick={handleRunTool} className="min-h-12 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-bold text-white hover:bg-indigo-700 disabled:opacity-60">
+                {isProcessing ? statusText || dict.dropzone.processing : toolStrings.cta}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedFiles([]);
+                  setResultBlob(null);
+                  setResultSummary(null);
+                  setErrorMsg(null);
+                  setPageOrder([]);
+                  setDeletePages([]);
+                }}
+                className="min-h-12 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-800"
+              >
+                {dict.dropzone.cancel}
+              </button>
+            </div>
+          </div>
+        )}
+
+        {errorMsg && (
+          <p data-testid="tool-error" role="alert" className="mt-4 text-center text-sm font-bold text-red-700">
+            {errorMsg}
+          </p>
+        )}
+
+        <div aria-live="polite" className="sr-only">
+          {statusText}
+        </div>
+
+        {resultBlob && (
+          <div data-testid="tool-result" className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-center">
+            <p className="text-sm font-bold text-emerald-950">
+              {resultFileName}
+              {resultSummary ? ` — ${resultSummary}` : ''}
+            </p>
+            <div className="mt-3 flex flex-wrap justify-center gap-2">
+              <button type="button" data-testid="tool-download" onClick={handleDownload} className="min-h-12 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white">
+                {ui.download}
+              </button>
+              {tool.id === 'pdf-to-text' && (
+                <button
+                  type="button"
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(extractedText);
+                      setCopied(true);
+                    } catch {
+                      setCopied(false);
+                    }
+                  }}
+                  className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold"
+                >
+                  {copied && <Check className="h-4 w-4" />}
+                  {copied ? ui.copied : ui.copyText}
+                </button>
               )}
             </div>
-          )}
-
-          <div className="mt-6 flex items-center justify-center gap-2 text-xs text-slate-700">
-            <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-700" />
-            <span>{dict.dropzone.privacyNote}</span>
+            {downloaded && resultFileName.toLowerCase().endsWith('.pdf') && (
+              <div className="mt-3 flex flex-wrap items-center justify-center gap-2 text-xs">
+                <span className="font-semibold text-slate-700">{ui.continueWith}</span>
+                {chainTargets.map((target) => (
+                  <button
+                    key={target.id}
+                    type="button"
+                    onClick={() => {
+                      if (!resultBlob) return;
+                      fileSession.setLastResult(resultBlob, resultFileName);
+                      track('chain_clicked', { from: tool.id, to: target.id });
+                      router.push(getToolUrl(lang, target));
+                    }}
+                    className="rounded-lg border border-slate-300 bg-white px-2 py-1 font-bold"
+                  >
+                    {dict.tools[target.id as keyof typeof dict.tools].name}
+                  </button>
+                ))}
+              </div>
+            )}
+            {downloaded && typeof navigator !== 'undefined' && 'share' in navigator && (
+              <button
+                type="button"
+                className="mt-3 text-xs font-bold text-indigo-700"
+                onClick={() => {
+                  navigator.share?.({ title: 'PDFDaVinci', url: window.location.href }).catch(() => undefined);
+                }}
+              >
+                {ui.share}
+              </button>
+            )}
+            {downloaded && (
+              <div className="mt-4 text-xs text-slate-700">
+                <p className="font-semibold">{ui.wasUseful}</p>
+                <div className="mt-2 flex justify-center gap-2">
+                  <button type="button" className="min-h-8 rounded-lg border border-slate-300 bg-white px-3 font-bold" onClick={() => setFeedback('yes')}>{ui.yes}</button>
+                  <button type="button" className="min-h-8 rounded-lg border border-slate-300 bg-white px-3 font-bold" onClick={() => setFeedback('no')}>{ui.no}</button>
+                </div>
+                {feedback && <p className="mt-2">{ui.savedLocally}</p>}
+              </div>
+            )}
+            <p className="mt-4 text-[11px] font-semibold uppercase tracking-wide text-slate-500">{ui.advertisement}</p>
+            <div className="ad-slot-leaderboard mt-1 rounded-lg border border-dashed border-slate-300 bg-white" data-ad-slot="result" />
           </div>
-        </section>
-      </main>
+        )}
+      </div>
 
-      <footer className="border-t border-slate-200 bg-white py-6 text-center text-xs text-slate-700">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-5 px-4">
-          <Link href="/about/" className="inline-flex min-h-[24px] items-center hover:text-indigo-600">
-            {dict.footer.about}
-          </Link>
-          <Link href="/privacy/" className="inline-flex min-h-[24px] items-center hover:text-indigo-600">
-            {dict.footer.privacy}
-          </Link>
-          <Link href="/terms/" className="inline-flex min-h-[24px] items-center hover:text-indigo-600">
-            {dict.footer.terms}
-          </Link>
-          <button
-            type="button"
-            onClick={() => window.dispatchEvent(new CustomEvent('pdfdavinci:open-consent'))}
-            className="inline-flex min-h-[24px] items-center font-semibold text-indigo-700 hover:underline"
-          >
-            {dict.footer.cookieSettings}
-          </button>
-        </div>
-      </footer>
-    </div>
+      <p className="mx-auto mt-4 max-w-2xl text-center text-xs text-slate-600">{dict.dropzone.privacyNote}</p>
+      {showHomeHint && <p className="mt-2 text-center text-xs text-slate-600">{ui.addToHome}</p>}
+    </section>
   );
 }

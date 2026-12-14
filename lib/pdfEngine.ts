@@ -123,7 +123,7 @@ export async function processPdfInRam(
   scaleOrDpi: number = 2.0,
   jpegQuality: number = 0.92,
   onProgress?: (progress: ProcessingProgress) => void,
-  options?: { dpi?: SupportedDpi; format?: ImageExportFormat; pageRange?: string }
+  options?: { dpi?: SupportedDpi; format?: ImageExportFormat; pageRange?: string; grayscale?: boolean }
 ): Promise<{
   meta: PdfDocumentMeta;
   pages: RenderedPage[];
@@ -168,6 +168,9 @@ export async function processPdfInRam(
     if (mimeType === 'image/jpeg') {
       context.fillStyle = '#FFFFFF';
       context.fillRect(0, 0, canvas.width, canvas.height);
+    }
+    if (options?.grayscale) {
+      context.filter = 'grayscale(1)';
     }
 
     await page.render({

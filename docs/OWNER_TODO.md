@@ -1,5 +1,7 @@
 # Owner Action Checklist (`docs/OWNER_TODO.md`)
 
+Status on 14 December 2026: the upgrade branch is ready for review. Nothing has been deployed. Bulgarian pages use “ти” and still need your read. ЕИК is blank on purpose.
+
 Tasks below require the owner's credentials, legal entity details, or external dashboards and **cannot** be automated by the agent.
 
 - [ ] **1. Legal Identity (`site.config.ts`):** Provide `legalName`, `legalForm` (e.g., ЕООД / ООД / ФЛ), `eik` (ЕИК), optional `vatId`, `address`, `contactEmail`, and confirm `governingLaw` (Bulgaria/EU). Have a Bulgarian lawyer review the updated Terms & Privacy pages.
