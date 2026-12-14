@@ -50,7 +50,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     publishedDate: '2026-11-01',
     updatedDate: '2026-11-20',
     author: {
-      name: 'Hristo Dimov',
+      name: 'PDFDaVinci Team',
       role: 'Lead Systems Architect, PDFDaVinci',
     },
     heroSummary:
@@ -177,7 +177,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     publishedDate: '2026-11-03',
     updatedDate: '2026-11-20',
     author: {
-      name: 'Hristo Dimov',
+      name: 'PDFDaVinci Team',
       role: 'Lead Systems Architect, PDFDaVinci',
     },
     heroSummary:
@@ -283,7 +283,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     publishedDate: '2026-11-05',
     updatedDate: '2026-11-20',
     author: {
-      name: 'Hristo Dimov',
+      name: 'PDFDaVinci Team',
       role: 'Lead Systems Architect, PDFDaVinci',
     },
     heroSummary:
@@ -386,7 +386,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     publishedDate: '2026-11-06',
     updatedDate: '2026-11-20',
     author: {
-      name: 'Hristo Dimov',
+      name: 'PDFDaVinci Team',
       role: 'Lead Systems Architect, PDFDaVinci',
     },
     heroSummary:
@@ -480,7 +480,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     publishedDate: '2026-11-08',
     updatedDate: '2026-11-20',
     author: {
-      name: 'Hristo Dimov',
+      name: 'PDFDaVinci Team',
       role: 'Lead Systems Architect, PDFDaVinci',
     },
     heroSummary:
@@ -576,7 +576,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     publishedDate: '2026-11-10',
     updatedDate: '2026-11-20',
     author: {
-      name: 'Hristo Dimov',
+      name: 'PDFDaVinci Team',
       role: 'Lead Systems Architect, PDFDaVinci',
     },
     heroSummary:

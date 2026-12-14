@@ -15,11 +15,11 @@ const op = SITE_CONFIG.operator;
 const pages: Record<string, SitePage> = {
   'en/about': {
     metaTitle: 'About PDFDaVinci | PDFDaVinci',
-    metaDescription: 'PDFDaVinci is a free set of PDF tools that run in your browser. It is operated by Hristo Dimov in Burgas, Bulgaria.',
+    metaDescription: 'PDFDaVinci is a free set of PDF tools that run in your browser. PDFDaVinci Team operates it from Burgas, Bulgaria.',
     h1: 'About',
     alternate: { en: '/en/about/', bg: '/bg/za-nas/' },
     paragraphs: [
-      `PDFDaVinci is operated by ${op.legalName} (${op.legalNameBg}), an individual in ${op.address}.`,
+      `PDFDaVinci Team runs this site from ${op.address}.`,
       `Contact: ${op.contactEmail}. Support: ${op.supportEmail}.`,
       'The tools process files in the visitor’s browser. This site does not offer a server-side conversion API.',
       'There is no company registration number published here because the operator is an individual, not a registered company. If that changes, this page will show the company name and EIK.',
@@ -27,11 +27,11 @@ const pages: Record<string, SitePage> = {
   },
   'bg/za-nas': {
     metaTitle: 'За PDFDaVinci | PDFDaVinci',
-    metaDescription: 'PDFDaVinci е безплатен набор от PDF инструменти, които работят в браузъра. Сайтът се поддържа от Христо Димов в Бургас.',
+    metaDescription: 'PDFDaVinci е безплатен набор от PDF инструменти, които работят в браузъра. Екипът на PDFDaVinci го поддържа от Бургас.',
     h1: 'За нас',
     alternate: { en: '/en/about/', bg: '/bg/za-nas/' },
     paragraphs: [
-      `PDFDaVinci се поддържа от ${op.legalNameBg}, физическо лице, с адрес ${op.addressBg}.`,
+      `Екипът на PDFDaVinci поддържа сайта от адрес ${op.addressBg}.`,
       `Връзка: ${op.contactEmail}. Поддръжка: ${op.supportEmail}.`,
       'Инструментите обработват файловете в браузъра на посетителя. Сайтът няма сървърна услуга за конвертиране.',
       'Тук няма публикуван ЕИК, защото операторът е физическо лице, а не регистрирана фирма. Ако това се промени, страницата ще покаже името на фирмата и ЕИК.',

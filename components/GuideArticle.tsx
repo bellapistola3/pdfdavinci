@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import type { Guide } from '@/lib/content/guides';
 import { guidesFor } from '@/lib/content/guides';
-import { SITE_CONFIG } from '@/lib/siteConfig';
 
 export default function GuideArticle({ guide }: { guide: Guide }) {
   const others = guidesFor(guide.lang).filter((item) => item.slug !== guide.slug);
@@ -12,7 +11,7 @@ export default function GuideArticle({ guide }: { guide: Guide }) {
     datePublished: '2026-12-14',
     dateModified: '2026-12-14',
     inLanguage: guide.lang === 'bg' ? 'bg-BG' : 'en',
-    author: { '@type': 'Person', name: SITE_CONFIG.operator.legalName },
+    author: { '@type': 'Organization', name: 'PDFDaVinci Team' },
   };
   return (
     <article className="mx-auto max-w-3xl px-4 py-8 sm:px-6">

@@ -42,8 +42,13 @@
     "showAll": "Show all",
     "showLess": "Show fewer",
     "noResults": "No tool matches that search.",
+    "sceneHeroTitle": "On this device",
+    "sceneHero": "Choose a file, run the tool, and download the result.",
+    "sceneMergeTitle": "Merge",
     "sceneMerge": "Pages joining into one PDF",
+    "sceneImagesTitle": "Page images",
     "sceneImages": "A PDF becoming page images",
+    "sceneWordTitle": "To Word",
     "sceneWord": "A PDF becoming an editable document"
   },
   "dropzone": {

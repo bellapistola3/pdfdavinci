@@ -42,8 +42,13 @@
     "showAll": "Покажи всички",
     "showLess": "Покажи по-малко",
     "noResults": "Няма инструмент за това търсене.",
+    "sceneHeroTitle": "На това устройство",
+    "sceneHero": "Избери файл, пусни инструмента и свали резултата.",
+    "sceneMergeTitle": "Събиране",
     "sceneMerge": "Страници, които се събират в един PDF",
+    "sceneImagesTitle": "Снимки на страници",
     "sceneImages": "PDF, който става на отделни изображения",
+    "sceneWordTitle": "Към Word",
     "sceneWord": "PDF, който става на документ за редакция"
   },
   "dropzone": {

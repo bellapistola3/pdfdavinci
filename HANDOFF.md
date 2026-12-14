@@ -18,9 +18,9 @@
 
 ## 2. Owner Identity & Constraints
 
-- **Owner:** Hristo Dimov (Bulgarian, communicates in Bulgarian & English)
+- **Owner:** PDFDaVinci Team (Bulgarian, communicates in Bulgarian & English)
 - **Operator Identity (`lib/siteConfig.ts`):**
-  - `legalName`: `Hristo Dimov` (`Христо Димов`)
+  - `legalName`: `PDFDaVinci Team` (`PDFDaVinci Team`)
   - `legalForm`: `Individual Operator` (`Физическо лице`)
   - `address`: `zh.k. Bratya Miladinovi, bl. 117, ent. 7, Burgas, Bulgaria`
   - `contactEmail`: `office@pdfdavinci.com`, `supportEmail`: `support@pdfdavinci.com`

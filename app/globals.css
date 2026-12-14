@@ -74,24 +74,4 @@
     min-height: 280px;
     overflow: hidden;
   }
-
-  .cinematic-sheen {
-    animation: cinematic-sheen 7.5s ease-in-out infinite;
-  }
-}
-
-@keyframes cinematic-sheen {
-  0% { transform: translateX(-20%); }
-  100% { transform: translateX(520%); }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .scene-card {
-    opacity: 0.72;
-    transition: opacity 700ms ease;
-  }
-
-  .scene-card:has(video[autoplay]) {
-    opacity: 1;
-  }
 }

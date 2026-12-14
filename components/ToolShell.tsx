@@ -223,7 +223,7 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
               onClick={() => fileInputRef.current?.click()}
               className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-base font-bold text-white hover:bg-indigo-700"
             >
-              <FileUp className="h-5 w-5" aria-hidden />
+              <FileUp className="h-6 w-6" strokeWidth={1.75} aria-hidden />
               <span>{selectLabel}</span>
             </button>
             <p className="mt-3 text-xs text-slate-600">{dict.dropzone.dragHint}</p>
@@ -240,15 +240,15 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
                     {isMultiFile && (
                       <>
                         <button type="button" aria-label={dict.dropzone.moveUp} onClick={() => moveFile(index, -1)} disabled={index === 0} className="inline-flex h-8 w-8 items-center justify-center rounded border border-slate-300 bg-white disabled:opacity-40">
-                          <ArrowUp className="h-4 w-4" />
+                          <ArrowUp className="h-5 w-5 text-slate-800" strokeWidth={1.75} />
                         </button>
                         <button type="button" aria-label={dict.dropzone.moveDown} onClick={() => moveFile(index, 1)} disabled={index === selectedFiles.length - 1} className="inline-flex h-8 w-8 items-center justify-center rounded border border-slate-300 bg-white disabled:opacity-40">
-                          <ArrowDown className="h-4 w-4" />
+                          <ArrowDown className="h-5 w-5 text-slate-800" strokeWidth={1.75} />
                         </button>
                       </>
                     )}
-                    <button type="button" aria-label={dict.dropzone.remove} onClick={() => setSelectedFiles((prev) => prev.filter((_, i) => i !== index))} className="inline-flex h-8 w-8 items-center justify-center rounded border border-slate-300 bg-white text-red-700">
-                      <Trash2 className="h-4 w-4" />
+                    <button type="button" aria-label={dict.dropzone.remove} onClick={() => setSelectedFiles((prev) => prev.filter((_, i) => i !== index))} className="inline-flex h-8 w-8 items-center justify-center rounded border border-slate-300 bg-white text-slate-800">
+                      <Trash2 className="h-5 w-5" strokeWidth={1.75} />
                     </button>
                   </span>
                 </li>
@@ -278,10 +278,10 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
                       ) : (
                         <>
                           <button type="button" data-testid={`page-up-${index}`} aria-label={dict.dropzone.moveUp} onClick={() => movePage(index, -1)} disabled={index === 0} className="inline-flex h-8 w-8 items-center justify-center rounded border border-slate-300 bg-white disabled:opacity-40">
-                            <ArrowUp className="h-4 w-4" />
+                            <ArrowUp className="h-5 w-5 text-slate-800" strokeWidth={1.75} />
                           </button>
                           <button type="button" data-testid={`page-down-${index}`} aria-label={dict.dropzone.moveDown} onClick={() => movePage(index, 1)} disabled={index === pageOrder.length - 1} className="inline-flex h-8 w-8 items-center justify-center rounded border border-slate-300 bg-white disabled:opacity-40">
-                            <ArrowDown className="h-4 w-4" />
+                            <ArrowDown className="h-5 w-5 text-slate-800" strokeWidth={1.75} />
                           </button>
                         </>
                       )}
@@ -488,7 +488,7 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
                   }}
                   className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold"
                 >
-                  {copied && <Check className="h-4 w-4" />}
+                  {copied && <Check className="h-5 w-5" strokeWidth={1.75} />}
                   {copied ? ui.copied : ui.copyText}
                 </button>
               )}

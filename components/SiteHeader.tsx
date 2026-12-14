@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { Menu, X } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import type { SupportedLang } from '@/lib/tools/registry';
 import { getDictionary } from '@/lib/i18n';
@@ -53,8 +54,7 @@ export default function SiteHeader({ lang, alternateHref }: { lang: SupportedLan
             aria-label={open ? dict.nav.closeMenu : dict.nav.openMenu}
             onClick={() => setOpen((value) => !value)}
           >
-            <span className="sr-only">{open ? dict.nav.closeMenu : dict.nav.openMenu}</span>
-            <span aria-hidden className="block h-0.5 w-4 bg-slate-900 shadow-[0_6px_0_#0f172a,0_-6px_0_#0f172a]" />
+            {open ? <X className="h-6 w-6 text-slate-900" strokeWidth={1.75} aria-hidden /> : <Menu className="h-6 w-6 text-slate-900" strokeWidth={1.75} aria-hidden />}
           </button>
         </div>
       </div>

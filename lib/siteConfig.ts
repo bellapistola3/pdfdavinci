@@ -4,8 +4,8 @@ export const SITE_CONFIG = {
   adsenseClientId: process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || 'ca-pub-8552016454740259',
   googleSiteVerification: '-eLm-jBtjOPY16PRycplu77TwSyIHujm1G5b1DNUUh0',
   operator: {
-    legalName: 'Hristo Dimov',
-    legalNameBg: 'Христо Димов',
+    legalName: 'PDFDaVinci Team',
+    legalNameBg: 'PDFDaVinci Team',
     legalForm: 'Individual Operator',
     legalFormBg: 'Физическо лице',
     // Note: Personal EGN is intentionally omitted from public pages for GDPR/privacy protection.

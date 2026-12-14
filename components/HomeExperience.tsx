@@ -105,9 +105,7 @@ export default function HomeExperience({ lang }: { lang: SupportedLang }) {
             />
           </label>
         </div>
-        <div className="relative hidden min-h-[180px] overflow-hidden rounded-2xl md:block" aria-hidden>
-          <HeroCanvas />
-        </div>
+        <HeroCanvas title={dict.home.sceneHeroTitle} line={dict.home.sceneHero} />
       </div>
 
       <div className="mt-4 flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label={dict.nav.allTools}>
@@ -134,10 +132,8 @@ export default function HomeExperience({ lang }: { lang: SupportedLang }) {
           const Icon = ICONS[tool.id] || Files;
           return (
             <li key={tool.id}>
-              <Link data-testid="tool-card" href={getToolUrl(lang, tool)} prefetch={false} className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-3 shadow-sm transition hover:-translate-y-0.5 hover:border-indigo-400">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-white" style={{ background: tool.accentHex }}>
-                  <Icon className="h-4 w-4" aria-hidden />
-                </span>
+              <Link data-testid="tool-card" href={getToolUrl(lang, tool)} prefetch={false} className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-3 shadow-sm hover:border-slate-400">
+                <Icon className="h-6 w-6 text-slate-800" strokeWidth={1.75} aria-hidden />
                 <span className="mt-2 text-sm font-bold text-slate-900">{copy.name}</span>
                 <span className="mt-1 line-clamp-2 text-xs text-slate-600">{copy.shortDesc}</span>
               </Link>
@@ -188,9 +184,9 @@ export default function HomeExperience({ lang }: { lang: SupportedLang }) {
 
       <ShowcaseBands
         labels={{
-          merge: dict.home.sceneMerge,
-          images: dict.home.sceneImages,
-          word: dict.home.sceneWord,
+          merge: { title: dict.home.sceneMergeTitle, line: dict.home.sceneMerge },
+          images: { title: dict.home.sceneImagesTitle, line: dict.home.sceneImages },
+          word: { title: dict.home.sceneWordTitle, line: dict.home.sceneWord },
         }}
       />
 
