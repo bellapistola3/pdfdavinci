@@ -59,8 +59,8 @@ export default function ConversionPanels({
           <Loader2 className="h-8 w-8 animate-spin" />
         </div>
         <h3 className="text-xl font-extrabold text-slate-900">{progress.statusText}</h3>
-        <p className="mt-1 text-sm text-slate-500">
-          Processing via Mozilla PDF.js Web Worker directly inside your browser RAM...
+        <p className="mt-1 text-sm text-slate-600">
+          Processing locally inside your browser using Mozilla PDF.js...
         </p>
 
         <div className="mx-auto mt-6 h-4 w-full max-w-xl overflow-hidden rounded-full bg-slate-100 p-0.5 shadow-inner">

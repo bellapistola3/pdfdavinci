@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { useState, useCallback } from 'react';
 import Link from 'next/link';
 import Header from './Header';
 import Footer from './Footer';
@@ -8,7 +8,6 @@ import Dropzone from './Dropzone';
 import FileCard from './FileCard';
 import FormatSelector from './FormatSelector';
 import ConversionPanels from './ConversionPanels';
-import ShareGrowthBar from './ShareGrowthBar';
 import SeoContentBlock from './SeoContentBlock';
 import AdBanner from './ads/AdBanner';
 import StickyBottomAd from './ads/StickyBottomAd';
@@ -24,12 +23,10 @@ import {
   Check,
   ChevronRight,
   Cpu,
-  FileUp,
   Home,
   Laptop,
   ShieldCheck,
   Sparkles,
-  Star,
 } from 'lucide-react';
 
 interface PdfConverterWorkspaceProps {
@@ -44,19 +41,6 @@ export default function PdfConverterWorkspace({ pageData }: PdfConverterWorkspac
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
   const [progress, setProgress] = useState<ProcessingProgress | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [showFloatingUploadBar, setShowFloatingUploadBar] = useState<boolean>(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 560) {
-        setShowFloatingUploadBar(true);
-      } else {
-        setShowFloatingUploadBar(false);
-      }
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   const handleFileSelected = useCallback(async (file: File) => {
     setErrorMessage(null);
@@ -125,7 +109,7 @@ export default function PdfConverterWorkspace({ pageData }: PdfConverterWorkspac
           'bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-500/20',
       },
       {
-        title: '100% Local RAM Mode',
+        title: 'Browser-Local Processing',
         subtitle: 'Files never leave your device',
         icon: ShieldCheck,
         iconBg:
@@ -148,8 +132,8 @@ export default function PdfConverterWorkspace({ pageData }: PdfConverterWorkspac
     ],
     '/pdf-to-jpg': [
       {
-        title: '300 DPI HiDPI Output',
-        subtitle: '2.0x supersampled crystal-clear text',
+        title: '2.0x HiDPI Output',
+        subtitle: 'Supersampled crystal-clear text',
         icon: Sparkles,
         iconBg:
           'bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow-md shadow-amber-500/20',
@@ -162,8 +146,8 @@ export default function PdfConverterWorkspace({ pageData }: PdfConverterWorkspac
           'bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-500/20',
       },
       {
-        title: '100% Local RAM Render',
-        subtitle: 'Zero server upload or cloud queues',
+        title: 'Browser-Local Render',
+        subtitle: 'Zero server transfers or queues',
         icon: ShieldCheck,
         iconBg:
           'bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-600/20',
@@ -262,23 +246,11 @@ export default function PdfConverterWorkspace({ pageData }: PdfConverterWorkspac
             </nav>
           )}
 
-          {/* Top Trust & Rating Pill */}
+          {/* Top Trust Pill */}
           <div className="flex flex-wrap items-center justify-center gap-3">
             <div className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-50 px-4 py-1.5 text-xs font-extrabold text-indigo-800 shadow-sm">
               <Cpu className="h-3.5 w-3.5 text-indigo-600" />
               <span>{pageData.badgeText}</span>
-            </div>
-
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1.5 text-xs font-extrabold text-emerald-900 shadow-sm">
-              <div className="flex items-center gap-0.5 text-amber-500">
-                <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-500" />
-                <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-500" />
-                <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-500" />
-                <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-500" />
-                <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-500" />
-              </div>
-              <span>4.9 / 5</span>
-              <span className="font-semibold text-emerald-700">(2,840+ Verified Users)</span>
             </div>
           </div>
 
@@ -373,9 +345,6 @@ export default function PdfConverterWorkspace({ pageData }: PdfConverterWorkspac
             isProcessing={isProcessing}
             progress={progress}
           />
-
-          {/* Viral Product-Led Growth Share & Bookmark Bar */}
-          <ShareGrowthBar />
         </section>
 
         {/* SLOT B (Below Tool): Large rectangle/leaderboard banner right before SEO article */}
@@ -384,34 +353,6 @@ export default function PdfConverterWorkspace({ pageData }: PdfConverterWorkspac
         {/* Full-Width SEO Content Block */}
         <SeoContentBlock pageData={pageData} />
       </main>
-
-      {/* Floating Sticky Bottom Quick-Upload Bar on Scroll (Desktop) */}
-      {showFloatingUploadBar && !hasLoadedFile && (
-        <div className="fixed bottom-4 left-4 right-4 z-30 mx-auto hidden max-w-4xl items-center justify-between rounded-2xl border border-indigo-500/40 bg-slate-950/95 px-6 py-3.5 text-white shadow-2xl backdrop-blur-md md:flex">
-          <div className="flex items-center gap-3.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 font-black text-amber-300">
-              PDF
-            </div>
-            <div>
-              <p className="text-sm font-extrabold text-white">
-                Ready to convert your PDF file in local RAM?
-              </p>
-              <p className="text-xs text-slate-300">
-                100% Free • Zero Cloud Uploads • Instant JPG, Word & Text Export
-              </p>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={scrollToConverter}
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 px-5 py-2.5 text-xs font-extrabold text-slate-950 shadow-md transition hover:from-amber-300 hover:to-amber-400"
-          >
-            <FileUp className="h-4 w-4" />
-            <span>Upload PDF Now ↑</span>
-          </button>
-        </div>
-      )}
 
       <Footer />
 

@@ -9,7 +9,8 @@ import { sanitizeFileName, type RenderedPage } from './pdfEngine';
 export async function generateImagesZipBlob(
   originalFileName: string,
   pages: RenderedPage[],
-  includeExtractedTextFile: boolean = true
+  includeExtractedTextFile: boolean = false,
+  dpi?: number
 ): Promise<Blob> {
   const zip = new JSZip();
   const safeOriginal = sanitizeFileName(originalFileName);
@@ -20,12 +21,16 @@ export async function generateImagesZipBlob(
     throw new Error('Failed to initialize in-memory ZIP folder.');
   }
 
+  const { stampJpegDpi, stampPngDpi } = await import('./engines/imageDpi');
+
   for (const page of pages) {
+    const isPng = page.dataUrl.startsWith('data:image/png');
     const base64Data = page.dataUrl.replace(/^data:image\/(png|jpeg|jpg);base64,/, '');
+    const binary = Uint8Array.from(atob(base64Data), (char) => char.charCodeAt(0));
+    const stamped = dpi ? (isPng ? stampPngDpi(binary, dpi) : stampJpegDpi(binary, dpi)) : binary;
     const paddedPageNum = String(page.pageNumber).padStart(3, '0');
-    imagesFolder.file(`${baseName}-page-${paddedPageNum}.jpg`, base64Data, {
-      base64: true,
-    });
+    const ext = isPng ? 'png' : 'jpg';
+    imagesFolder.file(`${baseName}-page-${paddedPageNum}.${ext}`, stamped);
   }
 
   if (includeExtractedTextFile) {
@@ -38,10 +43,7 @@ export async function generateImagesZipBlob(
       )
       .join('\n\n');
 
-    zip.file(
-      `${baseName}-extracted-text.txt`,
-      `Document: ${originalFileName}\nConverted locally via: https://pdfdavinci.com (100% Client-Side RAM)\nTotal Pages: ${pages.length}\n\n${combinedText}`
-    );
+    zip.file(`${baseName}-extracted-text.txt`, combinedText);
   }
 
   const zipBlob = await zip.generateAsync({

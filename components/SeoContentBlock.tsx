@@ -16,12 +16,10 @@ import {
   Scale,
   ShieldCheck,
   Sparkles,
-  Star,
 } from 'lucide-react';
 import type { PageSeoData } from '@/lib/seoConfig';
 import { GUIDE_ARTICLES } from '@/lib/guidesData';
 import AdBanner from './ads/AdBanner';
-import InteractivePipelineStudio from './InteractivePipelineStudio';
 
 interface SeoContentBlockProps {
   pageData: PageSeoData;
@@ -42,7 +40,7 @@ const specializedToolCards = [
   },
   {
     href: '/pdf-to-jpg/',
-    badge: '300 DPI RASTER',
+    badge: 'HIDPI RASTER',
     title: 'PDF to High-Res JPG (ZIP)',
     description:
       'Render every PDF page at 2.0x Retina resolution and download all images in a single ZIP archive.',
@@ -101,18 +99,12 @@ export default function SeoContentBlock({ pageData }: SeoContentBlockProps) {
           </div>
           <div className="inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50/80 px-4 py-2 text-xs font-extrabold text-emerald-800">
             <ShieldCheck className="h-4 w-4 text-emerald-600" />
-            <span>100% Client-Side RAM • Zero Cloud Latency</span>
+            <span>Processed Locally in Your Browser</span>
           </div>
         </div>
 
-        {/* items-stretch guarantees Left Interactive Studio and Right 3-Step Stack share exact top & bottom edges */}
-        <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
-          {/* Left Column: Interactive Live Format Preview & Quick-Launch Studio */}
-          <InteractivePipelineStudio />
-
-          {/* Right Column: 3 Equal-Flex Steps Aligned Top-to-Bottom with Left Interactive Studio */}
-          <div className="flex h-full flex-col justify-between gap-4 lg:col-span-7">
-            {pageData.howToSteps.map((step, index) => (
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          {pageData.howToSteps.map((step, index) => (
               <div
                 key={step.name}
                 id={`step-${index + 1}`}
@@ -132,78 +124,10 @@ export default function SeoContentBlock({ pageData }: SeoContentBlockProps) {
                 </div>
               </div>
             ))}
-          </div>
         </div>
       </section>
 
-      {/* SECTION 2: Social Proof / User Reviews ("What Our Users Are Saying") */}
-      <section
-        aria-labelledby="reviews-heading"
-        className="mt-10 rounded-3xl border border-slate-200/90 bg-slate-100/80 p-6 shadow-sm sm:p-10"
-      >
-        <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3.5 py-1 text-xs font-extrabold text-emerald-800">
-              <Star className="h-3.5 w-3.5 fill-emerald-600 text-emerald-600" />
-              Trusted by Professionals Worldwide
-            </div>
-            <h2
-              id="reviews-heading"
-              className="mt-2.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl"
-            >
-              What Our Users Are Saying
-            </h2>
-          </div>
-
-          <div className="flex items-center gap-2.5 rounded-2xl border border-slate-200 bg-white px-5 py-3 shadow-sm">
-            <div className="flex items-center gap-0.5 text-emerald-600">
-              <Star className="h-4 w-4 fill-emerald-500 text-emerald-500" />
-              <Star className="h-4 w-4 fill-emerald-500 text-emerald-500" />
-              <Star className="h-4 w-4 fill-emerald-500 text-emerald-500" />
-              <Star className="h-4 w-4 fill-emerald-500 text-emerald-500" />
-              <Star className="h-4 w-4 fill-emerald-500 text-emerald-500" />
-            </div>
-            <span className="text-sm font-extrabold text-slate-900">4.9 / 5</span>
-            <span className="text-xs font-medium text-slate-500">(2,840+ Ratings)</span>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {pageData.reviews.map((rev) => (
-            <div
-              key={rev.title}
-              className="flex h-full flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm transition hover:border-indigo-200 hover:shadow-md"
-            >
-              <div>
-                <div className="mb-4 flex items-center justify-between">
-                  <div className="flex items-center gap-0.5">
-                    <Star className="h-4 w-4 fill-emerald-500 text-emerald-500" />
-                    <Star className="h-4 w-4 fill-emerald-500 text-emerald-500" />
-                    <Star className="h-4 w-4 fill-emerald-500 text-emerald-500" />
-                    <Star className="h-4 w-4 fill-emerald-500 text-emerald-500" />
-                    <Star className="h-4 w-4 fill-emerald-500 text-emerald-500" />
-                  </div>
-                  <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700">
-                    {rev.date}
-                  </span>
-                </div>
-
-                <h3 className="text-base font-extrabold text-slate-900">{rev.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                  &ldquo;{rev.quote}&rdquo;
-                </p>
-              </div>
-
-              <div className="mt-6 border-t border-slate-100 pt-4">
-                <p className="text-sm font-extrabold text-slate-900">{rev.author}</p>
-                <p className="text-xs text-slate-500">{rev.role}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* SLOT C (In-Article AdSense): Between Reviews and Security Banner */}
+      {/* SLOT C (In-Article AdSense): Before Security Banner */}
       <AdBanner slotId="3344556677" variant="in-article" />
 
       {/* SECTION 3: Wide, Spacious Zero-Server Security Compliance Banner */}
@@ -220,10 +144,9 @@ export default function SeoContentBlock({ pageData }: SeoContentBlockProps) {
             Your Confidential Files Never Leave Your Device
           </h2>
           <p className="mt-2.5 text-sm leading-relaxed text-slate-300 sm:text-base">
-            Unlike cloud PDF converters that store your documents for 48 hours on external servers,
-            PDFDaVinci processes 100% of your files locally inside your browser’s volatile RAM with
-            strict Content-Security-Policy (CSP), Magic-Byte PDF signature verification, and
-            disabled script evaluation. Closing your tab immediately purges all memory.
+            Your files are processed in your browser and are never sent to our servers. You can
+            check this yourself in the Network tab of your browser developer tools. Closing your
+            tab clears all temporary data from memory.
           </p>
         </div>
 
@@ -234,8 +157,8 @@ export default function SeoContentBlock({ pageData }: SeoContentBlockProps) {
               <Lock className="h-6 w-6" />
             </div>
             <div>
-              <div className="text-base font-extrabold text-white">256-Bit SSL & CSP</div>
-              <div className="text-xs font-medium text-slate-300">HTTPS & XSS Protected</div>
+              <div className="text-base font-extrabold text-white">HTTPS &amp; CSP</div>
+              <div className="text-xs font-medium text-slate-300">Encrypted Transport</div>
             </div>
           </div>
 
@@ -244,8 +167,8 @@ export default function SeoContentBlock({ pageData }: SeoContentBlockProps) {
               <Cpu className="h-6 w-6" />
             </div>
             <div>
-              <div className="text-base font-extrabold text-white">100% Local RAM</div>
-              <div className="text-xs font-medium text-slate-300">Zero Cloud Uploads</div>
+              <div className="text-base font-extrabold text-white">Browser-Local</div>
+              <div className="text-xs font-medium text-slate-300">Zero Server Transfers</div>
             </div>
           </div>
 
@@ -254,8 +177,8 @@ export default function SeoContentBlock({ pageData }: SeoContentBlockProps) {
               <ShieldCheck className="h-6 w-6" />
             </div>
             <div>
-              <div className="text-base font-extrabold text-white">GDPR & CCPA</div>
-              <div className="text-xs font-medium text-slate-300">Magic-Byte File Check</div>
+              <div className="text-base font-extrabold text-white">File Header Check</div>
+              <div className="text-xs font-medium text-slate-300">Validates %PDF- Format</div>
             </div>
           </div>
 
@@ -376,10 +299,10 @@ export default function SeoContentBlock({ pageData }: SeoContentBlockProps) {
                     JPG Export Quality &amp; Batching
                   </td>
                   <td className="bg-indigo-50/40 px-5 py-3.5 font-bold text-emerald-700">
-                    ✓ 2.0x HiDPI (300 DPI) + 1-Click .ZIP
+                    ✓ 2.0x HiDPI + 1-Click .ZIP
                   </td>
-                  <td className="px-5 py-3.5 text-slate-500">
-                    Compressed 72–150 DPI or paid Pro tier
+                  <td className="px-5 py-3.5 text-slate-600">
+                    Compressed or paid Pro tier
                   </td>
                 </tr>
                 <tr className="hover:bg-slate-50/80">
@@ -387,10 +310,10 @@ export default function SeoContentBlock({ pageData }: SeoContentBlockProps) {
                     Conversion Speed &amp; Queues
                   </td>
                   <td className="bg-indigo-50/40 px-5 py-3.5 font-bold text-emerald-700">
-                    ✓ Sub-Second Web Worker Hardware Speed
+                    ✓ Direct Hardware Processing
                   </td>
-                  <td className="px-5 py-3.5 text-slate-500">
-                    Slow upload/download queues
+                  <td className="px-5 py-3.5 text-slate-600">
+                    Server queues &amp; transfer delays
                   </td>
                 </tr>
               </tbody>
@@ -407,7 +330,7 @@ export default function SeoContentBlock({ pageData }: SeoContentBlockProps) {
                 Explore All Specialized Tools on PDFDaVinci.com
               </div>
               <h3 className="mt-2.5 text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
-                Choose Your Dedicated Local RAM PDF Studio
+                Choose Your Dedicated Browser PDF Studio
               </h3>
             </div>
             <span className="text-xs font-bold text-slate-500">
@@ -513,7 +436,7 @@ export default function SeoContentBlock({ pageData }: SeoContentBlockProps) {
               id="featured-guides-heading"
               className="mt-2.5 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl"
             >
-              In-Depth Guides on Client-Side PDF Conversion, 300 DPI Imaging & GDPR Privacy
+              In-Depth Guides on Client-Side PDF Conversion &amp; Document Privacy
             </h2>
             <p className="mt-1 text-sm text-slate-600">
               Explore our peer-reviewed technical tutorials, zero-trust security audits, and
@@ -541,7 +464,7 @@ export default function SeoContentBlock({ pageData }: SeoContentBlockProps) {
                   <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-indigo-700 ring-1 ring-indigo-200/80">
                     {guide.category}
                   </span>
-                  <span className="text-slate-400">{guide.readTime}</span>
+                  <span className="text-slate-600">{guide.readTime}</span>
                 </div>
                 <h3 className="mt-3 text-base font-extrabold leading-snug text-slate-900 transition-colors group-hover:text-indigo-600">
                   {guide.title}
@@ -570,7 +493,7 @@ export default function SeoContentBlock({ pageData }: SeoContentBlockProps) {
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-bold text-indigo-700">
               <Award className="h-3.5 w-3.5" />
-              About PDFDaVinci (E-E-A-T Verified)
+              About PDFDaVinci
             </div>
             <h2
               id="about-terms-heading"
@@ -579,12 +502,11 @@ export default function SeoContentBlock({ pageData }: SeoContentBlockProps) {
               About Us — Our Mission for Private, Free Document Tools
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600">
-              <strong>PDFDaVinci (pdfdavinci.com)</strong> was engineered by web performance and
-              document security specialists to solve two major problems in the online PDF industry:
-              privacy-invasive cloud uploads and predatory subscription paywalls. By leveraging
-              Mozilla’s PDF.js Web Worker architecture, HTML5 2D Canvas supersampling, and in-memory
-              JSZip streams, we empower millions of users to convert PDFs into JPG, Word (.doc),
-              and Plain Text (.txt) 100% locally inside their own browser RAM.
+              <strong>PDFDaVinci (pdfdavinci.com)</strong> was built to solve two major problems in
+              online PDF tools: privacy-invasive server transfers and deceptive subscription
+              paywalls. By leveraging Mozilla’s PDF.js engine, HTML5 2D Canvas, and in-memory JSZip
+              packaging, PDFDaVinci converts PDFs into JPG, Word (.doc), and Plain Text (.txt)
+              locally inside your own browser.
             </p>
           </div>
           <div className="mt-6 space-y-3 border-t border-slate-100 pt-4">

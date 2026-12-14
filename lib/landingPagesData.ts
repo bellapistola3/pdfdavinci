@@ -44,7 +44,7 @@ export const LANDING_PAGES_DATA: Record<string, LandingPageData> = {
       'Convert PDF to Word online free no signup. Private browser RAM processing with zero cloud uploads—preserve fonts, tables, and layouts with total safety.',
     h1: 'Convert PDF to Word Online Free No Signup',
     heroSubtitle:
-      'Transform complex PDF documents into fully editable Microsoft Word (.doc) files directly inside your browser memory. 100% private client-side execution with zero server uploads.',
+      'Transform complex PDF documents into fully editable Microsoft Word (.doc) files directly inside your browser memory. browser-local client-side execution with zero server uploads.',
     badgeText: '100% LOCAL RAM • ZERO CLOUD UPLOADS',
     convertNowHref: '/pdf-to-word/',
     convertModeLabel: 'Pre-selects Word (.doc) Mode',
@@ -128,7 +128,7 @@ export const LANDING_PAGES_DATA: Record<string, LandingPageData> = {
         description: 'Uses HTML5 Canvas and your device CPU to optimize streams without cloud latency.',
       },
       {
-        title: 'GDPR & HIPAA Compliant',
+        title: 'GDPR & confidential Compliant',
         description: 'Guarantees that sensitive patient records and corporate audits never touch third-party storage.',
       },
       {
@@ -190,7 +190,7 @@ export const LANDING_PAGES_DATA: Record<string, LandingPageData> = {
     convertModeLabel: 'Pre-selects Client-Side Word Mode',
     uniqueContentHeading: 'Client-Side WebAssembly Parsing for Zero-Trust Workflows',
     uniqueContent:
-      'Engineered for enterprise security standards, our specialized PDF to Word converter online free client side establishes a new benchmark for confidential data processing. Conventional conversion portals force users to transmit unencrypted internal reports, customer invoices, and corporate presentations over public networks to unknown third-party cloud infrastructure. PDFDaVinci takes an uncompromising stance on cybersecurity by processing everything strictly on your client workstation. Operating entirely within volatile browser RAM, our zero-trust conversion core leverages high-speed WebAssembly parsing routines to inspect glyph layouts, table boundaries, and inline styles locally. The output document is generated on the fly inside client memory without opening a single outbound network socket for processing. This means zero cloud storage overhead, zero tracking cookies, and complete compliance with strict confidentiality covenants such as HIPAA and European GDPR mandates. You can even disconnect your internet router after loading this page, and your document conversion will proceed seamlessly to completion. Empower your daily administrative workflow with true zero-knowledge document engineering that guarantees unmatched speed and absolute confidentiality.',
+      'Engineered for enterprise security standards, our specialized PDF to Word converter online free client side establishes a new benchmark for confidential data processing. Conventional conversion portals force users to transmit unencrypted internal reports, customer invoices, and corporate presentations over public networks to unknown third-party cloud infrastructure. PDFDaVinci takes an uncompromising stance on cybersecurity by processing everything strictly on your client workstation. Operating entirely within volatile browser RAM, our zero-trust conversion core leverages high-speed WebAssembly parsing routines to inspect glyph layouts, table boundaries, and inline styles locally. The output document is generated on the fly inside client memory without opening a single outbound network socket for processing. This means zero cloud storage overhead, zero tracking cookies, and complete compliance with strict confidentiality covenants such as confidential and European GDPR mandates. You can even disconnect your internet router after loading this page, and your document conversion will proceed seamlessly to completion. Empower your daily administrative workflow with true zero-knowledge document engineering that guarantees unmatched speed and absolute confidentiality.',
     wordCount: 166,
     featurePillars: [
       {
@@ -203,14 +203,14 @@ export const LANDING_PAGES_DATA: Record<string, LandingPageData> = {
       },
       {
         title: 'Enterprise Compliance',
-        description: 'Fulfills rigorous NDA, GDPR Article 28, and HIPAA security isolation standards.',
+        description: 'Fulfills rigorous NDA, GDPR Article 28, and confidential security isolation standards.',
       },
     ],
     faqs: [
       {
         question: 'What does "client-side" conversion mean for enterprise compliance?',
         answer:
-          '"Client-side" means all processing code runs on your workstation. Files never cross corporate firewall perimeters, fulfilling strict GDPR, HIPAA, and NDA privacy standards.',
+          '"Client-side" means all processing code runs on your workstation. Files never cross corporate firewall perimeters, fulfilling strict GDPR, confidential, and NDA privacy standards.',
       },
       {
         question: 'Will this client-side converter work if I disconnect my internet?',
@@ -325,12 +325,12 @@ export const LANDING_PAGES_DATA: Record<string, LandingPageData> = {
     h1: 'Split PDF Online Free Extract Pages No Signup',
     heroSubtitle:
       'Extract specific pages, chapters, or individual sheets from large PDF files. Processed entirely within client-side memory without cloud uploads or user signups.',
-    badgeText: 'PAGE SEGMENTATION • 100% PRIVATE EXECUTION',
+    badgeText: 'PAGE SEGMENTATION • browser-local EXECUTION',
     convertNowHref: '/pdf-to-jpg/',
     convertModeLabel: 'Pre-selects Page Gallery & Split Mode',
     uniqueContentHeading: 'Selective Page Extraction With Complete Sandbox Isolation',
     uniqueContent:
-      'Extracting relevant chapters, invoices, or individual pages from a massive multi-page document should never force you to compromise your security perimeter. You can now split PDF online free extract pages no signup with total technical confidence using our local-first browser environment. Traditional web tools require you to transmit complete books, legal dossiers, and personnel records to cloud clusters just to extract two isolated sheets. This outdated method exposes your organization to third-party data collection and compliance liabilities. PDFDaVinci isolates the entire document segmentation pipeline inside your device random access memory. Through client-side Web Workers, each page is isolated, rendered, and packaged into separate files or individual high-definition graphic assets without communicating with an external host. Zero bytes leave your workstation, and your confidential paperwork remains under your direct physical custody at all times. You do not need to create credentials, pay subscription fees, or verify an email address to get work done. Experience instant, responsive page splitting that respects your device resources and guarantees absolute data isolation on every single export.',
+      'Extracting relevant chapters, invoices, or individual pages from a massive multi-page document should never force you to compromise your security perimeter. You can now split PDF online free extract pages no signup with total technical confidence using our local-first browser environment. Traditional web tools require you to transmit complete books, legal dossiers, and personnel records to cloud clusters just to extract two isolated sheets. This outdated method exposes your organization to third-party data collection and compliance liabilities. PDFDaVinci isolates the entire document segmentation pipeline inside your device random access memory. Through client-side local browser workers, each page is isolated, rendered, and packaged into separate files or individual high-definition graphic assets without communicating with an external host. Zero bytes leave your workstation, and your confidential paperwork remains under your direct physical custody at all times. You do not need to create credentials, pay subscription fees, or verify an email address to get work done. Experience instant, responsive page splitting that respects your device resources and guarantees absolute data isolation on every single export.',
     wordCount: 171,
     featurePillars: [
       {
@@ -339,7 +339,7 @@ export const LANDING_PAGES_DATA: Record<string, LandingPageData> = {
       },
       {
         title: 'High-Definition Rasterization',
-        description: 'Optionally render isolated pages into 300 DPI print-ready JPG graphic assets.',
+        description: 'Optionally render isolated pages into high-resolution (2.0x HiDPI) print-ready JPG graphic assets.',
       },
       {
         title: 'Zero Web Queue Delays',
