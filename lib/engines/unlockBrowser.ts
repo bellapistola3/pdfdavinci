@@ -1,3 +1,4 @@
+import { withBase } from '@/lib/basePath';
 import { PDFDocument } from 'pdf-lib';
 import { unlockPdfBuffer } from './unlockPdf';
 import { rebuildPdfFromJpegs } from './editPdf';
@@ -12,7 +13,7 @@ function isPasswordException(err: unknown): { code: number } | null {
 
 async function loadPdfJs() {
   const pdfjs = await import('pdfjs-dist');
-  pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.js';
+  pdfjs.GlobalWorkerOptions.workerSrc = withBase('/pdf.worker.min.js');
   return pdfjs;
 }
 
@@ -36,9 +37,9 @@ export async function unlockInBrowser(
     return pdfjs.getDocument({
       data: copy,
       password: pw || undefined,
-      cMapUrl: '/cmaps/',
+      cMapUrl: withBase('/cmaps/'),
       cMapPacked: true,
-      standardFontDataUrl: '/standard_fonts/',
+      standardFontDataUrl: withBase('/standard_fonts/'),
       isEvalSupported: false,
     }).promise;
   };

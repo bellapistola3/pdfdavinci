@@ -44,17 +44,20 @@ export const metadata: Metadata = {
   other: {
     'google-adsense-account': SITE_CONFIG.adsenseClientId,
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-      'max-video-preview': -1,
-    },
-  },
+  robots:
+    process.env.PREVIEW_NOINDEX === '1'
+      ? { index: false, follow: false }
+      : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            'max-image-preview': 'large',
+            'max-snippet': -1,
+            'max-video-preview': -1,
+          },
+        },
   openGraph: {
     type: 'website',
     locale: 'en_US',

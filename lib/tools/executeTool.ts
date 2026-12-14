@@ -55,7 +55,8 @@ async function dataUrlBytes(dataUrl: string): Promise<Uint8Array> {
 }
 
 async function fontBytes(): Promise<Uint8Array> {
-  const response = await fetch('/standard_fonts/LiberationSans-Regular.ttf');
+  const { withBase } = await import('@/lib/basePath');
+  const response = await fetch(withBase('/standard_fonts/LiberationSans-Regular.ttf'));
   if (!response.ok) throw new Error('The font for page text could not be loaded.');
   return new Uint8Array(await response.arrayBuffer());
 }

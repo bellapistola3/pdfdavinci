@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import { withBase } from '@/lib/basePath';
 
 type SceneId = 'merge' | 'images' | 'word';
 
@@ -27,11 +28,11 @@ export function HeroCanvas() {
   }, [mode]);
   return (
     <div className="relative hidden h-full min-h-[200px] overflow-hidden rounded-2xl bg-gradient-to-br from-[#1e1b4b] via-indigo-800 to-indigo-400 shadow-[0_28px_50px_-24px_rgba(30,27,75,0.85)] ring-1 ring-indigo-950/15 md:block" aria-hidden>
-      {mode === 'still' && <img src="/media/merge.webp" alt="" className="absolute inset-0 h-full w-full object-cover" />}
+      {mode === 'still' && <img src={withBase('/media/merge.webp')} alt="" className="absolute inset-0 h-full w-full object-cover" />}
       {mode === 'play' && (
-        <video ref={videoRef} className="absolute inset-0 h-full w-full object-cover" muted playsInline loop autoPlay poster="/media/merge.webp">
-          <source src="/media/merge.webm" type="video/webm" />
-          <source src="/media/merge.mp4" type="video/mp4" />
+        <video ref={videoRef} className="absolute inset-0 h-full w-full object-cover" muted playsInline loop autoPlay poster={withBase('/media/merge.webp')}>
+          <source src={withBase('/media/merge.webm')} type="video/webm" />
+          <source src={withBase('/media/merge.mp4')} type="video/mp4" />
         </video>
       )}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#0f172a]/45 via-transparent to-white/20" />
@@ -41,9 +42,9 @@ export function HeroCanvas() {
 }
 
 const SCENES: { id: SceneId; webm: string; mp4: string; poster: string }[] = [
-  { id: 'merge', webm: '/media/merge.webm', mp4: '/media/merge.mp4', poster: '/media/merge.webp' },
-  { id: 'images', webm: '/media/images.webm', mp4: '/media/images.mp4', poster: '/media/images.webp' },
-  { id: 'word', webm: '/media/word.webm', mp4: '/media/word.mp4', poster: '/media/word.webp' },
+  { id: 'merge', webm: withBase('/media/merge.webm'), mp4: withBase('/media/merge.mp4'), poster: withBase('/media/merge.webp') },
+  { id: 'images', webm: withBase('/media/images.webm'), mp4: withBase('/media/images.mp4'), poster: withBase('/media/images.webp') },
+  { id: 'word', webm: withBase('/media/word.webm'), mp4: withBase('/media/word.mp4'), poster: withBase('/media/word.webp') },
 ];
 
 export function ShowcaseBands({ labels }: { labels: Record<SceneId, string> }) {

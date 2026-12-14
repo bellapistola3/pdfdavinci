@@ -3,6 +3,7 @@
 import { reconstructTextLinesFromItems, type PdfTextItemLike } from './engines/pdfToText';
 import { computeSafeDpiScale, type SupportedDpi, type ImageExportFormat } from './engines/pdfToImages';
 import { parsePageRanges } from './engines/validators';
+import { withBase } from '@/lib/basePath';
 
 export interface RenderedPage {
   pageNumber: number;
@@ -34,7 +35,7 @@ async function getPdfJs() {
 
   if (!pdfjsLibPromise) {
     pdfjsLibPromise = import('pdfjs-dist').then((pdfjs) => {
-      pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.js';
+      pdfjs.GlobalWorkerOptions.workerSrc = withBase('/pdf.worker.min.js');
       return pdfjs;
     });
   }
@@ -91,9 +92,9 @@ export async function loadPdfFromRam(file: File) {
 
   const loadingTask = pdfjs.getDocument({
     data: typedArray,
-    cMapUrl: '/cmaps/',
+    cMapUrl: withBase('/cmaps/'),
     cMapPacked: true,
-    standardFontDataUrl: '/standard_fonts/',
+    standardFontDataUrl: withBase('/standard_fonts/'),
     isEvalSupported: false,
     enableXfa: false,
   });

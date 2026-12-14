@@ -1,8 +1,9 @@
 const SHELL = 'pdfdavinci-shell-v1';
+const root = new URL('./', self.location).pathname;
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(SHELL).then((cache) => cache.addAll(['/en/', '/bg/', '/manifest.json'])).then(() => self.skipWaiting())
+    caches.open(SHELL).then((cache) => cache.addAll([`${root}en/`, `${root}bg/`, `${root}manifest.json`])).then(() => self.skipWaiting())
   );
 });
 

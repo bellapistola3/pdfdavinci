@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import type { SupportedLang } from '@/lib/tools/registry';
 import { getDictionary } from '@/lib/i18n';
 import { track } from '@/lib/analytics';
+import { withBase } from '@/lib/basePath';
 
 export default function SiteHeader({ lang, alternateHref }: { lang: SupportedLang; alternateHref: string }) {
   const dict = getDictionary(lang);
@@ -13,7 +14,7 @@ export default function SiteHeader({ lang, alternateHref }: { lang: SupportedLan
   const [open, setOpen] = useState(false);
   useEffect(() => {
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js').catch(() => undefined);
+      navigator.serviceWorker.register(withBase('/sw.js')).catch(() => undefined);
     }
   }, []);
   const home = `/${lang}/`;
