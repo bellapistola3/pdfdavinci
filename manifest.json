@@ -1,0 +1,16 @@
+{
+  "name": "PDFDaVinci",
+  "short_name": "PDFDaVinci",
+  "description": "Free PDF tools that run in your browser. Files are not sent to a server.",
+  "start_url": "/pdfdavinci/en/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#1e1b4b",
+  "icons": [
+    {
+      "src": "/pdfdavinci/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
