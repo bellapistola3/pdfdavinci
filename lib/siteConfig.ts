@@ -25,3 +25,10 @@ export const SITE_CONFIG = {
   },
   sameAs: [] as string[],
 } as const;
+
+/** FormSubmit (https://formsubmit.co). The first message to this address must be confirmed from the owner's inbox. */
+export const CONTACT_FORM = {
+  provider: 'formsubmit',
+  email: 'office@pdfdavinci.com',
+  endpoint: 'https://formsubmit.co/ajax/office@pdfdavinci.com',
+} as const;

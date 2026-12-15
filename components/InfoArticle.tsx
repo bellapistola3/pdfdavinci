@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ContactForm from '@/components/ContactForm';
 import type { SitePage } from '@/lib/content/sitePages';
 import type { SupportedLang } from '@/lib/tools/registry';
 import { getReadyTools, getToolUrl } from '@/lib/tools/registry';
@@ -10,6 +11,7 @@ export default function InfoArticle({ lang, page }: { lang: SupportedLang; page:
   return (
     <article className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
       <h1 className="text-3xl font-black tracking-tight text-slate-900">{page.h1}</h1>
+      {page.contactForm && <ContactForm lang={lang} />}
       {page.paragraphs.map((paragraph) => (
         <p key={paragraph.slice(0, 32)} className="mt-4 leading-relaxed text-slate-800">{paragraph}</p>
       ))}

@@ -18,7 +18,7 @@ export interface ToolRegistryEntry {
   legacyRedirects: string[];
   relatedIds: string[];
   accentHex: string;
-  input: 'pdf' | 'images';
+  input: 'pdf' | 'images' | 'docx';
   multiple: boolean;
   synonyms: Record<SupportedLang, string[]>;
 }
@@ -167,6 +167,18 @@ export const TOOL_REGISTRY: ToolRegistryEntry[] = [
     input: 'images',
     multiple: true,
     synonyms: { en: ['png to pdf', 'image to pdf', 'photo to pdf'], bg: ['снимка в pdf', 'png в pdf'] },
+  },
+  {
+    id: 'word-to-pdf',
+    category: 'convert_to_pdf',
+    status: 'ready',
+    slugs: { en: 'word-to-pdf', bg: 'word-v-pdf' },
+    legacyRedirects: ['/pages/word-to-pdf-converter/'],
+    relatedIds: ['pdf-to-word', 'merge-pdf', 'compress-pdf'],
+    accentHex: '#1D4ED8',
+    input: 'docx',
+    multiple: false,
+    synonyms: { en: ['docx to pdf', 'word to pdf'], bg: ['docx в pdf', 'word в pdf'] },
   },
   {
     id: 'add-page-numbers',

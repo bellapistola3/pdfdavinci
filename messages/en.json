@@ -55,6 +55,7 @@
     "selectButton": "Select PDF",
     "selectMultipleButton": "Select PDFs",
     "selectImagesButton": "Select JPG or PNG",
+    "selectDocxButton": "Select DOCX",
     "dragHint": "or drop files here",
     "privacyNote": "Your files are processed in your browser and are never sent to our servers. You can check this yourself in the Network tab.",
     "processing": "Working in your browser…",
@@ -203,6 +204,14 @@
       "metaDescription": "Extract the text layer of a PDF to UTF-8, copy it, or download a .txt file. The PDF is read only in your browser.",
       "h1": "PDF to text",
       "cta": "Extract text"
+    },
+    "word-to-pdf": {
+      "name": "Word to PDF",
+      "shortDesc": "Turn a .docx into a PDF in this browser.",
+      "metaTitle": "Word to PDF – Free, in browser | PDFDaVinci",
+      "metaDescription": "Open a .docx on this page and download a PDF. The document is read in your browser and is not uploaded.",
+      "h1": "Word to PDF",
+      "cta": "Create PDF"
     },
     "jpg-to-pdf": {
       "name": "JPG to PDF",

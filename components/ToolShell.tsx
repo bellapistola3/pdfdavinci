@@ -31,6 +31,7 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
   const fileInputRef = React.useRef<HTMLInputElement | null>(null);
   const isMultiFile = tool.multiple;
   const isImageInput = tool.input === 'images';
+  const isDocxInput = tool.input === 'docx';
 
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -110,6 +111,12 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
             setErrorMsg(`"${file.name}": ${dict.dropzone.invalidType}`);
             return;
           }
+        } else if (isDocxInput) {
+          const docxName = file.name.toLowerCase().endsWith('.docx');
+          if (kind !== 'zip' || !docxName) {
+            setErrorMsg(`"${file.name}": ${dict.dropzone.invalidType}`);
+            return;
+          }
         } else if (kind !== 'pdf') {
           setErrorMsg(`"${file.name}": ${dict.dropzone.invalidType}`);
           return;
@@ -123,7 +130,7 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
       track('file_selected', { tool: tool.id, count: valid.length });
       setSelectedFiles((prev) => (isMultiFile ? [...prev, ...valid] : [valid[0]]));
     },
-    [dict.dropzone.invalidType, isImageInput, isMultiFile, tool.id, ui.tooLarge]
+    [dict.dropzone.invalidType, isDocxInput, isImageInput, isMultiFile, tool.id, ui.tooLarge]
   );
 
   const moveFile = (index: number, dir: -1 | 1) => {
@@ -192,9 +199,11 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
 
   const selectLabel = isImageInput
     ? dict.dropzone.selectImagesButton
-    : isMultiFile
-      ? dict.dropzone.selectMultipleButton
-      : dict.dropzone.selectButton;
+    : isDocxInput
+      ? dict.dropzone.selectDocxButton
+      : isMultiFile
+        ? dict.dropzone.selectMultipleButton
+        : dict.dropzone.selectButton;
 
   return (
     <section aria-labelledby="tool-heading" className="mx-auto w-full max-w-3xl px-4 pb-28 pt-4 sm:px-6 sm:pt-6">
@@ -204,13 +213,21 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
       </h1>
       <p className="mx-auto mt-2 max-w-2xl text-center text-sm text-slate-700">{toolStrings.shortDesc}</p>
 
-      <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+      <div
+        className="mt-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6"
+        data-testid="tool-drop"
+        onDragOver={(event) => event.preventDefault()}
+        onDrop={(event) => {
+          event.preventDefault();
+          void handleFilesAdded(event.dataTransfer.files);
+        }}
+      >
         <input
           ref={fileInputRef}
           data-testid="tool-file-input"
           type="file"
           multiple={isMultiFile}
-          accept={isImageInput ? 'image/jpeg,image/png,.jpg,.jpeg,.png' : 'application/pdf,.pdf'}
+          accept={isImageInput ? 'image/jpeg,image/png,.jpg,.jpeg,.png' : isDocxInput ? '.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document' : 'application/pdf,.pdf'}
           onChange={(event) => handleFilesAdded(event.target.files)}
           className="sr-only"
         />
@@ -387,7 +404,7 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
               </label>
             )}
 
-            {tool.id === 'unlock-pdf' && (
+            {tool.input === 'pdf' && (
               <label className="block text-xs font-bold text-slate-700">
                 {ui.password}
                 <input data-testid="password-input" type="password" value={options.password} autoComplete="off" onChange={(e) => setOptions({ ...options, password: e.target.value })} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium" />

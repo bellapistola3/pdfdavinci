@@ -129,6 +129,11 @@ test.describe('tools', () => {
           const text = fs.readFileSync(out, 'utf8');
           expect(text).toContain('Hello, world!');
           expect(text).not.toMatch(/Hello\s+,/);
+        } else if (tool.id === 'word-to-pdf') {
+          const out = await run(page, url, [file('qa-hello.docx')]);
+          const text = await pdfText(out);
+          expect(text).toContain('Hello');
+          expect((await pdfPages(out)).getPageCount()).toBeGreaterThan(0);
         } else if (tool.id === 'jpg-to-pdf') {
           const out = await run(page, url, [file('sample-image.png')]);
           expect((await pdfPages(out)).getPageCount()).toBe(1);

@@ -1,8 +1,7 @@
-import type { Metadata } from 'next';
-import MovedPage, { movedMetadata } from '@/components/MovedPage';
+import ToolRoute, { toolMetadata } from '@/components/ToolRoute';
 
-export const metadata: Metadata = movedMetadata('/en/pdf-to-word/');
+export const metadata = toolMetadata('en', 'pdf-to-word');
 
 export default function Page() {
-  return <MovedPage href="/en/pdf-to-word/" />;
+  return <ToolRoute lang="en" slug="pdf-to-word" />;
 }

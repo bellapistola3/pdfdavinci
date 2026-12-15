@@ -3296,6 +3296,44 @@ const ARTICLES: Record<string, Record<SupportedLang, ToolArticle>> = {
         }
       ]
     }
+  },
+  "word-to-pdf": {
+    "en": {
+      "intro": [
+        "Word to PDF reads a .docx in this browser and writes a PDF that still contains that text. The file is not uploaded.",
+        "Pictures inside the document are not copied. Headings and body text are placed on A4 pages in Helvetica. Letters outside basic English are replaced with a question mark because that font has no other letters."
+      ],
+      "steps": [
+        { "name": "Select a DOCX", "text": "Choose a .docx file. A renamed PDF is refused." },
+        { "name": "Create the PDF", "text": "The page reads the document text and draws it onto pages." },
+        { "name": "Download", "text": "Save the PDF and open it. The words from the document should be selectable." }
+      ],
+      "sections": [
+        { "heading": "What you get", "paragraphs": ["A valid PDF. The text is the text from the document, wrapped to the page width. There is no server conversion."] }
+      ],
+      "faq": [
+        { "q": "Does a scanned page in Word become searchable?", "a": "Only the text that is already text in the document is copied. A picture of a page stays out." },
+        { "q": "Is the file sent anywhere?", "a": "No. Reading and writing happen in this tab." }
+      ]
+    },
+    "bg": {
+      "intro": [
+        "Word в PDF чете .docx в този браузър и записва PDF, в който текстът още е текст. Файлът не се качва.",
+        "Картинките от документа не се копират. Заглавията и текстът отиват на страници A4 с шрифт Helvetica. Букви извън основния английски се заменят с въпросителна, защото този шрифт няма други букви."
+      ],
+      "steps": [
+        { "name": "Избери DOCX", "text": "Избери файл .docx. PDF, преименуван на .docx, се отказва." },
+        { "name": "Създай PDF", "text": "Страницата чете текста и го рисува върху страници." },
+        { "name": "Изтегли", "text": "Запази PDF и го отвори. Думите от документа трябва да се избират." }
+      ],
+      "sections": [
+        { "heading": "Какво получаваш", "paragraphs": ["Валиден PDF. Текстът е текстът от документа, нареден по ширината на страницата. Няма сървърно преобразуване."] }
+      ],
+      "faq": [
+        { "q": "Сканирана страница в Word става ли за търсене?", "a": "Копира се само текстът, който вече е текст в документа. Снимка на страница не влиза." },
+        { "q": "Файлът изпраща ли се някъде?", "a": "Не. Четенето и записът стават в този раздел." }
+      ]
+    }
   }
 };
 export function getArticle(lang: SupportedLang, id: string): ToolArticle {

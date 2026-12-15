@@ -1,8 +1,7 @@
-import type { Metadata } from 'next';
-import MovedPage, { movedMetadata } from '@/components/MovedPage';
+import ToolRoute, { toolMetadata } from '@/components/ToolRoute';
 
-export const metadata: Metadata = movedMetadata('/bg/kompresirane-na-pdf/');
+export const metadata = toolMetadata('bg', 'kompresirane-na-pdf');
 
 export default function Page() {
-  return <MovedPage href="/bg/kompresirane-na-pdf/" />;
+  return <ToolRoute lang="bg" slug="kompresirane-na-pdf" />;
 }

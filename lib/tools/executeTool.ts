@@ -40,6 +40,25 @@ function formatBytes(bytes: number): string {
   return `${(kb / 1024).toFixed(2)} MB`;
 }
 
+async function preparePdf(file: File, password: string, lang: SupportedLang): Promise<File> {
+  const buf = await file.arrayBuffer();
+  const { PDFDocument } = await import('pdf-lib');
+  try {
+    await PDFDocument.load(buf.slice(0));
+    return file;
+  } catch (err) {
+    const msg = err instanceof Error ? err.message.toLowerCase() : '';
+    if (!msg.includes('encrypt')) throw err;
+    if (!password.trim()) {
+      throw new Error(lang === 'bg' ? 'Този PDF иска парола, която вече знаеш.' : 'This PDF asks for a password you already know.');
+    }
+    const { unlockInBrowser } = await import('@/lib/engines/unlockBrowser');
+    const unlocked = await unlockInBrowser(file, password);
+    const bytes = new Uint8Array(unlocked.bytes);
+    return new File([bytes], file.name, { type: 'application/pdf' });
+  }
+}
+
 function pdfBlob(bytes: Uint8Array, name: string, summary: string): ToolRunResult {
   const copy = new Uint8Array(bytes);
   return {
@@ -69,7 +88,10 @@ export async function executeTool(
   onProgress: (text: string) => void
 ): Promise<ToolRunResult> {
   if (files.length === 0) throw new Error(lang === 'bg' ? 'Първо избери файл.' : 'Select a file first.');
-  const primary = files[0];
+
+  const needsPdf = toolId !== 'jpg-to-pdf' && toolId !== 'word-to-pdf';
+  const prepared = needsPdf ? await Promise.all(files.map((file) => preparePdf(file, options.password, lang))) : files;
+  const primary = prepared[0];
   const baseName = primary.name.replace(/\.[^.]+$/, '') || 'document';
   const pagesWord = lang === 'bg' ? 'страници' : 'pages';
 
@@ -117,7 +139,7 @@ export async function executeTool(
 
   if (toolId === 'merge-pdf') {
     const { mergePdfBuffers } = await import('@/lib/engines/mergePdf');
-    const buffers = await Promise.all(files.map((file) => file.arrayBuffer()));
+    const buffers = await Promise.all(prepared.map((file) => file.arrayBuffer()));
     const merged = await mergePdfBuffers(buffers);
     return pdfBlob(merged, `${baseName}-merged.pdf`, `${files.length} PDF → ${formatBytes(merged.byteLength)}`);
   }
@@ -163,7 +185,9 @@ export async function executeTool(
     }
     const comp = await compressPdfBuffer(buf, options.compressLevel, rasterized);
     const summary = comp.alreadyOptimized
-      ? `${formatBytes(comp.originalSize)} (${lang === 'bg' ? 'вече е оптимизиран' : 'already optimized'})`
+      ? lang === 'bg'
+        ? `Не стана по-малък (${formatBytes(comp.originalSize)}). Свалянето е оригиналният файл.`
+        : `Not smaller (${formatBytes(comp.originalSize)}). The download is your original file.`
       : `${formatBytes(comp.originalSize)} → ${formatBytes(comp.compressedSize)} (−${comp.savedPercentage}%)`;
     return pdfBlob(comp.bytes, `${baseName}-compressed.pdf`, summary);
   }
@@ -172,6 +196,12 @@ export async function executeTool(
     const { rotatePdfBuffer } = await import('@/lib/engines/rotatePdf');
     const rotated = await rotatePdfBuffer(await primary.arrayBuffer(), options.rotateAngle);
     return pdfBlob(rotated, `${baseName}-rotated.pdf`, `${options.rotateAngle}°`);
+  }
+
+  if (toolId === 'word-to-pdf') {
+    const { docxArrayBufferToPdf } = await import('@/lib/engines/docxToPdf');
+    const bytes = await docxArrayBufferToPdf(await primary.arrayBuffer());
+    return pdfBlob(bytes, `${baseName}.pdf`, lang === 'bg' ? 'текстът е на страниците' : 'the text is on the pages');
   }
 
   if (toolId === 'jpg-to-pdf') {

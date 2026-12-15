@@ -1,8 +1,7 @@
-import type { Metadata } from 'next';
-import MovedPage, { movedMetadata } from '@/components/MovedPage';
+import ToolRoute, { toolMetadata } from '@/components/ToolRoute';
 
-export const metadata: Metadata = movedMetadata('/en/split-pdf/');
+export const metadata = toolMetadata('en', 'split-pdf');
 
 export default function Page() {
-  return <MovedPage href="/en/split-pdf/" />;
+  return <ToolRoute lang="en" slug="split-pdf" />;
 }

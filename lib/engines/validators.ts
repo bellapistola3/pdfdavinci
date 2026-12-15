@@ -1,4 +1,4 @@
-export type DetectedFileType = 'pdf' | 'jpeg' | 'png' | 'webp' | 'unknown';
+export type DetectedFileType = 'pdf' | 'jpeg' | 'png' | 'webp' | 'zip' | 'unknown';
 
 export function detectFileMagicBytes(buffer: ArrayBuffer): DetectedFileType {
   const bytes = new Uint8Array(buffer, 0, Math.min(buffer.byteLength, 1024));
@@ -46,6 +46,11 @@ export function detectFileMagicBytes(buffer: ArrayBuffer): DetectedFileType {
     bytes[11] === 0x50
   ) {
     return 'webp';
+  }
+
+  // ZIP / DOCX: PK\x03\x04
+  if (bytes[0] === 0x50 && bytes[1] === 0x4b && bytes[2] === 0x03 && bytes[3] === 0x04) {
+    return 'zip';
   }
 
   return 'unknown';

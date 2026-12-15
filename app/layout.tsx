@@ -26,7 +26,14 @@ export const metadata: Metadata = {
   },
   description: SEO_PAGES.home.metaDescription,
   applicationName: SITE_NAME,
-  manifest: '/manifest.json',
+  manifest: '/manifest.webmanifest',
+  icons: {
+    icon: [
+      { url: '/favicon.ico' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+  },
   authors: [{ name: SITE_CONFIG.operator.legalName, url: SITE_URL }],
   creator: SITE_CONFIG.operator.legalName,
   publisher: SITE_NAME,
@@ -67,10 +74,10 @@ export const metadata: Metadata = {
     description: SEO_PAGES.home.metaDescription,
     images: [
       {
-        url: `${SITE_URL}/og-banner.png`,
+        url: `${SITE_URL}/og-cover.png`,
         width: 1200,
         height: 630,
-        alt: 'PDFDaVinci — Browser-Based PDF Converter',
+        alt: 'PDFDaVinci',
       },
     ],
   },
@@ -78,7 +85,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: SEO_PAGES.home.title,
     description: SEO_PAGES.home.metaDescription,
-    images: [`${SITE_URL}/og-banner.png`],
+    images: [`${SITE_URL}/og-cover.png`],
   },
 };
 

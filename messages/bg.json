@@ -55,6 +55,7 @@
     "selectButton": "Избери PDF",
     "selectMultipleButton": "Избери PDF файлове",
     "selectImagesButton": "Избери JPG или PNG",
+    "selectDocxButton": "Избери DOCX",
     "dragHint": "или пусни файловете тук",
     "privacyNote": "Файловете ти се обработват в браузъра и никога не се изпращат до наши сървъри. Можеш сам да провериш това в раздела Network на браузъра.",
     "processing": "Обработка в браузъра ти…",
@@ -203,6 +204,14 @@
       "metaDescription": "Извлечи текстовия слой на PDF в UTF-8, копирай го или свали .txt. Файлът се чете само в браузъра ти.",
       "h1": "PDF в текст",
       "cta": "Извлечи текста"
+    },
+    "word-to-pdf": {
+      "name": "Word в PDF",
+      "shortDesc": "Превърни .docx в PDF в този браузър.",
+      "metaTitle": "Word в PDF – безплатно, в браузъра | PDFDaVinci",
+      "metaDescription": "Отвори .docx на тази страница и свали PDF. Документът се чете в браузъра и не се качва.",
+      "h1": "Word в PDF",
+      "cta": "Създай PDF"
     },
     "jpg-to-pdf": {
       "name": "JPG в PDF",

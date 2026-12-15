@@ -32,7 +32,7 @@ export default function SiteHeader({ lang, alternateHref }: { lang: SupportedLan
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-[10px] font-black text-white">PDF</span>
           <span>{dict.brand.name}</span>
         </Link>
-        <nav aria-label={dict.nav.allTools} className="hidden items-center gap-5 text-sm font-semibold text-slate-700 md:flex">
+        <nav aria-label={dict.nav.allTools} className="hidden items-center gap-5 text-sm font-semibold text-slate-700 min-[769px]:flex">
           <Link href={tools} prefetch={false} className="hover:text-indigo-700">{dict.nav.allTools}</Link>
           <Link href={guides} prefetch={false} className="hover:text-indigo-700">{dict.nav.guides}</Link>
           <Link href={lang === 'bg' ? '/bg/za-nas/' : '/en/about/'} prefetch={false} className="hover:text-indigo-700">{dict.nav.about}</Link>
@@ -49,7 +49,7 @@ export default function SiteHeader({ lang, alternateHref }: { lang: SupportedLan
           </Link>
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300 md:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300 min-[769px]:hidden"
             aria-expanded={open}
             aria-label={open ? dict.nav.closeMenu : dict.nav.openMenu}
             onClick={() => setOpen((value) => !value)}
@@ -59,7 +59,7 @@ export default function SiteHeader({ lang, alternateHref }: { lang: SupportedLan
         </div>
       </div>
       {open && (
-        <nav className="border-t border-slate-200 bg-white px-4 py-3 md:hidden" aria-label={dict.nav.allTools}>
+        <nav className="border-t border-slate-200 bg-white px-4 py-3 min-[769px]:hidden" aria-label={dict.nav.allTools}>
           <Link className="block py-2 text-sm font-semibold" href={tools} onClick={() => setOpen(false)}>{dict.nav.allTools}</Link>
           <Link className="block py-2 text-sm font-semibold" href={guides} onClick={() => setOpen(false)}>{dict.nav.guides}</Link>
           <Link className="block py-2 text-sm font-semibold" href={lang === 'bg' ? '/bg/za-nas/' : '/en/about/'} onClick={() => setOpen(false)}>{dict.nav.about}</Link>

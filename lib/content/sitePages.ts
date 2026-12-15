@@ -7,6 +7,7 @@ export interface SitePage {
   h1: string;
   paragraphs: string[];
   noindex?: boolean;
+  contactForm?: boolean;
   alternate?: { en: string; bg: string };
 }
 
@@ -93,6 +94,7 @@ const pages: Record<string, SitePage> = {
     metaTitle: 'Contact | PDFDaVinci',
     metaDescription: 'Email office@pdfdavinci.com for legal questions and support@pdfdavinci.com for help with a tool. Do not send confidential files by email.',
     h1: 'Contact',
+    contactForm: true,
     alternate: { en: '/en/contact/', bg: '/bg/kontakti/' },
     paragraphs: [
       `Operator: ${op.legalName}, ${op.address}.`,
@@ -104,6 +106,7 @@ const pages: Record<string, SitePage> = {
     metaTitle: 'Контакти | PDFDaVinci',
     metaDescription: 'Пиши на office@pdfdavinci.com за правни въпроси и на support@pdfdavinci.com за помощ с инструмент. Не пращай поверителни файлове по пощата.',
     h1: 'Контакти',
+    contactForm: true,
     alternate: { en: '/en/contact/', bg: '/bg/kontakti/' },
     paragraphs: [
       `Оператор: ${op.legalNameBg}, ${op.addressBg}.`,

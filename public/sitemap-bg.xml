@@ -197,6 +197,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfdavinci.com/en/jpg-to-pdf/"/>
   </url>
   <url>
+    <loc>https://pdfdavinci.com/bg/word-v-pdf/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pdfdavinci.com/en/word-to-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://pdfdavinci.com/bg/word-v-pdf/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pdfdavinci.com/en/word-to-pdf/"/>
+  </url>
+  <url>
     <loc>https://pdfdavinci.com/bg/nomerirane-na-stranitsi-v-pdf/</loc>
     <lastmod>2026-12-14</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://pdfdavinci.com/en/add-page-numbers-to-pdf/"/>
