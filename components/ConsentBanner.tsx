@@ -52,7 +52,7 @@ export default function ConsentBanner() {
   const [isBg, setIsBg] = useState(false);
 
   useEffect(() => {
-    setIsBg(window.location.pathname.startsWith('/bg'));
+    setIsBg(/\/bg(\/|$)/.test(window.location.pathname));
     try {
       const saved = window.localStorage.getItem(CONSENT_STORAGE_KEY);
       if (saved) {
@@ -68,7 +68,7 @@ export default function ConsentBanner() {
     }
 
     const handleOpenSettings = () => {
-      setIsBg(window.location.pathname.startsWith('/bg'));
+      setIsBg(/\/bg(\/|$)/.test(window.location.pathname));
       setShowSettings(true);
       setIsOpen(true);
     };
@@ -102,15 +102,15 @@ export default function ConsentBanner() {
       role="dialog"
       aria-modal="true"
       aria-label={isBg ? 'Настройки за поверителност и бисквитки' : 'Privacy and cookie preferences'}
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white p-4 shadow-2xl sm:p-6"
+      className="fixed inset-x-0 bottom-0 z-50 max-h-[120px] overflow-y-auto border-t border-slate-200 bg-white px-2.5 py-2 shadow-2xl sm:max-h-none sm:p-4"
     >
       <div className="mx-auto max-w-[1200px]">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-3xl">
-            <h2 className="text-base font-bold text-slate-900">
+            <h2 className="text-sm font-bold text-slate-900">
               {isBg ? 'Настройки на бисквитките и рекламите' : 'Cookie & Privacy Preferences'}
             </h2>
-            <p className="mt-1 text-sm text-slate-700">
+            <p className="mt-0.5 line-clamp-1 text-xs leading-snug text-slate-700 sm:line-clamp-none sm:text-sm">
               {isBg
                 ? 'Файловете ти се обработват локално в браузъра и не се изпращат до сървъри. С твое съгласие можем да зареждаме измерване на посещаемостта и Google AdSense реклами.'
                 : 'Your PDF files are processed locally in your browser and never leave your device. With your consent, we may load privacy-respecting analytics and Google AdSense.'}
@@ -121,7 +121,7 @@ export default function ConsentBanner() {
             <button
               type="button"
               onClick={() => setShowSettings((v) => !v)}
-              className="min-h-[38px] rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 transition hover:bg-slate-100"
+              className="min-h-8 rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-800 transition hover:bg-slate-100 sm:px-3 sm:text-sm"
             >
               {isBg ? 'Настройки' : 'Settings'}
             </button>
@@ -129,14 +129,14 @@ export default function ConsentBanner() {
               type="button"
               data-testid="consent-reject"
               onClick={() => savePreferences(false, false)}
-              className="min-h-[38px] rounded-xl border border-slate-300 bg-slate-100 px-4 py-2 text-sm font-bold text-slate-900 transition hover:bg-slate-200"
+              className="min-h-8 rounded-lg border border-slate-300 bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-900 transition hover:bg-slate-200 sm:px-3 sm:text-sm"
             >
               {isBg ? 'Откажи незадължителните' : 'Reject Non-Essential'}
             </button>
             <button
               type="button"
               onClick={() => savePreferences(true, true)}
-              className="min-h-[38px] rounded-xl bg-indigo-600 px-5 py-2 text-sm font-bold text-white transition hover:bg-indigo-700"
+              className="min-h-8 rounded-lg bg-indigo-600 px-3 py-1 text-xs font-bold text-white transition hover:bg-indigo-700 sm:px-4 sm:text-sm"
             >
               {isBg ? 'Приеми всички' : 'Accept All'}
             </button>

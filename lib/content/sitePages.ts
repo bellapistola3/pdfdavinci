@@ -73,7 +73,7 @@ const pages: Record<string, SitePage> = {
     alternate: { en: '/en/terms/', bg: '/bg/usloviya/' },
     paragraphs: [
       'You may use the tools for files you have the right to open. Do not use Unlock on a PDF whose password you are not allowed to use. The tool does not guess passwords.',
-      'Output quality depends on the file. PDF to Word works best when the PDF already contains text. Grayscale and strong compression redraw pages as images. A visual signature is not a qualified electronic signature.',
+      'Output quality depends on the file. PDF to Word works best when the PDF already contains text. Grayscale, and the Maximum compression level, redraw pages as images. A visual signature is not a qualified electronic signature.',
       'The tools are provided as they are, free of charge. We do not promise that a particular file will convert, that a result will be accepted by a third party, or that the site will be available without interruption.',
       `${op.governingLaw} applies. The courts named on the About page have jurisdiction. Contact ${op.contactEmail}.`,
     ],
@@ -85,7 +85,7 @@ const pages: Record<string, SitePage> = {
     alternate: { en: '/en/terms/', bg: '/bg/usloviya/' },
     paragraphs: [
       'Ползваш инструментите за файлове, които имаш право да отвориш. Не ползвай Отключване върху PDF, чиято парола нямаш право да въведеш. Инструментът не налучква пароли.',
-      'Качеството зависи от файла. PDF в Word работи най-добре, когато в PDF вече има текст. Сивият режим и силната компресия прерисуват страниците като изображения. Визуалният подпис не е квалифициран електронен подпис.',
+      'Качеството зависи от файла. PDF в Word работи най-добре, когато в PDF вече има текст. Сивият режим и нивото „Максимално“ при компресия прерисуват страниците като изображения. Визуалният подпис не е квалифициран електронен подпис.',
       'Инструментите се дават както са, безплатно. Не обещаваме, че всеки файл ще се преработи, че трета страна ще приеме резултата, или че сайтът ще е достъпен без прекъсване.',
       `Приложимо е правото на ${op.governingLawBg}. Компетентни са съдилищата, посочени на страницата За нас. Връзка: ${op.contactEmail}.`,
     ],

@@ -162,6 +162,24 @@ export function guidesFor(lang: 'en' | 'bg'): Guide[] {
   return GUIDES.filter((guide) => guide.lang === lang);
 }
 
+const GUIDE_PAIRS: Record<string, string> = {
+  'is-it-safe': 'bezopasno-li-e',
+  'which-dpi': 'koi-dpi',
+  'pdf-to-word': 'pdf-v-word',
+  'pdf-to-text': 'pdf-v-tekst',
+  'word-to-pdf-on-your-computer': 'word-v-pdf-na-kompiutara',
+};
+
+const GUIDE_PAIRS_REVERSE: Record<string, string> = Object.fromEntries(
+  Object.entries(GUIDE_PAIRS).map(([en, bg]) => [bg, en])
+);
+
 export function guideBySlug(lang: 'en' | 'bg', slug: string): Guide | undefined {
   return GUIDES.find((guide) => guide.lang === lang && guide.slug === slug);
+}
+
+export function pairedGuide(guide: Guide): Guide | undefined {
+  const otherSlug = guide.lang === 'en' ? GUIDE_PAIRS[guide.slug] : GUIDE_PAIRS_REVERSE[guide.slug];
+  if (!otherSlug) return undefined;
+  return guideBySlug(guide.lang === 'en' ? 'bg' : 'en', otherSlug);
 }

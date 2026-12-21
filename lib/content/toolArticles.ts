@@ -948,7 +948,7 @@ const ARTICLES: Record<string, Record<SupportedLang, ToolArticle>> = {
         },
         {
           "name": "Choose a level",
-          "text": "Light rewrites structure only. Recommended and Strong redraw pages as images. Strong warns that text will not stay selectable."
+          "text": "Light and Recommended only recompress embedded images, so text stays selectable. Maximum turns each page into an image and says so in the menu."
         },
         {
           "name": "Download",
@@ -959,8 +959,8 @@ const ARTICLES: Record<string, Record<SupportedLang, ToolArticle>> = {
         {
           "heading": "What it does",
           "paragraphs": [
-            "Recommended redraws each page as a JPEG around 150 DPI and rebuilds the PDF. Strong does the same at 72 DPI with a lower JPEG quality. Both modes turn the page into a picture, so you cannot select the text afterwards. The menu says that before you run it.",
-            "The browser test uses Light on the five-page A4 fixture, downloads, and checks that the PDF still opens with 5 pages. It does not claim a percentage, because this particular file has little to strip. A scanned, image-heavy file is where Recommended and Strong show a real drop."
+            "Light and Recommended recompress the pictures already inside the PDF and leave the text as text. Maximum is the only level that turns each page into an image, and the menu says that before you run it.",
+            "A text-only file often cannot shrink, and the download is then the original. An image-heavy file is where Recommended shows a real drop while the words stay selectable."
           ]
         },
         {
@@ -997,11 +997,11 @@ const ARTICLES: Record<string, Record<SupportedLang, ToolArticle>> = {
         },
         {
           "q": "Will Recommended keep selectable text?",
-          "a": "No. Recommended redraws pages as JPEG images at 150 DPI. Only Light keeps the original text layer."
+          "a": "Recommended recompresses embedded images and keeps the text selectable. Only Maximum turns pages into images."
         },
         {
           "q": "What does Strong change?",
-          "a": "It redraws at 72 DPI with heavier JPEG compression and says plainly that text will not be selectable."
+          "a": "Maximum turns each page into an image. The menu says the text will not stay selectable."
         },
         {
           "q": "Is there a target size such as under 1 MB?",
@@ -1029,7 +1029,7 @@ const ARTICLES: Record<string, Record<SupportedLang, ToolArticle>> = {
         },
         {
           "name": "Избери ниво",
-          "text": "Лекото пипа само структурата. Препоръчаното и силното прерисуват страниците като картинки. Силното казва, че текстът няма да се избира."
+          "text": "Лекото и препоръчаното само намаляват вградените картинки, така че текстът остава избираем. Максималното прави всяка страница на изображение и менюто го казва."
         },
         {
           "name": "Изтегли",
@@ -1040,7 +1040,7 @@ const ARTICLES: Record<string, Record<SupportedLang, ToolArticle>> = {
         {
           "heading": "Какво прави",
           "paragraphs": [
-            "Препоръчаното прерисува всяка страница като JPEG около 150 DPI и сглобява PDF наново. Силното прави същото на 72 DPI с по-ниско JPEG качество. И двата режима правят страницата на картинка, така че текстът после не се избира. Менюто го казва, преди да пуснеш.",
+            "Лекото и препоръчаното намаляват картинките, които вече са в PDF, и оставят текста като текст. Само максималното прави всяка страница на изображение и менюто го казва, преди да пуснеш.",
             "Браузърният тест ползва лекото ниво върху пробния A4 файл с пет страници, сваля и проверява, че PDF се отваря с 5 страници. Не обещава процент, защото този файл няма много за махане. Сканиран файл с много картинки е мястото, където препоръчаното и силното показват реален спад."
           ]
         },
@@ -1084,7 +1084,7 @@ const ARTICLES: Record<string, Record<SupportedLang, ToolArticle>> = {
         },
         {
           "q": "Препоръчаното пази ли избираем текст?",
-          "a": "Не. То прерисува страниците като JPEG на 150 DPI. Само лекото пази текстовия слой."
+          "a": "Препоръчаното намалява вградените картинки и пази текста избираем. Само максималното прави страниците на изображения."
         },
         {
           "q": "Какво променя силното?",
@@ -1942,14 +1942,14 @@ const ARTICLES: Record<string, Record<SupportedLang, ToolArticle>> = {
         },
         {
           "name": "Download",
-          "text": "The new PDF opens without that password. If a password was required, pages are redrawn and text may not stay selectable."
+          "text": "The new PDF opens without that password. The text stays selectable."
         }
       ],
       "sections": [
         {
           "heading": "What you get",
           "paragraphs": [
-            "When a password was required, the pages are drawn and saved as images in a new PDF that opens without the password. Text may not be selectable afterwards. The summary on the result says when that redraw happened.",
+            "A file that only has owner restrictions opens with an empty password. A real open password is decrypted in the browser and the text stays selectable.",
             "The browser test uses sample-locked.pdf, fills secret123, downloads, and loads the PDF with a reader that has no password. The page count must be 5. The same steps run in English and Bulgarian, at 1440 pixels and at 390."
           ]
         },
@@ -1991,7 +1991,7 @@ const ARTICLES: Record<string, Record<SupportedLang, ToolArticle>> = {
         },
         {
           "q": "Why might text stop being selectable?",
-          "a": "When the file needs an open password, the pages are drawn into a new PDF as images. Owner-only restrictions that do not need a password are rewritten without redrawing when that works."
+          "a": "An open password is decrypted in the browser and the text stays selectable. Owner-only restrictions open with an empty password."
         },
         {
           "q": "Is this a crack?",
@@ -2023,14 +2023,14 @@ const ARTICLES: Record<string, Record<SupportedLang, ToolArticle>> = {
         },
         {
           "name": "Изтегли",
-          "text": "Новият PDF се отваря без тази парола. Ако е трябвала парола, страниците се прерисуват и текстът може да не се избира."
+          "text": "Новият PDF се отваря без тази парола. Текстът остава избираем."
         }
       ],
       "sections": [
         {
           "heading": "Какво получаваш",
           "paragraphs": [
-            "Когато е трябвала парола, страниците се рисуват и се записват като картинки в нов PDF, който се отваря без паролата. Текстът после може да не се избира. Редът на резултата казва, когато е имало прерисуване.",
+            "Файл само с ограничения за собственик се отваря с празна парола. Истинска парола за отваряне се разшифрова в браузъра и текстът остава избираем.",
             "Браузърният тест ползва sample-locked.pdf, попълва secret123, сваля и зарежда PDF с четец без парола. Броят страници трябва да е 5. Същите стъпки минават на български и английски, при 1440 и при 390 пиксела."
           ]
         },
@@ -2072,7 +2072,7 @@ const ARTICLES: Record<string, Record<SupportedLang, ToolArticle>> = {
         },
         {
           "q": "Защо текстът може да спре да се избира?",
-          "a": "Когато файлът иска парола за отваряне, страниците се рисуват в нов PDF като картинки. Ограничения само за собственик, без парола за отваряне, се презаписват без прерисуване, когато това става."
+          "a": "Паролата за отваряне се разшифрова в браузъра и текстът остава избираем. Ограничения само за собственик се отварят с празна парола."
         },
         {
           "q": "Това разбиване ли е?",
@@ -3301,7 +3301,7 @@ const ARTICLES: Record<string, Record<SupportedLang, ToolArticle>> = {
     "en": {
       "intro": [
         "Word to PDF reads a .docx in this browser and writes a PDF that still contains that text. The file is not uploaded.",
-        "Pictures inside the document are not copied. Headings and body text are placed on A4 pages in Helvetica. Letters outside basic English are replaced with a question mark because that font has no other letters."
+        "Pictures and table cells are copied onto A4 pages. Body text is drawn with Liberation Sans, so Bulgarian Cyrillic stays as letters."
       ],
       "steps": [
         { "name": "Select a DOCX", "text": "Choose a .docx file. A renamed PDF is refused." },
@@ -3319,7 +3319,7 @@ const ARTICLES: Record<string, Record<SupportedLang, ToolArticle>> = {
     "bg": {
       "intro": [
         "Word в PDF чете .docx в този браузър и записва PDF, в който текстът още е текст. Файлът не се качва.",
-        "Картинките от документа не се копират. Заглавията и текстът отиват на страници A4 с шрифт Helvetica. Букви извън основния английски се заменят с въпросителна, защото този шрифт няма други букви."
+        "Картинките и клетките от таблиците се копират на страници A4. Текстът се рисува с Liberation Sans, така че българската кирилица остава букви."
       ],
       "steps": [
         { "name": "Избери DOCX", "text": "Избери файл .docx. PDF, преименуван на .docx, се отказва." },

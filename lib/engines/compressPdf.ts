@@ -1,7 +1,7 @@
 import { PDFDocument } from 'pdf-lib';
 import { detectFileMagicBytes } from './validators';
 
-export type CompressionLevel = 'light' | 'recommended' | 'strong';
+export type CompressionLevel = 'light' | 'recommended' | 'maximum' | 'strong';
 
 export interface CompressResult {
   bytes: Uint8Array;

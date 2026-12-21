@@ -4,6 +4,7 @@ import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import { homeSchemas } from '@/lib/seo/jsonld';
 import { getDictionary } from '@/lib/i18n';
+import { basePath } from '@/lib/basePath';
 import { SITE_URL } from '@/lib/seoConfig';
 
 const dict = getDictionary('en');
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/en/`,
     locale: 'en_US',
     alternateLocale: ['bg_BG'],
-    images: [{ url: `${SITE_URL}/og-banner.png`, width: 1200, height: 630, alt: dict.home.h1 }],
+    images: [{ url: `${basePath}/og-cover.png`, width: 1200, height: 630, alt: dict.home.h1 }],
   },
 };
 

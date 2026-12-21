@@ -10,8 +10,9 @@ import { getReadyTools, getToolUrl, type SupportedLang } from '@/lib/tools/regis
 export default function NotFound() {
   const [lang, setLang] = useState<SupportedLang>('en');
   useEffect(() => {
-    setLang(window.location.pathname.startsWith('/bg') ? 'bg' : 'en');
-    document.documentElement.lang = window.location.pathname.startsWith('/bg') ? 'bg' : 'en';
+    const bulgarian = /\/bg(\/|$)/.test(window.location.pathname);
+    setLang(bulgarian ? 'bg' : 'en');
+    document.documentElement.lang = bulgarian ? 'bg' : 'en';
   }, []);
   const dict = getDictionary(lang);
   const tools = getReadyTools().slice(0, 6);

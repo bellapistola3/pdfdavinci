@@ -11,6 +11,7 @@ import { getToolBySlug, getToolUrl, type SupportedLang } from '@/lib/tools/regis
 import { getArticle } from '@/lib/content/toolArticles';
 import { getSitePage } from '@/lib/content/sitePages';
 import { toolSchemas } from '@/lib/seo/jsonld';
+import { basePath } from '@/lib/basePath';
 import { SITE_URL } from '@/lib/seoConfig';
 
 export function toolMetadata(lang: SupportedLang, slug: string): Metadata {
@@ -37,7 +38,7 @@ export function toolMetadata(lang: SupportedLang, slug: string): Metadata {
         url,
         locale: lang === 'bg' ? 'bg_BG' : 'en_US',
         alternateLocale: lang === 'bg' ? ['en_US'] : ['bg_BG'],
-        images: [{ url: `${SITE_URL}/og-banner.png`, width: 1200, height: 630, alt: copy.h1 }],
+        images: [{ url: `${basePath}/og-cover.png`, width: 1200, height: 630, alt: copy.h1 }],
       },
     };
   }

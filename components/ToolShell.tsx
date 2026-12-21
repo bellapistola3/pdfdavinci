@@ -370,7 +370,7 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
                 <select data-testid="compress-level" value={options.compressLevel} onChange={(e) => setOptions({ ...options, compressLevel: e.target.value as ToolOptions['compressLevel'] })} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-medium">
                   <option value="light">{ui.light}</option>
                   <option value="recommended">{ui.recommended}</option>
-                  <option value="strong">{ui.strong}</option>
+                  <option value="maximum">{ui.maximum}</option>
                 </select>
               </label>
             )}

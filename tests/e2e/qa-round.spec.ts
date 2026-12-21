@@ -104,9 +104,13 @@ test.describe('qa round', () => {
     const out = path.join(process.cwd(), 'test-results', 'qa-compressed.pdf');
     await download.saveAs(out);
     const size = fs.statSync(out).size;
-    expect(size).toBeLessThan(20 * 1024 * 1024);
+    if (summary.includes('Not smaller') || summary.includes('Не стана по-малък')) {
+      expect(size).toBeGreaterThan(1024);
+    } else {
+      expect(size).toBeLessThan(fs.statSync(file('qa-20mb.pdf')).size);
+    }
     expect((await PDFDocument.load(fs.readFileSync(out))).getPageCount()).toBe(1);
-    expect(summary).toMatch(/→|Not smaller/);
+    expect(summary).toMatch(/→|Not smaller|Не стана по-малък/);
     expect(download.suggestedFilename()).toMatch(/\.pdf$/);
   });
 

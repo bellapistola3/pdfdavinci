@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import GuideArticle from '@/components/GuideArticle';
-import { guideBySlug, guidesFor } from '@/lib/content/guides';
+import { guideBySlug, guidesFor, pairedGuide } from '@/lib/content/guides';
 import { SITE_URL } from '@/lib/seoConfig';
 
 export const dynamic = 'force-static';
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const guide = guideBySlug('en', slug);
   if (!guide) return { title: 'Not Found' };
-  const bg = guidesFor('bg').find((item) => item.relatedHref.endsWith(guide.relatedHref.replace('/en/', '/bg/').split('/').pop() || ''));
+  const bg = pairedGuide(guide);
   return {
     title: { absolute: guide.metaTitle },
     description: guide.metaDescription,
@@ -36,7 +36,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const { slug } = await params;
   const guide = guideBySlug('en', slug);
   if (!guide) notFound();
-  const bg = guidesFor('bg')[guidesFor('en').findIndex((item) => item.slug === slug)];
+  const bg = pairedGuide(guide);
   return (
     <div className="flex min-h-screen flex-col bg-slate-50">
       <SiteHeader lang="en" alternateHref={bg ? `/bg/ruchovodstva/${bg.slug}/` : '/bg/ruchovodstva/'} />

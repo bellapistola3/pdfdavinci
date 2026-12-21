@@ -33,6 +33,17 @@ export interface ToolRunResult {
   text?: string;
 }
 
+function rangeFailure(err: unknown, lang: SupportedLang): Error | null {
+  const detail = err instanceof Error ? err.message : '';
+  const total = detail.match(/1 to (\d+)/)?.[1];
+  if (!total) return null;
+  return new Error(
+    lang === 'bg'
+      ? `Невалиден диапазон. Страниците са от 1 до ${total}.`
+      : `That page range is not valid. Pages are 1 to ${total}.`
+  );
+}
+
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   const kb = bytes / 1024;
@@ -49,17 +60,28 @@ async function preparePdf(file: File, password: string, lang: SupportedLang): Pr
   } catch (err) {
     const msg = err instanceof Error ? err.message.toLowerCase() : '';
     if (!msg.includes('encrypt')) throw err;
-    if (!password.trim()) {
-      throw new Error(lang === 'bg' ? 'Този PDF иска парола, която вече знаеш.' : 'This PDF asks for a password you already know.');
+    try {
+      const { decryptPdf } = await import('@/lib/engines/decryptPdf');
+      const unlocked = await decryptPdf(new Uint8Array(buf), password.trim());
+      const { PDFDocument: Loader } = await import('pdf-lib');
+      await Loader.load(unlocked);
+      return new File([new Uint8Array(unlocked)], file.name, { type: 'application/pdf' });
+    } catch {
+      if (!password.trim()) {
+        throw new Error(
+          lang === 'bg' ? 'Този PDF иска парола, която вече знаеш.' : 'This PDF asks for a password you already know.'
+        );
+      }
+      throw new Error(
+        lang === 'bg'
+          ? 'Тази парола не отвори PDF файла. Провери я и опитай отново.'
+          : 'That password did not open the PDF. Check it and try again.'
+      );
     }
-    const { unlockInBrowser } = await import('@/lib/engines/unlockBrowser');
-    const unlocked = await unlockInBrowser(file, password);
-    const bytes = new Uint8Array(unlocked.bytes);
-    return new File([bytes], file.name, { type: 'application/pdf' });
   }
 }
 
-function pdfBlob(bytes: Uint8Array, name: string, summary: string): ToolRunResult {
+function pdfBlob(bytes: Uint8Array<ArrayBufferLike>, name: string, summary: string): ToolRunResult {
   const copy = new Uint8Array(bytes);
   return {
     blob: new Blob([copy], { type: 'application/pdf' }),
@@ -146,11 +168,18 @@ export async function executeTool(
 
   if (toolId === 'split-pdf') {
     const { splitPdfBuffer } = await import('@/lib/engines/splitPdf');
-    const res = await splitPdfBuffer(await primary.arrayBuffer(), options.splitMode, {
-      rangeStr: options.pageRange,
-      everyN: options.splitEveryN,
-      baseName,
-    });
+    let res;
+    try {
+      res = await splitPdfBuffer(await primary.arrayBuffer(), options.splitMode, {
+        rangeStr: options.pageRange,
+        everyN: options.splitEveryN,
+        baseName,
+      });
+    } catch (err) {
+      const friendly = rangeFailure(err, lang);
+      if (friendly) throw friendly;
+      throw err;
+    }
     if (res.files.length === 1) {
       return pdfBlob(res.files[0].bytes, res.files[0].name, `1 PDF (${formatBytes(res.files[0].bytes.byteLength)})`);
     }
@@ -164,32 +193,46 @@ export async function executeTool(
   if (toolId === 'compress-pdf') {
     const { compressPdfBuffer } = await import('@/lib/engines/compressPdf');
     const { PDFDocument } = await import('pdf-lib');
-    const buf = await primary.arrayBuffer();
-    let rasterized: Array<{ bytes: Uint8Array; widthPt: number; heightPt: number }> | undefined;
-    if (options.compressLevel !== 'light') {
+    const buf = new Uint8Array(await primary.arrayBuffer());
+    const level = options.compressLevel;
+    const raster = level === 'maximum' || level === 'strong';
+    let bytes: Uint8Array<ArrayBufferLike> = buf;
+    let becameImages = false;
+    if (raster) {
       const engine = await import('@/lib/pdfEngine');
       const source = await PDFDocument.load(buf);
       const sizes = source.getPages().map((page) => page.getSize());
-      const targetDpi: SupportedDpi = options.compressLevel === 'strong' ? 72 : 150;
-      const quality = options.compressLevel === 'strong' ? 0.6 : 0.78;
-      const res = await engine.processPdfInRam(primary, 1.5, quality, (p) => onProgress(`${p.percentage}%`), {
-        dpi: targetDpi,
-      });
-      rasterized = await Promise.all(
+      const res = await engine.processPdfInRam(primary, 1, 0.55, (p) => onProgress(`${p.percentage}%`), { dpi: 72 });
+      const rasterized = await Promise.all(
         res.pages.map(async (page, index) => ({
           bytes: await dataUrlBytes(page.dataUrl),
           widthPt: sizes[page.pageNumber - 1]?.width ?? sizes[index]?.width ?? 595.28,
           heightPt: sizes[page.pageNumber - 1]?.height ?? sizes[index]?.height ?? 841.89,
         }))
       );
+      const comp = await compressPdfBuffer(buf.slice().buffer, 'maximum', rasterized);
+      bytes = comp.bytes;
+      becameImages = true;
+    } else {
+      const { recompressEmbeddedImages } = await import('@/lib/engines/recompressImages');
+      const tuned = level === 'recommended' ? { maxEdge: 1400, quality: 0.5 } : { maxEdge: 2400, quality: 0.82 };
+      const recompressed = await recompressEmbeddedImages(buf, tuned);
+      const structural = await compressPdfBuffer(recompressed.bytes.slice().buffer, 'light');
+      const candidates = [buf, recompressed.bytes, structural.bytes];
+      bytes = candidates.reduce((best, current) => (current.byteLength < best.byteLength ? current : best));
     }
-    const comp = await compressPdfBuffer(buf, options.compressLevel, rasterized);
-    const summary = comp.alreadyOptimized
+    const smaller = bytes.byteLength < buf.byteLength;
+    const imageNote = becameImages
       ? lang === 'bg'
-        ? `Не стана по-малък (${formatBytes(comp.originalSize)}). Свалянето е оригиналният файл.`
-        : `Not smaller (${formatBytes(comp.originalSize)}). The download is your original file.`
-      : `${formatBytes(comp.originalSize)} → ${formatBytes(comp.compressedSize)} (−${comp.savedPercentage}%)`;
-    return pdfBlob(comp.bytes, `${baseName}-compressed.pdf`, summary);
+        ? 'страниците станаха изображения и текстът не се избира'
+        : 'pages became images and text is not selectable'
+      : '';
+    const summary = smaller
+      ? `${formatBytes(buf.byteLength)} → ${formatBytes(bytes.byteLength)}${imageNote ? ` (${imageNote})` : ''}`
+      : lang === 'bg'
+        ? `Не стана по-малък (${formatBytes(buf.byteLength)}). Свалянето е оригиналният файл.`
+        : `Not smaller (${formatBytes(buf.byteLength)}). The download is your original file.`;
+    return pdfBlob(smaller ? bytes : buf, `${baseName}-compressed.pdf`, summary);
   }
 
   if (toolId === 'rotate-pdf') {
@@ -212,16 +255,12 @@ export async function executeTool(
   }
 
   if (toolId === 'unlock-pdf') {
-    const { unlockInBrowser } = await import('@/lib/engines/unlockBrowser');
-    const unlocked = await unlockInBrowser(primary, options.password, onProgress);
-    const note = unlocked.rasterized
-      ? lang === 'bg'
-        ? 'страниците са прерисувани, за да се махне паролата за отваряне'
-        : 'pages were redrawn so the open password is gone'
-      : lang === 'bg'
-        ? 'ограниченията за собственик са махнати, където беше възможно'
-        : 'owner restrictions removed where the file allowed it';
-    return pdfBlob(unlocked.bytes, `${baseName}-unlocked.pdf`, note);
+    const bytes = new Uint8Array(await primary.arrayBuffer());
+    const note =
+      lang === 'bg'
+        ? 'файлът се отваря без парола и текстът е запазен'
+        : 'the file opens without a password and the text is still there';
+    return pdfBlob(bytes, `${baseName}-unlocked.pdf`, note);
   }
 
   if (toolId === 'organize-pdf') {
@@ -240,7 +279,14 @@ export async function executeTool(
     const { getPdfPageCount, extractPdfPages } = await import('@/lib/engines/pageOps');
     const buffer = await primary.arrayBuffer();
     const total = await getPdfPageCount(buffer.slice(0));
-    const pages = parsePageRanges(options.pageRange, total);
+    let pages: number[];
+    try {
+      pages = parsePageRanges(options.pageRange, total);
+    } catch (err) {
+      const friendly = rangeFailure(err, lang);
+      if (friendly) throw friendly;
+      throw err;
+    }
     const bytes = await extractPdfPages(buffer.slice(0), pages);
     return pdfBlob(bytes, `${baseName}-extract.pdf`, `${pages.length} ${pagesWord}`);
   }
