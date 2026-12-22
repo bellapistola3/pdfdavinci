@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[754],{754:(e,a,t)=>{t.d(a,{decryptPdf:()=>n});async function n(e,a){let{PDFDocument:n}=await t.e(5877).then(t.bind(t,5877)),s=await n.load(e,{password:a}),i=await s.save({useObjectStreams:!0});return i instanceof Uint8Array?i:new Uint8Array(i)}}}]);
