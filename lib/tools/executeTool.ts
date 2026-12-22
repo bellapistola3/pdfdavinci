@@ -279,6 +279,9 @@ export async function executeTool(
     const { getPdfPageCount, extractPdfPages } = await import('@/lib/engines/pageOps');
     const buffer = await primary.arrayBuffer();
     const total = await getPdfPageCount(buffer.slice(0));
+    if (!options.pageRange.trim()) {
+      throw new Error(lang === 'bg' ? 'Напиши диапазон от страници.' : 'Enter a page range.');
+    }
     let pages: number[];
     try {
       pages = parsePageRanges(options.pageRange, total);

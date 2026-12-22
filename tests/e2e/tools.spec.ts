@@ -84,6 +84,12 @@ test.describe('tools', () => {
           expect(doc.getPageCount()).toBe(1);
           expect(doc.getPage(0).getSize().width).toBeCloseTo(320, 0);
         } else if (tool.id === 'extract-pdf-pages') {
+          await page.goto(url);
+          await dismiss(page);
+          await page.getByTestId('tool-file-input').setInputFiles(file('reorder-2p.pdf'));
+          await page.getByTestId('tool-run').click();
+          await expect(page.getByTestId('tool-error')).toContainText(lang === 'bg' ? 'диапазон' : 'page range');
+          await expect(page.getByTestId('tool-download')).toHaveCount(0);
           const out = await run(page, url, [file('reorder-2p.pdf')], async () => {
             await page.getByTestId('page-range').fill('2');
           });

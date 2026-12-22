@@ -197,7 +197,12 @@ test.describe('qa round', () => {
     await page.goto('/en/contact/');
     await dismiss(page);
     await expect(page.getByTestId('contact-form')).toBeVisible();
-    await expect(page.getByRole('link', { name: 'office@pdfdavinci.com' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'office@pdfdavinci.com' }).first()).toBeVisible();
+    await expect(page.locator('a[href="mailto:support@pdfdavinci.com"]').first()).toBeVisible();
+    await page.goto('/bg/kontakti/');
+    await dismiss(page);
+    await expect(page.locator('a[href="mailto:support@pdfdavinci.com"]').first()).toBeVisible();
+    await expect(page.locator('a[href="mailto:office@pdfdavinci.com"]').first()).toBeVisible();
     await page.goto('/favicon.ico');
     expect(page.url()).toContain('favicon.ico');
   });

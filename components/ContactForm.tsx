@@ -52,6 +52,8 @@ export default function ContactForm({ lang }: { lang: 'en' | 'bg' }) {
       {state === 'error' && <p className="text-sm font-semibold text-red-700" data-testid="contact-error">{note}</p>}
       <p className="text-sm text-slate-700">
         <a className="font-bold text-indigo-700" href={`mailto:${CONTACT_FORM.email}`}>{CONTACT_FORM.email}</a>
+        {' · '}
+        <a className="font-bold text-indigo-700" href="mailto:support@pdfdavinci.com">support@pdfdavinci.com</a>
       </p>
     </form>
   );
