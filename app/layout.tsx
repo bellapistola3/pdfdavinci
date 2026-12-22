@@ -5,6 +5,7 @@ import { basePath } from '@/lib/basePath';
 import { SEO_PAGES, SITE_NAME, SITE_URL } from '@/lib/seoConfig';
 import { SITE_CONFIG } from '@/lib/siteConfig';
 import ConsentBanner from '@/components/ConsentBanner';
+import HtmlLang from '@/components/HtmlLang';
 
 const inter = Inter({
   subsets: ['latin', 'cyrillic'],
@@ -115,9 +116,8 @@ export default function RootLayout({
             __html: `
               (function() {
                 if (typeof window !== 'undefined') {
-                  if (window.location.pathname.indexOf('/bg') === 0) {
-                    document.documentElement.lang = 'bg';
-                  }
+                  var path = window.location.pathname;
+                  document.documentElement.lang = path === '/bg' || path.indexOf('/bg/') === 0 ? 'bg' : 'en';
                   window.dataLayer = window.dataLayer || [];
                   function gtag(){window.dataLayer.push(arguments);}
                   window.gtag = gtag;
@@ -134,6 +134,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen font-sans antialiased">
+        <HtmlLang />
         {children}
         <ConsentBanner />
       </body>

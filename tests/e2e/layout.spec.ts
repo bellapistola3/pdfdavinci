@@ -27,6 +27,18 @@ test('home shows search and tools on the first screen', async ({ page }, info) =
   }
 });
 
+test('language link updates html lang without a reload', async ({ page }) => {
+  await page.goto('/en/merge-pdf/');
+  await dismiss(page);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await page.locator('a[hreflang="bg"]').click();
+  await expect(page).toHaveURL(/\/bg\/obedinyavane-na-pdf\/?$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'bg');
+  await page.locator('a[hreflang="en"]').click();
+  await expect(page).toHaveURL(/\/en\/merge-pdf\/?$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+});
+
 test('Bulgarian home uses lang=bg', async ({ page }) => {
   await page.goto('/bg/');
   await dismiss(page);
