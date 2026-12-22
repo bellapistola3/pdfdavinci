@@ -71,7 +71,7 @@ test.describe('compress generators', () => {
   });
 
   test('grayscale, CMYK and soft-mask fixtures stay readable after Recommended', async ({ page }) => {
-    for (const fixture of ['reportlab-gray.pdf', 'img2pdf-gray.pdf', 'reportlab-cmyk.pdf', 'img2pdf-cmyk.pdf', 'reportlab-softmask.pdf']) {
+    for (const fixture of ['reportlab-gray.pdf', 'img2pdf-gray.pdf', 'reportlab-cmyk.pdf', 'img2pdf-cmyk.pdf', 'reportlab-softmask.pdf', 'flate-image.pdf', 'rotated-image.pdf']) {
       const result = await compress(page, '/en/compress-pdf/', fixture, 'recommended', `${fixture}-color.pdf`);
       expect(result.after).toBeLessThan(result.before);
       expect((await PDFDocument.load(fs.readFileSync(result.out))).getPageCount()).toBe(1);
