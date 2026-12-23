@@ -7,6 +7,7 @@ import type { SupportedLang, ToolRegistryEntry } from '@/lib/tools/registry';
 import { getReadyTools, getToolUrl } from '@/lib/tools/registry';
 import { getDictionary } from '@/lib/i18n';
 import { fileSession } from '@/lib/session/fileSession';
+import { takePendingFiles } from '@/lib/session/pendingFiles';
 import { executeTool, type ToolOptions } from '@/lib/tools/executeTool';
 import { track } from '@/lib/analytics';
 
@@ -24,7 +25,7 @@ function formatBytes(bytes: number): string {
 
 function OptionCard({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-4">
+    <div className="rounded-2xl border border-[#CBD5E1] bg-slate-50/80 p-4 transition hover:border-[#2563EB]">
       <div className="grid gap-3">{children}</div>
     </div>
   );
@@ -126,14 +127,6 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
   });
 
   useEffect(() => {
-    const chained = fileSession.getLastResult();
-    if (chained && !isImageInput && chained.fileName.toLowerCase().endsWith('.pdf')) {
-      setSelectedFiles([new File([chained.blob], chained.fileName, { type: 'application/pdf' })]);
-      fileSession.clear();
-    }
-  }, [isImageInput]);
-
-  useEffect(() => {
     if (selectedFiles.length !== 1 || tool.input !== 'pdf') return;
     if (tool.id !== 'organize-pdf' && tool.id !== 'delete-pdf-pages') return;
     let cancel = false;
@@ -190,6 +183,21 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
     },
     [dict.dropzone.invalidType, isDocxInput, isImageInput, isMultiFile, tool.id, ui.tooLarge]
   );
+
+  useEffect(() => {
+    const pending = takePendingFiles();
+    if (pending.length > 0) {
+      const transfer = new DataTransfer();
+      pending.forEach((file) => transfer.items.add(file));
+      void handleFilesAdded(transfer.files);
+      return;
+    }
+    const chained = fileSession.getLastResult();
+    if (chained && !isImageInput && chained.fileName.toLowerCase().endsWith('.pdf')) {
+      setSelectedFiles([new File([chained.blob], chained.fileName, { type: 'application/pdf' })]);
+      fileSession.clear();
+    }
+  }, [handleFilesAdded, isImageInput]);
 
   const moveFile = (index: number, dir: -1 | 1) => {
     setSelectedFiles((prev) => {
@@ -332,7 +340,7 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
             <div className="space-y-4">
               <ul className="space-y-2">
                 {selectedFiles.map((file, index) => (
-                  <li key={`${file.name}-${index}`} className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm shadow-sm">
+                  <li key={`${file.name}-${index}`} className="flex items-center justify-between gap-2 rounded-xl border border-[#CBD5E1] bg-white px-3 py-2.5 text-sm shadow-sm transition hover:border-[#2563EB]">
                     <span className="truncate font-semibold text-slate-900">
                       {index + 1}. {file.name} ({formatBytes(file.size)})
                     </span>

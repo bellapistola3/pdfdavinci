@@ -30,7 +30,7 @@ export default function ContactForm({ lang }: { lang: 'en' | 'bg' }) {
   }
 
   return (
-    <form data-testid="contact-form" className="surface-card mt-6 grid max-w-xl gap-4 p-5 sm:p-6" onSubmit={onSubmit}>
+    <form data-testid="contact-form" className="surface-card mt-6 grid max-w-xl gap-4 border border-[#CBD5E1] p-5 sm:p-6" onSubmit={onSubmit}>
       <input type="hidden" name="_subject" value="PDFDaVinci contact" />
       <input type="hidden" name="_template" value="table" />
       <label className="ui-label">

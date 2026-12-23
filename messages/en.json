@@ -24,6 +24,7 @@
     "searchLabel": "Search tools",
     "trustStrip": "No sign-up · Free · Files stay on your device",
     "quickStartTitle": "Quick start",
+    "heroDropCta": "Drop a file here or click to choose from your computer",
     "howItWorksTitle": "How it works",
     "step1Title": "Select a file",
     "step1Desc": "Choose a PDF or images from your device.",
@@ -305,7 +306,11 @@
     "licenses": "Licences",
     "security": "Security",
     "guides": "Guides",
-    "tools": "All tools"
+    "tools": "All tools",
+    "tagline": "Browser-based. Files stay on your device.",
+    "popular": "Popular tools",
+    "convertSecurity": "Convert and security",
+    "company": "Company and legal"
   },
   "notFound": {
     "title": "Page not found",

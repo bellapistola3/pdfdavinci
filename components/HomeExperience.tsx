@@ -29,6 +29,7 @@ import { getDictionary } from '@/lib/i18n';
 import { fileSession } from '@/lib/session/fileSession';
 import { QuickStartPanel, ShowcaseBands } from '@/components/CinematicScenes';
 import HeroCanvas from '@/components/HeroCanvas';
+import HeroDropzone from '@/components/HeroDropzone';
 import ScrollReveal, { trackSpotlight } from '@/components/ScrollReveal';
 
 const ICONS: Record<string, LucideIcon> = {
@@ -104,22 +105,7 @@ export default function HomeExperience({ lang }: { lang: SupportedLang }) {
               {dict.home.h1}
             </h1>
             <p className="mt-2 max-w-xl text-sm text-slate-200 sm:text-base">{dict.home.subtitle}</p>
-            <label className="ui-label mt-4 block">
-              <span className="sr-only">{dict.home.searchLabel}</span>
-              <input
-                data-testid="tool-search"
-                role="combobox"
-                aria-expanded="false"
-                aria-controls="tool-grid"
-                value={query}
-                onChange={(event) => {
-                  setQuery(event.target.value);
-                  setExpanded(true);
-                }}
-                placeholder={dict.home.searchPlaceholder}
-                className="ui-field"
-              />
-            </label>
+            <HeroDropzone lang={lang} />
           </div>
           <div className="hidden md:block">
             <QuickStartPanel lang={lang} />
@@ -128,7 +114,23 @@ export default function HomeExperience({ lang }: { lang: SupportedLang }) {
       </section>
 
       <div className="site-wrap">
-        <div className="mt-5 flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label={dict.nav.allTools}>
+        <label className="ui-label mt-5 block">
+          <span className="sr-only">{dict.home.searchLabel}</span>
+          <input
+            data-testid="tool-search"
+            role="combobox"
+            aria-expanded="false"
+            aria-controls="tool-grid"
+            value={query}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setExpanded(true);
+            }}
+            placeholder={dict.home.searchPlaceholder}
+            className="ui-field"
+          />
+        </label>
+        <div className="mt-4 flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label={dict.nav.allTools}>
           {categories.map((id) => (
             <button
               key={id}
