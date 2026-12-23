@@ -19,7 +19,7 @@ export default function MovedPage({ href }: { href: string }) {
       <meta httpEquiv="refresh" content={`0;url=${target}`} />
       <h1 className="text-2xl font-black">This page has moved.</h1>
       <p className="mt-3 text-slate-700">
-        Continue to <a className="font-bold text-[#C84724]" href={target}>{target}</a>.
+        Continue to <a className="font-bold text-[#1D4ED8]" href={target}>{target}</a>.
       </p>
     </main>
   );

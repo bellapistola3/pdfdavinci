@@ -85,7 +85,7 @@ export default function Dropzone({ onFileSelected, isProcessing = false }: Dropz
             </span>
           </div>
           <span className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700">
-            <Zap className="h-3.5 w-3.5 text-amber-500" />
+            <Zap className="h-3.5 w-3.5 text-blue-500" />
             <span>No Server Wait • File-Header Verified • Unlimited Pages</span>
           </span>
         </div>
@@ -235,7 +235,7 @@ export default function Dropzone({ onFileSelected, isProcessing = false }: Dropz
               256-Bit SSL & GDPR Ready
             </span>
             <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-sm ring-1 ring-slate-200/90">
-              <CheckCircle2 className="h-4 w-4 text-amber-500" />
+              <CheckCircle2 className="h-4 w-4 text-blue-500" />
               100% Free • No Email or Card
             </span>
           </div>

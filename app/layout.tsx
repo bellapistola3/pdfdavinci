@@ -17,7 +17,7 @@ const inter = Inter({
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#1e1b4b',
+  themeColor: '#0F172A',
 };
 
 const assetHost = basePath ? 'https://bellapistola3.github.io' : SITE_URL;

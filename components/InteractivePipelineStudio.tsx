@@ -110,7 +110,7 @@ export default function InteractivePipelineStudio() {
         <div className="flex items-center justify-between border-b border-indigo-100 bg-white/90 px-5 py-3.5 backdrop-blur-sm">
           <div className="flex items-center gap-2">
             <span className="h-3 w-3 rounded-full bg-rose-400" />
-            <span className="h-3 w-3 rounded-full bg-amber-400" />
+            <span className="h-3 w-3 rounded-full bg-blue-400" />
             <span className="h-3 w-3 rounded-full bg-emerald-400" />
             <span className="ml-1.5 text-xs font-extrabold tracking-tight text-slate-800">
               Interactive Studio Preview

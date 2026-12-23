@@ -27,7 +27,7 @@ import type { SupportedLang, ToolCategory } from '@/lib/tools/registry';
 import { getReadyTools, getToolUrl } from '@/lib/tools/registry';
 import { getDictionary } from '@/lib/i18n';
 import { fileSession } from '@/lib/session/fileSession';
-import { HeroCanvas, ShowcaseBands } from '@/components/CinematicScenes';
+import { QuickStartPanel, ShowcaseBands } from '@/components/CinematicScenes';
 
 const ICONS: Record<string, LucideIcon> = {
   'merge-pdf': Files,
@@ -56,10 +56,10 @@ const ICONS: Record<string, LucideIcon> = {
 const CATEGORY_BADGE: Record<ToolCategory, string> = {
   organize: 'bg-indigo-50 text-indigo-800',
   optimize: 'bg-emerald-50 text-emerald-800',
-  convert_to_pdf: 'bg-amber-50 text-amber-900',
+  convert_to_pdf: 'bg-blue-50 text-blue-900',
   convert_from_pdf: 'bg-sky-50 text-sky-900',
   edit: 'bg-violet-50 text-violet-900',
-  security: 'bg-orange-50 text-orange-900',
+  security: 'bg-slate-100 text-slate-800',
 };
 
 export default function HomeExperience({ lang }: { lang: SupportedLang }) {
@@ -96,7 +96,7 @@ export default function HomeExperience({ lang }: { lang: SupportedLang }) {
       <section className="hero-band w-full border-b border-slate-200/80">
         <div className="site-wrap relative grid items-center gap-6 py-6 md:grid-cols-[1.15fr_0.85fr] md:py-8">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wide text-[#C84724]">{dict.home.trustStrip}</p>
+            <p className="text-xs font-bold uppercase tracking-wide text-[#2563EB]">{dict.home.trustStrip}</p>
             <h1 className="mt-2 max-w-2xl text-[1.65rem] font-black leading-tight tracking-tight text-slate-900 sm:text-4xl">
               {dict.home.h1}
             </h1>
@@ -119,15 +119,7 @@ export default function HomeExperience({ lang }: { lang: SupportedLang }) {
             </label>
           </div>
           <div className="hidden md:block">
-            <HeroCanvas
-              title={dict.home.sceneHeroTitle}
-              line={dict.home.sceneHero}
-              modes={[
-                { id: 'merge', label: dict.tools['merge-pdf'].name },
-                { id: 'compress', label: dict.tools['compress-pdf'].name },
-                { id: 'convert', label: dict.categories.convert_from_pdf },
-              ]}
-            />
+            <QuickStartPanel lang={lang} />
           </div>
         </div>
       </section>
@@ -145,7 +137,7 @@ export default function HomeExperience({ lang }: { lang: SupportedLang }) {
                 setExpanded(false);
               }}
               className={`min-h-10 shrink-0 rounded-full px-4 text-xs font-bold transition ${
-                category === id ? 'bg-[#E05A36] text-white shadow-sm' : 'bg-white text-slate-800 ring-1 ring-slate-300 hover:ring-[#E05A36]/40'
+                category === id ? 'bg-[#2563EB] text-white shadow-sm' : 'bg-white text-slate-800 ring-1 ring-slate-300 hover:ring-[#2563EB]/40'
               }`}
             >
               {dict.categories[id]}
@@ -175,10 +167,14 @@ export default function HomeExperience({ lang }: { lang: SupportedLang }) {
         </ul>
         {filtered.length === 0 && <p className="mt-4 text-sm text-slate-700">{dict.home.noResults}</p>}
         {filtered.length > 10 && (
-          <button type="button" className="mt-4 min-h-10 text-sm font-bold text-[#C84724]" onClick={() => setExpanded((value) => !value)}>
+          <button type="button" className="mt-4 min-h-10 text-sm font-bold text-[#2563EB]" onClick={() => setExpanded((value) => !value)}>
             {expanded ? dict.home.showLess : dict.home.showAll}
           </button>
         )}
+
+        <div className="mt-6 md:hidden">
+          <QuickStartPanel lang={lang} />
+        </div>
 
         <section className="surface-card mt-10 border-dashed p-5 sm:p-6">
           <h2 className="text-lg font-black text-slate-900">{dict.home.suggestTitle}</h2>
@@ -208,7 +204,7 @@ export default function HomeExperience({ lang }: { lang: SupportedLang }) {
           {suggestion && suggestion !== dict.dropzone.invalidType && (
             <p className="mt-3 text-sm text-slate-700">
               {suggestion}.{' '}
-              <Link className="font-bold text-[#C84724]" href={getToolUrl(lang, tools.find((tool) => tool.id === 'compress-pdf') || tools[0])}>{dict.tools['compress-pdf'].name}</Link>
+              <Link className="font-bold text-[#1D4ED8]" href={getToolUrl(lang, tools.find((tool) => tool.id === 'compress-pdf') || tools[0])}>{dict.tools['compress-pdf'].name}</Link>
             </p>
           )}
           {suggestion === dict.dropzone.invalidType && <p className="ui-alert-error">{suggestion}</p>}
@@ -231,7 +227,7 @@ export default function HomeExperience({ lang }: { lang: SupportedLang }) {
               [dict.home.step3Title, dict.home.step3Desc],
             ].map(([title, body], index) => (
               <li key={title} className="surface-card p-5">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#E05A36] text-sm font-black text-white">{index + 1}</span>
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#2563EB] text-sm font-black text-white">{index + 1}</span>
                 <h3 className="mt-3 font-bold">{title}</h3>
                 <p className="mt-1 text-sm text-slate-700">{body}</p>
               </li>
@@ -249,7 +245,7 @@ export default function HomeExperience({ lang }: { lang: SupportedLang }) {
             <li>{lang === 'bg' ? 'Файлът не трябва да се появи като заявка към друг сайт.' : 'The file should not appear as a request to another site.'}</li>
           </ol>
           <p className="mt-2 text-sm">
-            <Link className="font-bold text-[#C84724]" href={lang === 'bg' ? '/bg/proverka/' : '/en/verify/'}>
+            <Link className="font-bold text-[#1D4ED8]" href={lang === 'bg' ? '/bg/proverka/' : '/en/verify/'}>
               {dict.home.checkTitle}
             </Link>
           </p>
@@ -291,9 +287,9 @@ export default function HomeExperience({ lang }: { lang: SupportedLang }) {
         <section className="mt-10">
           <h2 className="text-xl font-black">{dict.home.guidesTitle}</h2>
           <ul className="mt-3 grid gap-3 sm:grid-cols-3">
-            <li className="surface-card p-4"><Link className="text-sm font-semibold text-[#C84724]" href={lang === 'bg' ? '/bg/ruchovodstva/bezopasno-li-e/' : '/en/guides/is-it-safe/'}>{lang === 'bg' ? 'Безопасно ли е да ползваш онлайн PDF инструмент' : 'Is it safe to use an online PDF tool?'}</Link></li>
-            <li className="surface-card p-4"><Link className="text-sm font-semibold text-[#C84724]" href={lang === 'bg' ? '/bg/ruchovodstva/koi-dpi/' : '/en/guides/which-dpi/'}>{lang === 'bg' ? 'Коя резолюция за PDF в снимка' : 'Which resolution for PDF images'}</Link></li>
-            <li className="surface-card p-4"><Link className="text-sm font-semibold text-[#C84724]" href={lang === 'bg' ? '/bg/ruchovodstva/pdf-v-word/' : '/en/guides/pdf-to-word/'}>{lang === 'bg' ? 'Какво да очакваш от PDF в Word' : 'What to expect from PDF to Word'}</Link></li>
+            <li className="surface-card p-4"><Link className="text-sm font-semibold text-[#1D4ED8]" href={lang === 'bg' ? '/bg/ruchovodstva/bezopasno-li-e/' : '/en/guides/is-it-safe/'}>{lang === 'bg' ? 'Безопасно ли е да ползваш онлайн PDF инструмент' : 'Is it safe to use an online PDF tool?'}</Link></li>
+            <li className="surface-card p-4"><Link className="text-sm font-semibold text-[#1D4ED8]" href={lang === 'bg' ? '/bg/ruchovodstva/koi-dpi/' : '/en/guides/which-dpi/'}>{lang === 'bg' ? 'Коя резолюция за PDF в снимка' : 'Which resolution for PDF images'}</Link></li>
+            <li className="surface-card p-4"><Link className="text-sm font-semibold text-[#1D4ED8]" href={lang === 'bg' ? '/bg/ruchovodstva/pdf-v-word/' : '/en/guides/pdf-to-word/'}>{lang === 'bg' ? 'Какво да очакваш от PDF в Word' : 'What to expect from PDF to Word'}</Link></li>
           </ul>
         </section>
 

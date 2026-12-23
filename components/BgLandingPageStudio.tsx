@@ -86,7 +86,7 @@ export default function BgLandingPageStudio({
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col selection:bg-amber-400 selection:text-slate-950 font-sans antialiased">
+    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col selection:bg-blue-400 selection:text-slate-950 font-sans antialiased">
       <Header hasLoadedFile={Boolean(meta)} onResetFile={handleResetFile} />
 
       <main className="flex-1">
@@ -99,7 +99,7 @@ export default function BgLandingPageStudio({
             >
               <Link
                 href="/bg/"
-                className="flex items-center gap-1.5 hover:text-amber-300 transition-colors"
+                className="flex items-center gap-1.5 hover:text-blue-300 transition-colors"
               >
                 <Home className="h-3.5 w-3.5" />
                 <span>Начало (BG)</span>
@@ -107,7 +107,7 @@ export default function BgLandingPageStudio({
               <ChevronRight className="h-3.5 w-3.5 text-slate-600" />
               <span>Инструменти</span>
               <ChevronRight className="h-3.5 w-3.5 text-slate-600" />
-              <span className="text-amber-400 font-semibold truncate max-w-[280px] sm:max-w-none">
+              <span className="text-blue-400 font-semibold truncate max-w-[280px] sm:max-w-none">
                 {pageData.h1}
               </span>
             </nav>
@@ -120,8 +120,8 @@ export default function BgLandingPageStudio({
 
           <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 text-center">
             {/* Security Badge */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-amber-300 shadow-sm shadow-amber-400/10 mb-6">
-              <ShieldCheck className="h-4 w-4 text-amber-400" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-400/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-300 shadow-sm shadow-blue-400/10 mb-6">
+              <ShieldCheck className="h-4 w-4 text-blue-400" />
               <span>{pageData.badgeText}</span>
             </div>
 
@@ -141,14 +141,14 @@ export default function BgLandingPageStudio({
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 href={pageData.convertNowHref}
-                className="group relative inline-flex items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-amber-400 px-8 py-4 text-base sm:text-lg font-bold text-slate-950 shadow-xl shadow-amber-500/25 transition-all duration-200 hover:scale-[1.03] hover:shadow-amber-500/40 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:ring-offset-2 focus:ring-offset-slate-950"
+                className="group relative inline-flex items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-blue-600 via-blue-500 to-blue-600 px-8 py-4 text-base sm:text-lg font-bold text-slate-950 shadow-xl shadow-blue-500/25 transition-all duration-200 hover:scale-[1.03] hover:shadow-blue-500/40 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 focus:ring-offset-slate-950"
               >
                 <Sparkles className="h-5 w-5 text-slate-950" />
                 <span>Конвертирай Сега</span>
                 <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
               </Link>
               <div className="inline-flex items-center gap-2 rounded-lg border border-indigo-500/30 bg-indigo-950/40 px-4 py-3 text-xs font-semibold text-indigo-200">
-                <Zap className="h-4 w-4 text-amber-400" />
+                <Zap className="h-4 w-4 text-blue-400" />
                 <span>{pageData.convertModeLabel}</span>
               </div>
             </div>
@@ -182,7 +182,7 @@ export default function BgLandingPageStudio({
               <div className="mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-indigo-500/20 pb-4">
                 <div>
                   <h2 className="text-xl font-bold text-white flex items-center gap-2">
-                    <Laptop className="h-5 w-5 text-amber-400" />
+                    <Laptop className="h-5 w-5 text-blue-400" />
                     <span>Локален Работен Плот в Браузъра</span>
                   </h2>
                   <p className="text-xs text-slate-400 mt-1">
@@ -233,11 +233,11 @@ export default function BgLandingPageStudio({
           <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
             <div className="rounded-2xl border border-indigo-500/30 bg-slate-900/80 p-6 sm:p-10 shadow-2xl backdrop-blur-md">
               <div className="flex items-center gap-3 mb-6">
-                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-amber-400/40 bg-amber-400/10 text-amber-400">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-blue-400/40 bg-blue-400/10 text-blue-400">
                   <Cpu className="h-5 w-5" />
                 </div>
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-amber-400">
+                  <span className="text-xs font-bold uppercase tracking-wider text-blue-400">
                     Техническа Архитектура за Сигурност
                   </span>
                   <h2 className="text-xl sm:text-2xl font-bold text-white">
@@ -258,7 +258,7 @@ export default function BgLandingPageStudio({
                     key={idx}
                     className="rounded-xl border border-indigo-500/20 bg-slate-950/60 p-4"
                   >
-                    <div className="flex items-center gap-2 mb-2 text-amber-400">
+                    <div className="flex items-center gap-2 mb-2 text-blue-400">
                       <CheckCircle2 className="h-4 w-4" />
                       <h3 className="font-semibold text-sm text-white">{pillar.title}</h3>
                     </div>
@@ -274,7 +274,7 @@ export default function BgLandingPageStudio({
         <section className="relative py-12 border-t border-indigo-500/20 bg-slate-950">
           <div className="mx-auto max-w-[1000px] px-4 sm:px-8">
             <div className="text-center mb-10">
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-blue-400 mb-2">
                 <HelpCircle className="h-4 w-4" />
                 <span>Често Задавани Въпроси</span>
               </div>
@@ -293,7 +293,7 @@ export default function BgLandingPageStudio({
                   className="rounded-xl border border-indigo-500/30 bg-slate-900/60 p-6 backdrop-blur-sm"
                 >
                   <h3 className="text-base sm:text-lg font-bold text-white flex items-start gap-3">
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-amber-400/20 text-xs font-bold text-amber-400">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-400/20 text-xs font-bold text-blue-400">
                       {index + 1}
                     </span>
                     <span>{faq.question}</span>
@@ -311,7 +311,7 @@ export default function BgLandingPageStudio({
         <section className="relative py-12 border-t border-indigo-500/20 bg-slate-900/30">
           <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
             <div className="text-center mb-8">
-              <span className="text-xs font-bold uppercase tracking-wider text-amber-400">
+              <span className="text-xs font-bold uppercase tracking-wider text-blue-400">
                 Свързани Инструменти за България
               </span>
               <h2 className="text-xl sm:text-2xl font-bold text-white mt-1">
@@ -324,23 +324,23 @@ export default function BgLandingPageStudio({
                 <Link
                   key={idx}
                   href={linkItem.href}
-                  className="group relative rounded-xl border border-indigo-500/30 bg-slate-900/70 p-6 transition-all duration-200 hover:border-amber-400/50 hover:bg-slate-900 hover:scale-[1.02] flex flex-col justify-between"
+                  className="group relative rounded-xl border border-indigo-500/30 bg-slate-900/70 p-6 transition-all duration-200 hover:border-blue-400/50 hover:bg-slate-900 hover:scale-[1.02] flex flex-col justify-between"
                 >
                   <div>
                     {linkItem.badge && (
-                      <span className="inline-block rounded-md border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-300 mb-3">
+                      <span className="inline-block rounded-md border border-blue-400/30 bg-blue-400/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-blue-300 mb-3">
                         {linkItem.badge}
                       </span>
                     )}
-                    <h3 className="text-base font-bold text-white group-hover:text-amber-300 transition-colors flex items-center justify-between">
+                    <h3 className="text-base font-bold text-white group-hover:text-blue-300 transition-colors flex items-center justify-between">
                       <span>{linkItem.label}</span>
-                      <ArrowRight className="h-4 w-4 text-slate-500 group-hover:text-amber-400 transition-transform group-hover:translate-x-1" />
+                      <ArrowRight className="h-4 w-4 text-slate-500 group-hover:text-blue-400 transition-transform group-hover:translate-x-1" />
                     </h3>
                     <p className="mt-2 text-xs text-slate-400 leading-relaxed">
                       {linkItem.description}
                     </p>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-indigo-500/10 flex items-center text-xs font-medium text-amber-400">
+                  <div className="mt-4 pt-3 border-t border-indigo-500/10 flex items-center text-xs font-medium text-blue-400">
                     <span>Към Инструмента</span>
                   </div>
                 </Link>

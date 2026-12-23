@@ -136,7 +136,7 @@ export default function ConsentBanner() {
             <button
               type="button"
               onClick={() => savePreferences(true, true)}
-              className="min-h-8 rounded-lg bg-indigo-600 px-3 py-1 text-xs font-bold text-white transition hover:bg-indigo-700 sm:px-4 sm:text-sm"
+              className="min-h-8 rounded-lg bg-[#2563EB] px-3 py-1 text-xs font-bold text-white transition hover:bg-[#1D4ED8] sm:px-4 sm:text-sm"
             >
               {isBg ? 'Приеми всички' : 'Accept All'}
             </button>
@@ -161,7 +161,7 @@ export default function ConsentBanner() {
                 type="checkbox"
                 checked={analyticsEnabled}
                 onChange={(e) => setAnalyticsEnabled(e.target.checked)}
-                className="mt-1 h-4 w-4 rounded border-slate-300 text-indigo-600"
+                className="mt-1 h-4 w-4 rounded border-slate-300 text-[#2563EB]"
               />
               <div>
                 <div className="text-sm font-bold text-slate-900">
@@ -180,7 +180,7 @@ export default function ConsentBanner() {
                 type="checkbox"
                 checked={adsEnabled}
                 onChange={(e) => setAdsEnabled(e.target.checked)}
-                className="mt-1 h-4 w-4 rounded border-slate-300 text-indigo-600"
+                className="mt-1 h-4 w-4 rounded border-slate-300 text-[#2563EB]"
               />
               <div>
                 <div className="text-sm font-bold text-slate-900">
@@ -198,7 +198,7 @@ export default function ConsentBanner() {
               <button
                 type="button"
                 onClick={() => savePreferences(analyticsEnabled, adsEnabled)}
-                className="min-h-[36px] rounded-xl bg-indigo-600 px-4 py-1.5 text-sm font-bold text-white hover:bg-indigo-700"
+                className="min-h-[36px] rounded-xl bg-[#2563EB] px-4 py-1.5 text-sm font-bold text-white hover:bg-[#1D4ED8]"
               >
                 {isBg ? 'Запази избора' : 'Save Preferences'}
               </button>

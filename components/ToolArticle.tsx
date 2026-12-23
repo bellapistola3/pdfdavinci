@@ -19,7 +19,7 @@ export default function ToolArticle({
   return (
     <article className="tool-article site-wrap max-w-4xl py-10 text-slate-800">
       <nav aria-label="Breadcrumb" className="text-xs text-slate-600">
-        <Link href={home} className="font-semibold text-[#C84724]">{dict.nav.home}</Link>
+        <Link href={home} className="font-semibold text-[#1D4ED8]">{dict.nav.home}</Link>
         <span aria-hidden> / </span>
         <span>{dict.tools[tool.id as keyof typeof dict.tools].name}</span>
       </nav>
@@ -30,7 +30,7 @@ export default function ToolArticle({
       <ol className="mt-4 grid gap-3">
         {article.steps.map((step, index) => (
           <li key={step.name} className="surface-card flex gap-3 p-4">
-            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#E05A36] text-sm font-black text-white">{index + 1}</span>
+            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#2563EB] text-sm font-black text-white">{index + 1}</span>
             <span>
               <span className="font-bold">{step.name}. </span>
               {step.text}
@@ -82,7 +82,7 @@ export default function ToolArticle({
       <ul className="mt-3 flex flex-wrap gap-2">
         {related.map((item) => (
           <li key={item.id}>
-            <Link className="inline-flex min-h-10 items-center rounded-full bg-white px-3 text-sm font-bold text-[#C84724] ring-1 ring-slate-300 transition hover:ring-[#E05A36]" href={getToolUrl(lang, item)}>
+            <Link className="inline-flex min-h-10 items-center rounded-full bg-white px-3 text-sm font-bold text-[#1D4ED8] ring-1 ring-slate-300 transition hover:ring-[#2563EB]" href={getToolUrl(lang, item)}>
               {dict.tools[item.id as keyof typeof dict.tools].name}
             </Link>
           </li>

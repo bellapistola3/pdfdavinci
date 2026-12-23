@@ -9,7 +9,7 @@ function linkEmails(text: string) {
   const parts = text.split(/(office@pdfdavinci\.com|support@pdfdavinci\.com)/g);
   return parts.map((part, index) =>
     part === 'office@pdfdavinci.com' || part === 'support@pdfdavinci.com' ? (
-      <a key={`${part}-${index}`} className="font-bold text-[#C84724]" href={`mailto:${part}`}>
+      <a key={`${part}-${index}`} className="font-bold text-[#1D4ED8]" href={`mailto:${part}`}>
         {part}
       </a>
     ) : (

@@ -51,9 +51,9 @@ export default function ContactForm({ lang }: { lang: 'en' | 'bg' }) {
       {state === 'sent' && <p className="ui-alert-success mt-0 text-sm font-semibold text-emerald-900" data-testid="contact-sent">{bg ? 'Съобщението е изпратено.' : 'The message was sent.'}</p>}
       {state === 'error' && <p className="ui-alert-error mt-0" data-testid="contact-error">{note}</p>}
       <p className="text-sm text-slate-700">
-        <a className="font-bold text-[#C84724]" href={`mailto:${CONTACT_FORM.email}`}>{CONTACT_FORM.email}</a>
+        <a className="font-bold text-[#1D4ED8]" href={`mailto:${CONTACT_FORM.email}`}>{CONTACT_FORM.email}</a>
         {' · '}
-        <a className="font-bold text-[#C84724]" href="mailto:support@pdfdavinci.com">support@pdfdavinci.com</a>
+        <a className="font-bold text-[#1D4ED8]" href="mailto:support@pdfdavinci.com">support@pdfdavinci.com</a>
       </p>
     </form>
   );

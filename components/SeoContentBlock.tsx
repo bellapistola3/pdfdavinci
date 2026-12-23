@@ -46,9 +46,9 @@ const specializedToolCards = [
       'Render every PDF page at 2.0x Retina resolution and download all images in a single ZIP archive.',
     icon: FileImage,
     iconStyle:
-      'bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow-md shadow-amber-500/25',
-    badgeStyle: 'bg-amber-50 text-amber-800 border-amber-200/80',
-    hoverBorder: 'hover:border-amber-400',
+      'bg-gradient-to-br from-blue-600 to-blue-700 text-white shadow-md shadow-blue-500/25',
+    badgeStyle: 'bg-blue-50 text-blue-800 border-blue-200/80',
+    hoverBorder: 'hover:border-blue-400',
   },
   {
     href: '/pdf-to-word/',
@@ -163,7 +163,7 @@ export default function SeoContentBlock({ pageData }: SeoContentBlockProps) {
           </div>
 
           <div className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/5 p-4 backdrop-blur-sm">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-amber-500/20 text-amber-400">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-500/20 text-blue-400">
               <Cpu className="h-6 w-6" />
             </div>
             <div>
@@ -252,7 +252,7 @@ export default function SeoContentBlock({ pageData }: SeoContentBlockProps) {
                   <th scope="col" className="px-5 py-4">
                     Feature &amp; Security Criteria
                   </th>
-                  <th scope="col" className="bg-indigo-950 px-5 py-4 text-amber-300">
+                  <th scope="col" className="bg-indigo-950 px-5 py-4 text-blue-300">
                     PDFDaVinci.com (Local RAM)
                   </th>
                   <th scope="col" className="px-5 py-4 text-slate-300">

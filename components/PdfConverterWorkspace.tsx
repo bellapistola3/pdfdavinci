@@ -120,7 +120,7 @@ export default function PdfConverterWorkspace({ pageData }: PdfConverterWorkspac
         subtitle: 'Preserves original layout & fonts',
         icon: Sparkles,
         iconBg:
-          'bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow-md shadow-amber-500/20',
+          'bg-gradient-to-br from-blue-600 to-blue-700 text-white shadow-md shadow-blue-500/20',
       },
       {
         title: 'Works on All Devices',
@@ -136,7 +136,7 @@ export default function PdfConverterWorkspace({ pageData }: PdfConverterWorkspac
         subtitle: 'Supersampled crystal-clear text',
         icon: Sparkles,
         iconBg:
-          'bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow-md shadow-amber-500/20',
+          'bg-gradient-to-br from-blue-600 to-blue-700 text-white shadow-md shadow-blue-500/20',
       },
       {
         title: '1-Click Batch .ZIP',
@@ -187,7 +187,7 @@ export default function PdfConverterWorkspace({ pageData }: PdfConverterWorkspac
         subtitle: 'Embed high-res visuals inside Word',
         icon: Laptop,
         iconBg:
-          'bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow-md shadow-amber-500/20',
+          'bg-gradient-to-br from-blue-600 to-blue-700 text-white shadow-md shadow-blue-500/20',
       },
     ],
     '/pdf-to-text': [
@@ -217,7 +217,7 @@ export default function PdfConverterWorkspace({ pageData }: PdfConverterWorkspac
         subtitle: 'Zero external API data exposure',
         icon: ShieldCheck,
         iconBg:
-          'bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow-md shadow-amber-500/20',
+          'bg-gradient-to-br from-blue-600 to-blue-700 text-white shadow-md shadow-blue-500/20',
       },
     ],
   };

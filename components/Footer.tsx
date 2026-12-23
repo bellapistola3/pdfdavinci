@@ -24,7 +24,7 @@ export default function Footer() {
               <Link href="/" className="mb-4 inline-flex min-h-[24px] items-center">
                 <span className="text-2xl font-black tracking-tight text-white">
                   PDF
-                  <span className="bg-gradient-to-r from-amber-300 to-indigo-400 bg-clip-text text-transparent">
+                  <span className="bg-gradient-to-r from-blue-300 to-indigo-400 bg-clip-text text-transparent">
                     DaVinci
                   </span>
                 </span>
@@ -48,15 +48,15 @@ export default function Footer() {
               <div className="pt-1 text-xs">
                 <a
                   href={`mailto:${SITE_CONFIG.operator.contactEmail}`}
-                  className="inline-flex min-h-[24px] items-center gap-2 py-1 font-bold text-slate-200 transition hover:text-amber-300"
+                  className="inline-flex min-h-[24px] items-center gap-2 py-1 font-bold text-slate-200 transition hover:text-blue-300"
                 >
-                  <Mail className="h-3.5 w-3.5 text-amber-400" />
+                  <Mail className="h-3.5 w-3.5 text-blue-400" />
                   <span>{SITE_CONFIG.operator.contactEmail}</span>
                 </a>
                 <br />
                 <a
                   href={`mailto:${SITE_CONFIG.operator.supportEmail}`}
-                  className="inline-flex min-h-[24px] items-center gap-2 py-1 font-bold text-slate-200 transition hover:text-amber-300"
+                  className="inline-flex min-h-[24px] items-center gap-2 py-1 font-bold text-slate-200 transition hover:text-blue-300"
                 >
                   <Mail className="h-3.5 w-3.5 text-indigo-400" />
                   <span>{SITE_CONFIG.operator.supportEmail}</span>
@@ -72,34 +72,34 @@ export default function Footer() {
             </h3>
             <ul className="space-y-1.5 text-sm font-medium">
               <li>
-                <Link href="/" className="inline-flex min-h-[24px] items-center py-1 transition hover:text-amber-300">
+                <Link href="/" className="inline-flex min-h-[24px] items-center py-1 transition hover:text-blue-300">
                   All-in-One PDF Converter
                 </Link>
               </li>
               <li>
-                <Link href="/pdf-to-jpg/" className="inline-flex min-h-[24px] items-center py-1 transition hover:text-amber-300">
+                <Link href="/pdf-to-jpg/" className="inline-flex min-h-[24px] items-center py-1 transition hover:text-blue-300">
                   PDF to High-Resolution JPG (ZIP)
                 </Link>
               </li>
               <li>
-                <Link href="/pdf-to-word/" className="inline-flex min-h-[24px] items-center py-1 transition hover:text-amber-300">
+                <Link href="/pdf-to-word/" className="inline-flex min-h-[24px] items-center py-1 transition hover:text-blue-300">
                   PDF to Word (.DOC)
                 </Link>
               </li>
               <li>
-                <Link href="/pdf-to-text/" className="inline-flex min-h-[24px] items-center py-1 transition hover:text-amber-300">
+                <Link href="/pdf-to-text/" className="inline-flex min-h-[24px] items-center py-1 transition hover:text-blue-300">
                   Extract Plain Text from PDF (.TXT)
                 </Link>
               </li>
               <li>
-                <Link href="/guides/" className="inline-flex min-h-[24px] items-center py-1 font-bold text-indigo-300 transition hover:text-amber-300">
+                <Link href="/guides/" className="inline-flex min-h-[24px] items-center py-1 font-bold text-indigo-300 transition hover:text-blue-300">
                   PDF Security &amp; Technical Guides
                 </Link>
               </li>
               <li>
                 <Link
                   href="/guides/client-side-vs-cloud-pdf-security/"
-                  className="inline-flex min-h-[24px] items-center py-1 text-xs text-slate-300 transition hover:text-amber-300"
+                  className="inline-flex min-h-[24px] items-center py-1 text-xs text-slate-300 transition hover:text-blue-300"
                 >
                   → Client-Side vs. Cloud PDF Security
                 </Link>
@@ -107,7 +107,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/guides/how-to-convert-pdf-to-300-dpi-jpg-for-print/"
-                  className="inline-flex min-h-[24px] items-center py-1 text-xs text-slate-300 transition hover:text-amber-300"
+                  className="inline-flex min-h-[24px] items-center py-1 text-xs text-slate-300 transition hover:text-blue-300"
                 >
                   → Print-Grade PDF to JPG Guide
                 </Link>
@@ -146,29 +146,29 @@ export default function Footer() {
           {/* Column 4: Company, Legal & Official Contact */}
           <div>
             <div className="mb-4 flex items-center gap-2 text-white">
-              <Scale className="h-4 w-4 text-amber-400" />
+              <Scale className="h-4 w-4 text-blue-400" />
               <h3 className="text-xs font-extrabold uppercase tracking-wider">
                 Company, Legal &amp; Contact
               </h3>
             </div>
             <ul className="space-y-1.5 text-sm font-medium">
               <li>
-                <Link href="/about/" className="inline-flex min-h-[24px] items-center py-1 transition hover:text-amber-300">
+                <Link href="/about/" className="inline-flex min-h-[24px] items-center py-1 transition hover:text-blue-300">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link href="/contact/" className="inline-flex min-h-[24px] items-center py-1 transition hover:text-amber-300">
+                <Link href="/contact/" className="inline-flex min-h-[24px] items-center py-1 transition hover:text-blue-300">
                   Contact Us &amp; Support
                 </Link>
               </li>
               <li>
-                <Link href="/terms/" className="inline-flex min-h-[24px] items-center py-1 transition hover:text-amber-300">
+                <Link href="/terms/" className="inline-flex min-h-[24px] items-center py-1 transition hover:text-blue-300">
                   Terms of Service
                 </Link>
               </li>
               <li>
-                <Link href="/privacy/" className="inline-flex min-h-[24px] items-center py-1 transition hover:text-amber-300">
+                <Link href="/privacy/" className="inline-flex min-h-[24px] items-center py-1 transition hover:text-blue-300">
                   Privacy Policy &amp; Cookies
                 </Link>
               </li>
@@ -176,7 +176,7 @@ export default function Footer() {
                 <button
                   type="button"
                   onClick={openCookieSettings}
-                  className="inline-flex min-h-[24px] items-center py-1 text-left text-amber-300 transition hover:text-amber-200"
+                  className="inline-flex min-h-[24px] items-center py-1 text-left text-blue-300 transition hover:text-blue-200"
                 >
                   Cookie Settings / Настройки на бисквитките
                 </button>

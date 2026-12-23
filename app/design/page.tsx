@@ -11,7 +11,7 @@ const COLOR_TOKENS = [
   { name: 'Primary Indigo', varName: '--color-primary', hex: '#4F46E5', text: 'text-white' },
   { name: 'Primary Hover', varName: '--color-primary-hover', hex: '#4338CA', text: 'text-white' },
   { name: 'Primary Active', varName: '--color-primary-active', hex: '#3730A3', text: 'text-white' },
-  { name: 'Deep Indigo', varName: '--color-deep', hex: '#1E1B4B', text: 'text-white' },
+  { name: 'Deep Indigo', varName: '--color-deep', hex: '#0B1120', text: 'text-white' },
   { name: 'Success', varName: '--color-success', hex: '#059669', text: 'text-white' },
   { name: 'Warning', varName: '--color-warning', hex: '#B45309', text: 'text-white' },
   { name: 'Danger', varName: '--color-danger', hex: '#DC2626', text: 'text-white' },

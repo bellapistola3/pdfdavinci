@@ -3,14 +3,14 @@
 @tailwind utilities;
 
 :root {
-  --color-primary: #e05a36;
-  --color-primary-hover: #c84724;
-  --color-primary-active: #b03d1e;
-  --color-primary-tint: #fdeee9;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-primary-active: #1e40af;
+  --color-primary-tint: #eff6ff;
   --color-deep: #0f172a;
-  --color-header-end: #1e1b4b;
+  --color-header-end: #0b1120;
   --color-footer: #0b1120;
-  --color-bg: #f8f9fb;
+  --color-bg: #f8fafc;
   --color-surface: #ffffff;
   --color-border: #e2e8f0;
   --color-field-border: #cbd5e1;
@@ -102,22 +102,22 @@
   }
 
   .ui-field:focus {
-    border-color: #e05a36;
-    box-shadow: 0 0 0 3px rgba(224, 90, 54, 0.2);
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
   }
 
   .ui-check {
-    @apply mt-0.5 h-5 w-5 shrink-0 rounded border-slate-400 text-[#E05A36];
-    accent-color: #e05a36;
+    @apply mt-0.5 h-5 w-5 shrink-0 rounded border-slate-400 text-[#2563EB];
+    accent-color: #2563eb;
   }
 
   .ui-btn {
     @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-bold text-white transition;
-    background: #e05a36;
+    background: #2563eb;
   }
 
   .ui-btn:hover {
-    background: #c84724;
+    background: #1d4ed8;
   }
 
   .ui-btn:disabled {
@@ -141,19 +141,19 @@
   }
 
   .segmented-btn {
-    @apply inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-bold text-slate-800 transition hover:border-[#E05A36]/50 hover:bg-[#FDEEE9];
+    @apply inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-bold text-slate-800 transition hover:border-[#2563EB]/50 hover:bg-[#EFF6FF];
   }
 
   .segmented-btn[aria-pressed='true'] {
-    @apply border-[#E05A36] bg-[#E05A36] text-white hover:border-[#C84724] hover:bg-[#C84724];
+    @apply border-[#2563EB] bg-[#2563EB] text-white hover:border-[#1D4ED8] hover:bg-[#1D4ED8];
   }
 
   .hero-band {
     @apply relative w-full overflow-hidden;
     background:
-      radial-gradient(1200px 280px at 12% -10%, rgba(224, 90, 54, 0.12), transparent 55%),
+      radial-gradient(1200px 280px at 12% -10%, rgba(37, 99, 235, 0.12), transparent 55%),
       radial-gradient(900px 260px at 92% 0%, rgba(30, 27, 75, 0.1), transparent 50%),
-      linear-gradient(180deg, #eef1f6 0%, #f8f9fb 100%);
+      linear-gradient(180deg, #eef1f6 0%, #f8fafc 100%);
   }
 
   .hero-band::before {
@@ -185,7 +185,7 @@
   }
 
   .tool-card:hover .tool-arrow {
-    @apply bg-[#E05A36] text-white;
+    @apply bg-[#2563EB] text-white;
     transform: translateX(3px);
   }
 
@@ -196,9 +196,9 @@
   .dropzone-panel:hover,
   .dropzone-panel.is-active {
     border-style: solid;
-    border-color: #e05a36;
-    background: #fff7f4;
-    box-shadow: inset 0 0 0 1px rgba(224, 90, 54, 0.15);
+    border-color: #2563eb;
+    background: #eff6ff;
+    box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.15);
   }
 
   .prose-measure {

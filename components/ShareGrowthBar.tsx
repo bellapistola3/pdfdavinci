@@ -25,7 +25,7 @@ export default function ShareGrowthBar() {
       name: 'Reddit',
       href: `https://www.reddit.com/submit?url=${encodeURIComponent(`${SITE_URL}/`)}&title=${encodeURIComponent(shareText)}`,
       className:
-        'border-orange-200 bg-orange-50 text-orange-700 hover:bg-orange-600 hover:text-white hover:border-orange-600',
+        'border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white hover:border-blue-600',
     },
     {
       name: 'Facebook',
@@ -54,11 +54,11 @@ export default function ShareGrowthBar() {
   ];
 
   return (
-    <div className="mt-8 rounded-2xl border border-indigo-200/80 bg-gradient-to-r from-indigo-50/80 via-white to-amber-50/60 p-5 shadow-sm sm:p-6">
+    <div className="mt-8 rounded-2xl border border-indigo-200/80 bg-gradient-to-r from-indigo-50/80 via-white to-blue-50/60 p-5 shadow-sm sm:p-6">
       <div className="flex flex-col items-center justify-between gap-4 lg:flex-row">
         <div className="flex items-center gap-3.5 text-center sm:text-left">
           <div className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-600/20 sm:flex">
-            <Heart className="h-5 w-5 fill-amber-300 text-amber-300" />
+            <Heart className="h-5 w-5 fill-blue-300 text-blue-300" />
           </div>
           <div>
             <p className="text-sm font-extrabold text-slate-900 sm:text-base">

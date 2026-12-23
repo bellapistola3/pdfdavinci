@@ -40,14 +40,14 @@ export default function NotFound() {
         <ul className="mt-4 space-y-2">
           {tools.map((tool) => (
             <li key={tool.id} data-nf="">
-              <Link className="font-bold text-[#C84724]" href={getToolUrl(lang, tool)}>
+              <Link className="font-bold text-[#1D4ED8]" href={getToolUrl(lang, tool)}>
                 {dict.tools[tool.id as keyof typeof dict.tools].name}
               </Link>
             </li>
           ))}
         </ul>
         <p className="mt-6">
-          <Link className="font-bold text-[#C84724]" href={`/${lang}/`}>{dict.notFound.backHome}</Link>
+          <Link className="font-bold text-[#1D4ED8]" href={`/${lang}/`}>{dict.notFound.backHome}</Link>
         </p>
       </main>
       <SiteFooter lang={lang} />

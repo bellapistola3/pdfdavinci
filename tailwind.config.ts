@@ -13,12 +13,12 @@ const config: Config = {
       },
       colors: {
         brand: {
-          50: '#fdeee9',
-          100: '#fbd9cf',
-          500: '#e05a36',
-          600: '#c84724',
-          700: '#b03d1e',
-          900: '#1e1b4b',
+          50: '#eff6ff',
+          100: '#dbeafe',
+          500: '#2563eb',
+          600: '#1d4ed8',
+          700: '#1e40af',
+          900: '#0f172a',
         },
       },
       maxWidth: {

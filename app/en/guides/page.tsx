@@ -28,7 +28,7 @@ export default function Page() {
         <ul className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {guides.map((guide) => (
             <li key={guide.slug} className="surface-card p-5">
-              <Link className="text-lg font-bold text-[#C84724]" href={`/en/guides/${guide.slug}/`}>{guide.h1}</Link>
+              <Link className="text-lg font-bold text-[#1D4ED8]" href={`/en/guides/${guide.slug}/`}>{guide.h1}</Link>
               <p className="mt-2 text-sm text-slate-700">{guide.metaDescription}</p>
             </li>
           ))}

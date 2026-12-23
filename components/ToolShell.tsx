@@ -282,11 +282,11 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
         <ol className="mx-auto mt-4 flex max-w-xl items-center justify-between gap-2" aria-label={dict.home.howItWorksTitle}>
           {steps.map((item, index) => (
             <li key={item.n} className="flex flex-1 items-center gap-2">
-              <span className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-black ${step >= item.n ? 'bg-[#E05A36] text-white' : 'bg-white text-slate-500 ring-1 ring-slate-300'}`}>
+              <span className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-black ${step >= item.n ? 'bg-[#2563EB] text-white' : 'bg-white text-slate-500 ring-1 ring-slate-300'}`}>
                 {item.n}
               </span>
               <span className={`hidden text-xs font-bold sm:inline ${step >= item.n ? 'text-slate-900' : 'text-slate-500'}`}>{item.label}</span>
-              {index < steps.length - 1 && <span className={`h-px flex-1 ${step > item.n ? 'bg-[#E05A36]' : 'bg-slate-300'}`} />}
+              {index < steps.length - 1 && <span className={`h-px flex-1 ${step > item.n ? 'bg-[#2563EB]' : 'bg-slate-300'}`} />}
             </li>
           ))}
         </ol>
@@ -662,7 +662,7 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
               {downloaded && typeof navigator !== 'undefined' && 'share' in navigator && (
                 <button
                   type="button"
-                  className="mt-3 text-xs font-bold text-[#C84724]"
+                  className="mt-3 text-xs font-bold text-[#1D4ED8]"
                   onClick={() => {
                     navigator.share?.({ title: 'PDFDaVinci', url: window.location.href }).catch(() => undefined);
                   }}

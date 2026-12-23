@@ -27,18 +27,18 @@ export default function SiteHeader({ lang, alternateHref }: { lang: SupportedLan
   const navClass = (href: string) => {
     const active = pathname === href || pathname.startsWith(href);
     return `rounded-lg px-3 py-2 text-sm font-semibold transition ${
-      active ? 'bg-[#E05A36] text-white' : 'text-slate-100 hover:bg-white/10 hover:text-white'
+      active ? 'bg-[#2563EB] text-white' : 'text-slate-100 hover:bg-white/10 hover:text-white'
     }`;
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[#E05A36]/70 bg-gradient-to-r from-[#0F172A] to-[#1E1B4B] text-white shadow-lg shadow-slate-950/20">
-      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-[#E05A36] focus:px-3 focus:py-2 focus:text-sm focus:font-bold focus:text-white">
+    <header className="sticky top-0 z-40 w-full border-b border-[#2563EB]/70 bg-gradient-to-r from-[#0F172A] to-[#0B1120] text-white shadow-lg shadow-slate-950/20">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-[#2563EB] focus:px-3 focus:py-2 focus:text-sm focus:font-bold focus:text-white">
         {dict.nav.skipToContent}
       </a>
       <div className="site-wrap flex h-14 items-center justify-between gap-3 sm:h-16">
         <Link href={home} prefetch={false} className="flex min-h-8 items-center gap-2.5 font-black tracking-tight text-white">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#E05A36] text-[10px] font-black text-white shadow-sm">PDF</span>
+          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#2563EB] text-[10px] font-black text-white shadow-sm">PDF</span>
           <span className="text-[15px] sm:text-base">{dict.brand.name}</span>
         </Link>
         <nav aria-label={dict.nav.allTools} className="hidden items-center gap-1 min-[769px]:flex">

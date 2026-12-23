@@ -35,7 +35,7 @@ export default function Header({ hasLoadedFile = false, onResetFile }: HeaderPro
 
   return (
     <header className="sticky top-0 z-30 w-full border-b border-indigo-500/40 bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-900 text-white shadow-xl shadow-indigo-950/20">
-      <div className="h-1 w-full bg-gradient-to-r from-amber-400 via-indigo-500 to-emerald-400" />
+      <div className="h-1 w-full bg-gradient-to-r from-blue-500 via-indigo-500 to-emerald-400" />
 
       {/* 3-Column Symmetrical Header Grid: Left Brand | Dead-Center Navigation | Right Security Status */}
       <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between px-4 py-3.5 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-12">
@@ -50,11 +50,11 @@ export default function Header({ hasLoadedFile = false, onResetFile }: HeaderPro
               <div className="flex items-center gap-2.5">
                 <span className="text-2xl font-black tracking-tight text-white sm:text-[26px]">
                   PDF
-                  <span className="bg-gradient-to-r from-amber-300 via-amber-400 to-indigo-300 bg-clip-text text-transparent">
+                  <span className="bg-gradient-to-r from-blue-300 via-blue-400 to-indigo-300 bg-clip-text text-transparent">
                     DaVinci
                   </span>
                 </span>
-                <span className="hidden rounded-md border border-amber-400/40 bg-amber-400/15 px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-amber-300 sm:inline-block">
+                <span className="hidden rounded-md border border-blue-400/40 bg-blue-400/15 px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-blue-300 sm:inline-block">
                   LOCAL
                 </span>
               </div>
@@ -76,9 +76,9 @@ export default function Header({ hasLoadedFile = false, onResetFile }: HeaderPro
               <Link
                 key={item.href}
                 href={item.href}
-                className={`whitespace-nowrap rounded-xl px-4 py-2 text-sm font-bold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 xl:px-5 ${
+                className={`whitespace-nowrap rounded-xl px-4 py-2 text-sm font-bold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 xl:px-5 ${
                   isActive
-                    ? 'bg-gradient-to-r from-indigo-500 to-violet-600 text-white shadow-md shadow-indigo-500/30 ring-1 ring-amber-300/50'
+                    ? 'bg-gradient-to-r from-indigo-500 to-violet-600 text-white shadow-md shadow-indigo-500/30 ring-1 ring-blue-300/50'
                     : 'text-slate-200 hover:bg-white/10 hover:text-white'
                 }`}
               >
@@ -117,7 +117,7 @@ export default function Header({ hasLoadedFile = false, onResetFile }: HeaderPro
             <Link
               href="/bg/"
               title="Превключи на Български"
-              className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-500/15 px-3 py-1.5 text-xs font-bold text-amber-300 transition hover:bg-amber-500/30 hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-full border border-blue-400/40 bg-blue-500/15 px-3 py-1.5 text-xs font-bold text-blue-300 transition hover:bg-blue-500/30 hover:text-white"
             >
               <span>🇧🇬</span>
               <span className="font-semibold">BG</span>
@@ -128,7 +128,7 @@ export default function Header({ hasLoadedFile = false, onResetFile }: HeaderPro
             <button
               type="button"
               onClick={onResetFile}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 px-4 py-2 text-xs font-extrabold text-slate-950 shadow-md shadow-amber-500/20 transition hover:from-amber-300 hover:to-amber-400 active:scale-[0.99]"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-blue-700 px-4 py-2 text-xs font-extrabold text-slate-950 shadow-md shadow-blue-500/20 transition hover:from-blue-500 hover:to-blue-600 active:scale-[0.99]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>Load Another PDF</span>
@@ -147,7 +147,7 @@ export default function Header({ hasLoadedFile = false, onResetFile }: HeaderPro
               href={item.href}
               className={`whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-bold transition ${
                 isActive
-                  ? 'bg-gradient-to-r from-indigo-500 to-violet-600 text-white shadow-sm ring-1 ring-amber-300/40'
+                  ? 'bg-gradient-to-r from-indigo-500 to-violet-600 text-white shadow-sm ring-1 ring-blue-300/40'
                   : 'text-slate-300 hover:bg-white/10 hover:text-white'
               }`}
             >
