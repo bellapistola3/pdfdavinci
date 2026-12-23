@@ -3300,38 +3300,114 @@ const ARTICLES: Record<string, Record<SupportedLang, ToolArticle>> = {
   "word-to-pdf": {
     "en": {
       "intro": [
-        "Word to PDF reads a .docx in this browser and writes a PDF that still contains that text. The file is not uploaded.",
-        "Pictures and table cells are copied onto A4 pages. Body text is drawn with Liberation Sans, so Bulgarian Cyrillic stays as letters."
+        "Word to PDF reads a .docx in this browser and writes a PDF that still contains that text. The file is not uploaded. You choose the document, the page draws it, and you download the result. Nothing is posted to PDFDaVinci, so a letter, a CV, or a draft never becomes a request in the Network tab.",
+        "Pictures and table cells are copied onto A4 pages. Body text is drawn with Liberation Sans, so Bulgarian Cyrillic stays as letters. The layout is a readable PDF, not a pixel-perfect print of a designed brochure. If a recipient asked for the original Word layout, export from Word or LibreOffice instead."
       ],
       "steps": [
-        { "name": "Select a DOCX", "text": "Choose a .docx file. A renamed PDF is refused." },
-        { "name": "Create the PDF", "text": "The page reads the document text and draws it onto pages." },
-        { "name": "Download", "text": "Save the PDF and open it. The words from the document should be selectable." }
+        { "name": "Select a DOCX", "text": "Choose a .docx file. A renamed PDF is refused. Older .doc files are not opened here; save them as .docx first." },
+        { "name": "Create the PDF", "text": "The page reads the document text, pictures and table cells, then draws them onto A4 pages in this tab." },
+        { "name": "Download", "text": "Save the PDF and open it. The words from the document should be selectable. Check the first and last page before you send it." }
       ],
       "sections": [
-        { "heading": "What you get", "paragraphs": ["A valid PDF. The text is the text from the document, wrapped to the page width. There is no server conversion."] }
+        {
+          "heading": "What it does",
+          "paragraphs": [
+            "The tool converts the .docx to HTML in the browser, then writes a new PDF. Headings are drawn a little larger than body text. Paragraphs wrap to the page width. Pictures are placed under the text they followed, scaled to fit the page. Table rows become lines of cell text separated by a bar.",
+            "The PDF is a new file. The original .docx stays on your device. Fonts from the Word file are not embedded as those same font files. Liberation Sans is used so Latin and Cyrillic letters remain letters you can select and search."
+          ]
+        },
+        {
+          "heading": "Privacy and local processing",
+          "paragraphs": [
+            "Reading and writing happen in this tab. The document is not uploaded. You can confirm that with a test file: open the Network tab, run the tool, and look for a request whose size matches the .docx. You should see this site’s scripts and the font file, not your document leaving the machine.",
+            "Close the tab when you finish. The in-memory result is gone. The download is the copy you keep. Do not email a confidential .docx to support; describe the problem instead."
+          ]
+        },
+        {
+          "heading": "Supported formats and limits",
+          "paragraphs": [
+            "The input is .docx. A PDF renamed to .docx is refused. A scan pasted into Word as a picture stays a picture; it does not become searchable text. Complex Word features such as floating text boxes, tracked changes, comments, and exact header positions are not reproduced as they appear in Word.",
+            "Above about 200 MB the page warns you. A very long document can exhaust the memory of the tab. If that happens, split the Word file, convert each part, then join the PDFs with Merge PDF. Keep the original .docx until you have checked the result."
+          ]
+        },
+        {
+          "heading": "On a phone",
+          "paragraphs": [
+            "On a phone, choose the .docx from Files or Drive, wait for the PDF, and download it before you switch apps. A long document is slower on a small device. If the tab reloads, start again with a shorter file. The button stays in the bottom bar so you can reach it without scrolling past the article."
+          ]
+        },
+        {
+          "heading": "When another path is better",
+          "paragraphs": [
+            "If the PDF must match Word page for page, export from Word or LibreOffice on your computer. The guide on turning Word into PDF explains both paths. After you have a PDF, Compress PDF can make a smaller copy, Merge PDF can join it with another file, and Remove metadata can clear an author field before you share it.",
+            "The other direction, PDF to Word, is a different job. It rebuilds a .docx from text a PDF already contains. A scan still needs OCR, which this site does not offer."
+          ]
+        }
       ],
       "faq": [
-        { "q": "Does a scanned page in Word become searchable?", "a": "Only the text that is already text in the document is copied. A picture of a page stays out." },
-        { "q": "Is the file sent anywhere?", "a": "No. Reading and writing happen in this tab." }
+        { "q": "Does a scanned page in Word become searchable?", "a": "Only the text that is already text in the document is copied. A picture of a page stays a picture." },
+        { "q": "Is the file sent anywhere?", "a": "No. Reading and writing happen in this tab. The .docx is not uploaded." },
+        { "q": "Will the PDF look exactly like Word?", "a": "No. Text, pictures and table cells are kept in a simpler A4 layout. Export from Word when exact layout matters." },
+        { "q": "Does Cyrillic stay readable?", "a": "Yes. Body text is drawn with Liberation Sans, so Bulgarian letters stay letters." },
+        { "q": "Can I convert .doc as well as .docx?", "a": "No. Save the file as .docx first, then open that file here." },
+        { "q": "What if the tab runs out of memory?", "a": "Start over with a shorter document, or convert parts and merge the PDFs afterwards." }
       ]
     },
     "bg": {
       "intro": [
-        "Word в PDF чете .docx в този браузър и записва PDF, в който текстът още е текст. Файлът не се качва.",
-        "Картинките и клетките от таблиците се копират на страници A4. Текстът се рисува с Liberation Sans, така че българската кирилица остава букви."
+        "Word в PDF чете .docx в този браузър и записва PDF, в който текстът още е текст. Файлът не се качва. Избираш документа, страницата го рисува и сваляш резултата. Нищо не се праща към PDFDaVinci, така че писмо, автобиография или чернова не става заявка в раздела Network.",
+        "Картинките и клетките от таблиците се копират на страници A4. Текстът се рисува с Liberation Sans, така че българската кирилица остава букви. Подредбата е четим PDF, не точен печат на проектирана брошура. Ако получателят е поискал оригиналната подредба от Word, експортирай от Word или LibreOffice."
       ],
       "steps": [
-        { "name": "Избери DOCX", "text": "Избери файл .docx. PDF, преименуван на .docx, се отказва." },
-        { "name": "Създай PDF", "text": "Страницата чете текста и го рисува върху страници." },
-        { "name": "Изтегли", "text": "Запази PDF и го отвори. Думите от документа трябва да се избират." }
+        { "name": "Избери DOCX", "text": "Избери файл .docx. PDF, преименуван на .docx, се отказва. Стари .doc файлове не се отварят тук; първо ги запиши като .docx." },
+        { "name": "Създай PDF", "text": "Страницата чете текста, картинките и клетките на таблиците, после ги рисува върху страници A4 в този раздел." },
+        { "name": "Изтегли", "text": "Запази PDF и го отвори. Думите от документа трябва да се избират. Провери първата и последната страница, преди да го пратиш." }
       ],
       "sections": [
-        { "heading": "Какво получаваш", "paragraphs": ["Валиден PDF. Текстът е текстът от документа, нареден по ширината на страницата. Няма сървърно преобразуване."] }
+        {
+          "heading": "Какво прави",
+          "paragraphs": [
+            "Инструментът превръща .docx в HTML в браузъра, после записва нов PDF. Заглавията се рисуват малко по-едри от основния текст. Абзаците се пренасят по ширината на страницата. Картинките се слагат под текста, след който са били, смалени да се поберат. Редовете на таблица стават редове от текст на клетки, разделени с черта.",
+            "PDF е нов файл. Оригиналният .docx остава на устройството. Шрифтовете от Word не се вграждат като същите файлове. Ползва се Liberation Sans, за да останат латинските и кирилските букви букви, които можеш да избираш и търсиш."
+          ]
+        },
+        {
+          "heading": "Поверителност и обработка на устройството",
+          "paragraphs": [
+            "Четенето и записът стават в този раздел. Документът не се качва. Можеш да потвърдиш това с пробен файл: отвори раздела Network, пусни инструмента и търси заявка с размера на .docx. Трябва да видиш скриптовете на сайта и файла с шрифта, не документа да напуска машината.",
+            "Затвори раздела, когато приключиш. Резултатът в паметта изчезва. Сваленият файл е копието, което пазиш. Не пращай поверителен .docx на поддръжката; опиши проблема."
+          ]
+        },
+        {
+          "heading": "Поддържани формати и граници",
+          "paragraphs": [
+            "Входът е .docx. PDF, преименуван на .docx, се отказва. Скан, поставен в Word като картинка, остава картинка; не става търсим текст. Сложни възможности на Word като плаващи кутии, проследени промени, коментари и точни позиции на колонтитули не се възпроизвеждат както в Word.",
+            "Над около 200 MB страницата предупреждава. Много дълъг документ може да изчерпи паметта на раздела. Ако това стане, раздели Word файла, превърни всяка част, после съедини PDF файловете с Обединяване. Пази оригиналния .docx, докато провериш резултата."
+          ]
+        },
+        {
+          "heading": "На телефон",
+          "paragraphs": [
+            "На телефон избери .docx от Файлове или Drive, изчакай PDF и го свали, преди да смениш приложението. Дълъг документ е по-бавен на малко устройство. Ако разделът се презареди, започни отново с по-къс файл. Бутонът остава в долната лента, за да го стигнеш без да превърташ цялата статия."
+          ]
+        },
+        {
+          "heading": "Кога друг път е по-добър",
+          "paragraphs": [
+            "Ако PDF трябва да съвпада със Word страница по страница, експортирай от Word или LibreOffice на компютъра. Ръководството за Word към PDF описва и двата пътя. След като имаш PDF, Компресиране може да направи по-малко копие, Обединяване може да го съедини с друг файл, а Премахване на метаданни може да изчисти полето за автор, преди да го споделиш. Пази .docx, докато получателят потвърди, че PDF се отваря чисто.",
+            "Обратната посока, PDF в Word, е друга задача. Тя сглобява .docx от текст, който PDF вече съдържа. Сканът пак иска OCR, а този сайт не го предлага."
+          ]
+        }
       ],
       "faq": [
-        { "q": "Сканирана страница в Word става ли за търсене?", "a": "Копира се само текстът, който вече е текст в документа. Снимка на страница не влиза." },
-        { "q": "Файлът изпраща ли се някъде?", "a": "Не. Четенето и записът стават в този раздел." }
+        { "q": "Сканирана страница в Word става ли за търсене?", "a": "Копира се само текстът, който вече е текст в документа. Снимка на страница остава снимка." },
+        { "q": "Файлът изпраща ли се някъде?", "a": "Не. Четенето и записът стават в този раздел. .docx не се качва." },
+        { "q": "PDF ще изглежда ли точно като Word?", "a": "Не. Текстът, картинките и клетките се пазят в по-проста подредба A4. Експортирай от Word, когато точната подредба има значение." },
+        { "q": "Кирилицата остава ли четима?", "a": "Да. Текстът се рисува с Liberation Sans, така че българските букви остават букви." },
+        { "q": "Мога ли да превърна .doc, както и .docx?", "a": "Не. Първо запиши файла като .docx, после го отвори тук." },
+        { "q": "Какво ако свърши паметта на раздела?", "a": "Започни отново с по-къс документ или превърни части и после обедини PDF файловете." },
+        { "q": "Трябва ли профил, за да сваля PDF?", "a": "Не. Избираш .docx, пускаш инструмента и сваляш PDF без профил и без качване." },
+        { "q": "Какво става с таблиците?", "a": "Клетките се записват като редове текст, разделени с черта. За точна мрежа експортирай от Word." }
       ]
     }
   }

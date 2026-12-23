@@ -6,12 +6,13 @@ import ToolArticle from '@/components/ToolArticle';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import InfoArticle from '@/components/InfoArticle';
+import JsonLd from '@/components/JsonLd';
 import { getDictionary } from '@/lib/i18n';
 import { getToolBySlug, getToolUrl, type SupportedLang } from '@/lib/tools/registry';
 import { getArticle } from '@/lib/content/toolArticles';
 import { getSitePage } from '@/lib/content/sitePages';
-import { toolSchemas } from '@/lib/seo/jsonld';
-import { basePath } from '@/lib/basePath';
+import { sitePageSchemas, toolSchemas, toolsHubSchemas } from '@/lib/seo/jsonld';
+import { pageMetadata } from '@/lib/seo/metadata';
 import { SITE_URL } from '@/lib/seoConfig';
 
 export function toolMetadata(lang: SupportedLang, slug: string): Metadata {
@@ -21,41 +22,33 @@ export function toolMetadata(lang: SupportedLang, slug: string): Metadata {
     const copy = dict.tools[tool.id as keyof typeof dict.tools];
     const enTool = getToolBySlug('en', tool.slugs.en) || tool;
     const url = `${SITE_URL}${getToolUrl(lang, tool)}`;
-    return {
-      title: { absolute: copy.metaTitle },
+    return pageMetadata({
+      lang,
+      title: copy.metaTitle,
       description: copy.metaDescription,
-      alternates: {
-        canonical: url,
-        languages: {
-          en: `${SITE_URL}${getToolUrl('en', enTool)}`,
-          bg: `${SITE_URL}${getToolUrl('bg', enTool)}`,
-          'x-default': `${SITE_URL}${getToolUrl('en', enTool)}`,
-        },
+      url,
+      imageAlt: copy.h1,
+      languages: {
+        en: `${SITE_URL}${getToolUrl('en', enTool)}`,
+        bg: `${SITE_URL}${getToolUrl('bg', enTool)}`,
+        'x-default': `${SITE_URL}${getToolUrl('en', enTool)}`,
       },
-      openGraph: {
-        title: copy.metaTitle,
-        description: copy.metaDescription,
-        url,
-        locale: lang === 'bg' ? 'bg_BG' : 'en_US',
-        alternateLocale: lang === 'bg' ? ['en_US'] : ['bg_BG'],
-        images: [{ url: `${basePath}/og-cover.png`, width: 1200, height: 630, alt: copy.h1 }],
-      },
-    };
+    });
   }
   const page = getSitePage(lang, slug);
   if (!page) return { title: 'Not Found' };
   const url = `${SITE_URL}/${lang}/${slug}/`;
-  return {
-    title: { absolute: page.metaTitle },
+  return pageMetadata({
+    lang,
+    title: page.metaTitle,
     description: page.metaDescription,
+    url,
+    imageAlt: page.h1,
     robots: page.noindex ? { index: false, follow: true } : undefined,
-    alternates: {
-      canonical: url,
-      languages: page.alternate
-        ? { en: `${SITE_URL}${page.alternate.en}`, bg: `${SITE_URL}${page.alternate.bg}`, 'x-default': `${SITE_URL}${page.alternate.en}` }
-        : undefined,
-    },
-  };
+    languages: page.alternate
+      ? { en: `${SITE_URL}${page.alternate.en}`, bg: `${SITE_URL}${page.alternate.bg}`, 'x-default': `${SITE_URL}${page.alternate.en}` }
+      : undefined,
+  });
 }
 
 export default function ToolRoute({ lang, slug }: { lang: SupportedLang; slug: string }) {
@@ -68,9 +61,7 @@ export default function ToolRoute({ lang, slug }: { lang: SupportedLang; slug: s
     const schemas = toolSchemas(lang, tool, article, copy.h1, copy.metaDescription);
     return (
       <div className="page-shell">
-        {schemas.map((schema, index) => (
-          <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-        ))}
+        <JsonLd data={schemas} />
         <SiteHeader lang={lang} alternateHref={getToolUrl(otherLang, tool)} />
         <main id="main-content" className="flex-1">
           <ToolShell lang={lang} tool={tool} />
@@ -83,11 +74,17 @@ export default function ToolRoute({ lang, slug }: { lang: SupportedLang; slug: s
 
   const page = getSitePage(lang, slug);
   if (!page) notFound();
+  const path = `/${lang}/${slug}/`;
+  const isToolsHub = slug === 'tools' || slug === 'instrumenti';
+  const schemas = isToolsHub
+    ? toolsHubSchemas(lang, page.h1, page.metaDescription)
+    : sitePageSchemas(lang, page.h1, path);
   return (
     <div className="page-shell">
+      <JsonLd data={schemas} />
       <SiteHeader lang={lang} alternateHref={page.alternate ? page.alternate[otherLang] : `/${otherLang}/`} />
       <main id="main-content" className="flex-1">
-        <InfoArticle lang={lang} page={page} />
+        <InfoArticle lang={lang} page={page} slug={slug} />
       </main>
       <SiteFooter lang={lang} />
     </div>

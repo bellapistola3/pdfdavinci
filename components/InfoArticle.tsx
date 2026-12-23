@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import ContactForm from '@/components/ContactForm';
+import BreadcrumbNav from '@/components/BreadcrumbNav';
 import type { SitePage } from '@/lib/content/sitePages';
 import type { SupportedLang } from '@/lib/tools/registry';
 import { getReadyTools, getToolUrl } from '@/lib/tools/registry';
@@ -18,11 +19,12 @@ function linkEmails(text: string) {
   );
 }
 
-export default function InfoArticle({ lang, page }: { lang: SupportedLang; page: SitePage }) {
+export default function InfoArticle({ lang, page, slug }: { lang: SupportedLang; page: SitePage; slug: string }) {
   const dict = getDictionary(lang);
-  const showTools = page.h1 === 'All tools' || page.h1 === 'Всички инструменти';
+  const showTools = slug === 'tools' || slug === 'instrumenti';
   return (
     <article className={showTools ? 'site-wrap py-10' : 'site-prose'}>
+      <BreadcrumbNav items={[{ href: `/${lang}/`, label: dict.nav.home }, { label: page.h1 }]} />
       <h1 className="text-3xl font-black tracking-tight text-slate-900">{page.h1}</h1>
       {page.contactForm && <ContactForm lang={lang} />}
       {page.paragraphs.map((paragraph) => (

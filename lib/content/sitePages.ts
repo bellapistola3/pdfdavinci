@@ -15,8 +15,8 @@ const op = SITE_CONFIG.operator;
 
 const pages: Record<string, SitePage> = {
   'en/about': {
-    metaTitle: 'About PDFDaVinci | PDFDaVinci',
-    metaDescription: 'PDFDaVinci is a free set of PDF tools that run in your browser. PDFDaVinci Team operates the site.',
+    metaTitle: 'About PDFDaVinci – Free Browser PDF Tools Team',
+    metaDescription: 'PDFDaVinci is a free set of PDF tools that run in your browser with no upload. PDFDaVinci Team operates the site and answers at the published emails.',
     h1: 'About',
     alternate: { en: '/en/about/', bg: '/bg/za-nas/' },
     paragraphs: [
@@ -27,8 +27,8 @@ const pages: Record<string, SitePage> = {
     ],
   },
   'bg/za-nas': {
-    metaTitle: 'За PDFDaVinci | PDFDaVinci',
-    metaDescription: 'PDFDaVinci е безплатен набор от PDF инструменти, които работят в браузъра. Екипът на PDFDaVinci поддържа сайта.',
+    metaTitle: 'За PDFDaVinci – безплатни PDF инструменти в браузъра',
+    metaDescription: 'PDFDaVinci е безплатен набор от PDF инструменти, които работят в браузъра без качване. Екипът на PDFDaVinci поддържа сайта и отговаря на посочените имейли.',
     h1: 'За нас',
     alternate: { en: '/en/about/', bg: '/bg/za-nas/' },
     paragraphs: [
@@ -39,7 +39,7 @@ const pages: Record<string, SitePage> = {
     ],
   },
   'en/privacy': {
-    metaTitle: 'Privacy policy | PDFDaVinci',
+    metaTitle: 'Privacy Policy – Files Stay in Your Browser | PDFDaVinci',
     metaDescription: 'What PDFDaVinci stores: consent choice on your device, host logs, and optional ads or analytics only after you allow them. Files stay in the browser.',
     h1: 'Privacy',
     alternate: { en: '/en/privacy/', bg: '/bg/poveritelnost/' },
@@ -53,7 +53,7 @@ const pages: Record<string, SitePage> = {
     ],
   },
   'bg/poveritelnost': {
-    metaTitle: 'Поверителност | PDFDaVinci',
+    metaTitle: 'Политика за поверителност – файловете в браузъра | PDFDaVinci',
     metaDescription: 'Какво се пази: изборът за бисквитки на устройството ти, логове на хоста и по желание реклами или статистика. Файловете остават в браузъра.',
     h1: 'Поверителност',
     alternate: { en: '/en/privacy/', bg: '/bg/poveritelnost/' },
@@ -67,7 +67,7 @@ const pages: Record<string, SitePage> = {
     ],
   },
   'en/terms': {
-    metaTitle: 'Terms of use | PDFDaVinci',
+    metaTitle: 'Terms of Use for Free Browser PDF Tools | PDFDaVinci',
     metaDescription: 'The tools are free and run in your browser. Results depend on the file. You need the right to use each document you open.',
     h1: 'Terms',
     alternate: { en: '/en/terms/', bg: '/bg/usloviya/' },
@@ -79,8 +79,8 @@ const pages: Record<string, SitePage> = {
     ],
   },
   'bg/usloviya': {
-    metaTitle: 'Условия за ползване | PDFDaVinci',
-    metaDescription: 'Инструментите са безплатни и работят в браузъра. Резултатът зависи от файла. Трябва да имаш право да отвориш документа.',
+    metaTitle: 'Условия за ползване на безплатни PDF инструменти | PDFDaVinci',
+    metaDescription: 'Инструментите са безплатни и работят в браузъра без качване. Резултатът зависи от файла. Трябва да имаш право да отвориш документа, който ползваш.',
     h1: 'Условия',
     alternate: { en: '/en/terms/', bg: '/bg/usloviya/' },
     paragraphs: [
@@ -91,7 +91,7 @@ const pages: Record<string, SitePage> = {
     ],
   },
   'en/contact': {
-    metaTitle: 'Contact | PDFDaVinci',
+    metaTitle: 'Contact PDFDaVinci – Support and Feedback | PDFDaVinci',
     metaDescription: 'Email office@pdfdavinci.com for legal questions and support@pdfdavinci.com for help with a tool. Do not send confidential files by email.',
     h1: 'Contact',
     contactForm: true,
@@ -103,7 +103,7 @@ const pages: Record<string, SitePage> = {
     ],
   },
   'bg/kontakti': {
-    metaTitle: 'Контакти | PDFDaVinci',
+    metaTitle: 'Контакти с PDFDaVinci – поддръжка и обратна връзка',
     metaDescription: 'Пиши на office@pdfdavinci.com за правни въпроси и на support@pdfdavinci.com за помощ с инструмент. Не пращай поверителни файлове по пощата.',
     h1: 'Контакти',
     contactForm: true,
@@ -115,8 +115,8 @@ const pages: Record<string, SitePage> = {
     ],
   },
   'en/security': {
-    metaTitle: 'Security notes | PDFDaVinci',
-    metaDescription: 'How to check that a PDF stayed in your browser, what the page can and cannot promise, and where to report a problem.',
+    metaTitle: 'PDFDaVinci Security Notes – Files Stay on Device',
+    metaDescription: 'See how to check in your browser that a PDF stays on your device, what this free site can promise, and where to report a problem. No upload of files.',
     h1: 'Security',
     alternate: { en: '/en/security/', bg: '/bg/sigurnost/' },
     paragraphs: [
@@ -126,8 +126,8 @@ const pages: Record<string, SitePage> = {
     ],
   },
   'bg/sigurnost': {
-    metaTitle: 'Бележки за сигурност | PDFDaVinci',
-    metaDescription: 'Как да провериш, че PDF файлът е останал в браузъра, какво страницата може да обещае и къде да съобщиш за проблем.',
+    metaTitle: 'Сигурност в PDFDaVinci – провери, че файлът остава локално',
+    metaDescription: 'Виж как да провериш в браузъра, че PDF остава на устройството, какво може да обещае този безплатен сайт и къде да съобщиш проблем. Без качване.',
     h1: 'Сигурност',
     alternate: { en: '/en/security/', bg: '/bg/sigurnost/' },
     paragraphs: [
@@ -137,8 +137,8 @@ const pages: Record<string, SitePage> = {
     ],
   },
   'en/cookies': {
-    metaTitle: 'Cookies | PDFDaVinci',
-    metaDescription: 'The tools do not need cookies. A consent choice is stored locally. Ads and analytics load only after you allow them.',
+    metaTitle: 'Cookie Policy – Consent, Ads and Analytics | PDFDaVinci',
+    metaDescription: 'The free PDF tools do not need cookies. A consent choice is stored locally in your browser. Ads and analytics load only after you allow them. No upload.',
     h1: 'Cookies',
     alternate: { en: '/en/cookies/', bg: '/bg/biskvitki/' },
     paragraphs: [
@@ -148,7 +148,7 @@ const pages: Record<string, SitePage> = {
     ],
   },
   'bg/biskvitki': {
-    metaTitle: 'Бисквитки | PDFDaVinci',
+    metaTitle: 'Политика за бисквитки – съгласие и реклами | PDFDaVinci',
     metaDescription: 'Инструментите не искат бисквитки. Изборът за съгласие се пази локално. Реклами и статистика се зареждат само след позволение.',
     h1: 'Бисквитки',
     alternate: { en: '/en/cookies/', bg: '/bg/biskvitki/' },
@@ -159,8 +159,8 @@ const pages: Record<string, SitePage> = {
     ],
   },
   'en/licenses': {
-    metaTitle: 'Open-source licences | PDFDaVinci',
-    metaDescription: 'Libraries used in the browser tools and their licences: MIT, Apache-2.0, ISC and BSD. No AGPL component is shipped.',
+    metaTitle: 'Open-Source Licences Used by PDFDaVinci Tools',
+    metaDescription: 'Libraries used in the free browser PDF tools and their licences: MIT, Apache-2.0, ISC and BSD. No AGPL component is shipped. Processing stays local.',
     h1: 'Licences',
     alternate: { en: '/en/licenses/', bg: '/bg/licenzi/' },
     paragraphs: [
@@ -170,8 +170,8 @@ const pages: Record<string, SitePage> = {
     ],
   },
   'bg/licenzi': {
-    metaTitle: 'Лицензи на отворения код | PDFDaVinci',
-    metaDescription: 'Библиотеките в инструментите и лицензите им: MIT, Apache-2.0, ISC и BSD. AGPL компонент не се доставя.',
+    metaTitle: 'Лицензи на отворения код в инструментите | PDFDaVinci',
+    metaDescription: 'Библиотеките в безплатните PDF инструменти в браузъра и лицензите им: MIT, Apache-2.0, ISC и BSD. AGPL компонент не се доставя. Без качване на файлове.',
     h1: 'Лицензи',
     alternate: { en: '/en/licenses/', bg: '/bg/licenzi/' },
     paragraphs: [
@@ -181,26 +181,28 @@ const pages: Record<string, SitePage> = {
     ],
   },
   'en/tools': {
-    metaTitle: 'All PDF tools | PDFDaVinci',
+    metaTitle: 'All Free PDF Tools – Merge, Split and Convert | PDFDaVinci',
     metaDescription: 'Every PDF tool on PDFDaVinci, grouped by what it does. Each one runs in your browser and has its own page in English and Bulgarian.',
     h1: 'All tools',
     alternate: { en: '/en/tools/', bg: '/bg/instrumenti/' },
     paragraphs: [
+      'These free PDF tools run in your browser. You can merge, split, compress, convert, number, watermark and unlock files without an upload to PDFDaVinci. Pick a tool below, choose a file on your device, and download the result. If a task is not listed, it is not offered.',
       'Every tool listed on this site has a working page. If a task is not listed, it is not offered.',
     ],
   },
   'bg/instrumenti': {
-    metaTitle: 'Всички PDF инструменти | PDFDaVinci',
+    metaTitle: 'Безплатни онлайн PDF инструменти – 21 в браузъра | PDFDaVinci',
     metaDescription: 'Всеки PDF инструмент в PDFDaVinci, подреден по това какво прави. Работи в браузъра и има своя страница на български и английски.',
     h1: 'Всички инструменти',
     alternate: { en: '/en/tools/', bg: '/bg/instrumenti/' },
     paragraphs: [
+      'Тези безплатни PDF инструменти работят в браузъра. Можеш да обединяваш, разделяш, компресираш, конвертираш, номерираш, слагаш воден знак и отключваш файлове без качване към PDFDaVinci. Избери инструмент по-долу, посочи файл от устройството си и изтегли резултата. Ако дадена задача я няма в списъка, тя не се предлага.',
       'Всеки инструмент в този списък има работеща страница. Ако дадена задача я няма в списъка, тя не се предлага.',
     ],
   },
   'en/verify': {
     metaTitle: 'Check that files stay in the browser | PDFDaVinci',
-    metaDescription: 'A short way to confirm, in the Network tab, that a PDF you select is not sent to a server while a tool runs.',
+    metaDescription: 'Confirm in the Network tab, free and in your browser, that a PDF you select is not uploaded to a server while a PDFDaVinci tool runs on your device.',
     h1: 'Check it yourself',
     alternate: { en: '/en/verify/', bg: '/bg/proverka/' },
     paragraphs: [
@@ -213,7 +215,7 @@ const pages: Record<string, SitePage> = {
   },
   'bg/proverka': {
     metaTitle: 'Провери, че файлът остава в браузъра | PDFDaVinci',
-    metaDescription: 'Кратък начин да видиш в раздела Network, че избраният PDF не се изпраща към сървър, докато инструментът работи.',
+    metaDescription: 'Провери безплатно в браузъра, в раздела Network, че избраният PDF не се качва към сървър, докато инструмент на PDFDaVinci работи на устройството.',
     h1: 'Провери сам',
     alternate: { en: '/en/verify/', bg: '/bg/proverka/' },
     paragraphs: [

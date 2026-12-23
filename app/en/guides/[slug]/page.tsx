@@ -3,7 +3,10 @@ import { notFound } from 'next/navigation';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import GuideArticle from '@/components/GuideArticle';
+import JsonLd from '@/components/JsonLd';
 import { guideBySlug, guidesFor, pairedGuide } from '@/lib/content/guides';
+import { articleSchemas } from '@/lib/seo/jsonld';
+import { pageMetadata } from '@/lib/seo/metadata';
 import { SITE_URL } from '@/lib/seoConfig';
 
 export const dynamic = 'force-static';
@@ -18,18 +21,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const guide = guideBySlug('en', slug);
   if (!guide) return { title: 'Not Found' };
   const bg = pairedGuide(guide);
-  return {
-    title: { absolute: guide.metaTitle },
+  return pageMetadata({
+    lang: 'en',
+    title: guide.metaTitle,
     description: guide.metaDescription,
-    alternates: {
-      canonical: `${SITE_URL}/en/guides/${slug}/`,
-      languages: {
-        en: `${SITE_URL}/en/guides/${slug}/`,
-        ...(bg ? { bg: `${SITE_URL}/bg/ruchovodstva/${bg.slug}/` } : {}),
-        'x-default': `${SITE_URL}/en/guides/${slug}/`,
-      },
+    url: `${SITE_URL}/en/guides/${slug}/`,
+    ogType: 'article',
+    imageAlt: guide.h1,
+    languages: {
+      en: `${SITE_URL}/en/guides/${slug}/`,
+      ...(bg ? { bg: `${SITE_URL}/bg/ruchovodstva/${bg.slug}/` } : {}),
+      'x-default': `${SITE_URL}/en/guides/${slug}/`,
     },
-  };
+  });
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
@@ -37,8 +41,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const guide = guideBySlug('en', slug);
   if (!guide) notFound();
   const bg = pairedGuide(guide);
+  const url = `${SITE_URL}/en/guides/${slug}/`;
   return (
     <div className="page-shell">
+      <JsonLd data={articleSchemas(guide, url)} />
       <SiteHeader lang="en" alternateHref={bg ? `/bg/ruchovodstva/${bg.slug}/` : '/bg/ruchovodstva/'} />
       <main id="main-content" className="flex-1">
         <GuideArticle guide={guide} />

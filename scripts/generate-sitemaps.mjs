@@ -7,7 +7,7 @@ import { GUIDES } from '../lib/content/guides.ts';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicDir = path.join(root, 'public');
 const SITE = 'https://pdfdavinci.com';
-const LASTMOD = '2026-12-14';
+const LASTMOD = new Date().toISOString().slice(0, 10);
 
 const staticPairs = [
   ['/en/', '/bg/'],

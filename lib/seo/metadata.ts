@@ -1,0 +1,61 @@
+import type { Metadata } from 'next';
+import { basePath } from '@/lib/basePath';
+import type { SupportedLang } from '@/lib/tools/registry';
+
+export function pageMetadata({
+  lang,
+  title,
+  description,
+  url,
+  languages,
+  ogType = 'website',
+  imageAlt,
+  robots,
+}: {
+  lang: SupportedLang;
+  title: string;
+  description: string;
+  url: string;
+  languages?: Record<string, string>;
+  ogType?: 'website' | 'article';
+  imageAlt?: string;
+  robots?: Metadata['robots'];
+}): Metadata {
+  const locale = lang === 'bg' ? 'bg_BG' : 'en_US';
+  const alternateLocale = lang === 'bg' ? 'en_US' : 'bg_BG';
+  const image = {
+    url: `${basePath}/og-cover.png`,
+    width: 1200,
+    height: 630,
+    alt: imageAlt || title,
+  };
+
+  return {
+    title: { absolute: title },
+    description,
+    robots,
+    alternates: {
+      canonical: url,
+      languages,
+    },
+    icons: {
+      apple: `${basePath}/apple-touch-icon.png`,
+    },
+    openGraph: {
+      type: ogType,
+      siteName: 'PDFDaVinci',
+      locale,
+      alternateLocale: [alternateLocale],
+      title,
+      description,
+      url,
+      images: [image],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [`${basePath}/og-cover.png`],
+    },
+  };
+}

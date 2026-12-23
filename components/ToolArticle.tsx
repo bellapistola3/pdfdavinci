@@ -3,6 +3,9 @@ import type { ToolArticle as Article } from '@/lib/content/toolArticles';
 import type { SupportedLang, ToolRegistryEntry } from '@/lib/tools/registry';
 import { getRelatedTools, getToolUrl } from '@/lib/tools/registry';
 import { getDictionary } from '@/lib/i18n';
+import { guideBySlug } from '@/lib/content/guides';
+import { guideHref, relatedGuideSlugs } from '@/lib/content/relatedGuides';
+import BreadcrumbNav from '@/components/BreadcrumbNav';
 
 export default function ToolArticle({
   lang,
@@ -16,13 +19,20 @@ export default function ToolArticle({
   const dict = getDictionary(lang);
   const related = getRelatedTools(tool);
   const home = `/${lang}/`;
+  const toolsHref = lang === 'bg' ? '/bg/instrumenti/' : '/en/tools/';
+  const toolsLabel = lang === 'bg' ? 'Инструменти' : 'Tools';
+  const relatedGuides = relatedGuideSlugs(lang, tool.id)
+    .map((slug) => guideBySlug(lang, slug))
+    .filter((guide): guide is NonNullable<typeof guide> => Boolean(guide));
   return (
     <article className="tool-article site-wrap max-w-4xl py-10 text-slate-800">
-      <nav aria-label="Breadcrumb" className="text-xs text-slate-600">
-        <Link href={home} className="font-semibold text-[#1D4ED8]">{dict.nav.home}</Link>
-        <span aria-hidden> / </span>
-        <span>{dict.tools[tool.id as keyof typeof dict.tools].name}</span>
-      </nav>
+      <BreadcrumbNav
+        items={[
+          { href: home, label: dict.nav.home },
+          { href: toolsHref, label: toolsLabel },
+          { label: dict.tools[tool.id as keyof typeof dict.tools].name },
+        ]}
+      />
       {article.intro.map((paragraph) => (
         <p key={paragraph.slice(0, 40)} className="mt-4 text-base leading-relaxed">{paragraph}</p>
       ))}
@@ -88,6 +98,18 @@ export default function ToolArticle({
           </li>
         ))}
       </ul>
+      {relatedGuides.length > 0 && (
+        <>
+          <h2 className="mt-8 text-xl font-black text-slate-900">{dict.ui.relatedGuides}</h2>
+          <ul className="mt-3 grid gap-3">
+            {relatedGuides.map((guide) => (
+              <li key={guide.slug} className="surface-card p-4">
+                <Link className="text-sm font-semibold text-[#1D4ED8]" href={guideHref(lang, guide.slug)}>{guide.h1}</Link>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </article>
   );
 }
