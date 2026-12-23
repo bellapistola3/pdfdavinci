@@ -8,11 +8,11 @@
 
 ## 1. Repository & Local Paths
 
-- **Repository root:** `C:\Users\Hristo Dimov\Downloads\08_Проекти_Папки\pdfdavinci`
+- **Repository root:** local project checkout
 - **Git remotes:**
   - `origin`: `https://github.com/bellapistola3/pdfdavinci.git`
   - Live GitHub Pages mirror (push only on approved production release): `https://github.com/bellapistola3/pdf-master-pro.git`
-- **Phase 1 static build preview folder:** `C:\Users\Hristo Dimov\Downloads\PDFDaVinci_Phase1_Preview` (copy of `out/`)
+- **Phase 1 static build preview folder:** local preview copy of `out/`
 
 ---
 
@@ -22,7 +22,6 @@
 - **Operator Identity (`lib/siteConfig.ts`):**
   - `legalName`: `PDFDaVinci Team` (`PDFDaVinci Team`)
   - `legalForm`: `Individual Operator` (`Физическо лице`)
-  - `address`: `zh.k. Bratya Miladinovi, bl. 117, ent. 7, Burgas, Bulgaria`
   - `contactEmail`: `office@pdfdavinci.com`, `supportEmail`: `support@pdfdavinci.com`
   - `governingLaw`: `Republic of Bulgaria and the European Union`
   - `dpaAuthority`: `Commission for Personal Data Protection (CPDP / КЗЛД)`

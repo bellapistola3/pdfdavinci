@@ -11,15 +11,13 @@ export const SITE_CONFIG = {
     // Note: Personal EGN is intentionally omitted from public pages for GDPR/privacy protection.
     // If operating via a registered company (EOOD/OOD/ET), set the 9-digit EIK here.
     eik: '',
-    address: 'zh.k. Bratya Miladinovi, bl. 117, ent. 7, Burgas, Bulgaria',
-    addressBg: 'ж.к. Братя Миладинови, бл. 117, вх. 7, гр. Бургас, България',
     country: 'Republic of Bulgaria',
     contactEmail: 'office@pdfdavinci.com',
     supportEmail: 'support@pdfdavinci.com',
     governingLaw: 'Republic of Bulgaria and the European Union',
     governingLawBg: 'Република България и Европейския съюз',
-    jurisdictionCourts: 'Competent courts of Burgas, Republic of Bulgaria',
-    jurisdictionCourtsBg: 'Компетентните съдилища в гр. Бургас, Република България',
+    jurisdictionCourts: 'Competent courts of the Republic of Bulgaria',
+    jurisdictionCourtsBg: 'Компетентните съдилища в Република България',
     dpaAuthority: 'Commission for Personal Data Protection (CPDP / КЗЛД), 2 Prof. Tsvetan Lazarov Blvd., 1592 Sofia, Bulgaria',
     dpaAuthorityUrl: 'https://www.cpdp.bg/',
   },

@@ -28,6 +28,9 @@ const FORBIDDEN_PATTERNS = [
   { name: 'Web Worker in UI', regex: /Web\s+Worker/gi },
   { name: '300 DPI unimplemented claim', regex: /300\s*DPI/gi, allowPaths: ['en/pdf-to-jpg', 'en\\pdf-to-jpg', 'bg/pdf-v-jpg', 'bg\\pdf-v-jpg', 'en/pdf-to-png', 'en\\pdf-to-png', 'bg/pdf-v-png', 'bg\\pdf-v-png', 'en/guides/which-dpi', 'bg/ruchovodstva/koi-dpi'] },
   { name: 'Personal EGN leak check', regex: /8306110443/g },
+  { name: 'Personal street address', regex: new RegExp(['Bratya', 'Miladinovi'].join(' ') + '|' + ['\u0411\u0440\u0430\u0442\u044f', '\u041c\u0438\u043b\u0430\u0434\u0438\u043d\u043e\u0432\u0438'].join(' ') + '|bl\\.\\s*117|\u0431\u043b\\.\\s*117|ent\\.\\s*7|\u0432\u0445\\.\\s*7', 'gi') },
+  { name: 'Personal locality', regex: new RegExp('\\bBurgas\\b|\u0411\u0443\u0440\u0433\u0430\u0441', 'gi') },
+  { name: 'Personal name', regex: new RegExp('Hristo|\u0425\u0440\u0438\u0441\u0442\u043e|Dimov|\u0414\u0438\u043c\u043e\u0432', 'gi') },
 ];
 
 function walkHtmlAndJson(dir) {

@@ -35,8 +35,7 @@ export default function Footer() {
                 your browser and are never sent to our servers.
               </p>
               <p className="mt-2 text-xs text-slate-300">
-                Operated by {SITE_CONFIG.operator.legalName} ({SITE_CONFIG.operator.legalForm}),{' '}
-                {SITE_CONFIG.operator.address}.
+                Operated by {SITE_CONFIG.operator.legalName} ({SITE_CONFIG.operator.legalForm}).
               </p>
             </div>
 

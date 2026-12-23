@@ -67,7 +67,7 @@ export default function ToolRoute({ lang, slug }: { lang: SupportedLang; slug: s
     const article = getArticle(lang, tool.id);
     const schemas = toolSchemas(lang, tool, article, copy.h1, copy.metaDescription);
     return (
-      <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
+      <div className="page-shell">
         {schemas.map((schema, index) => (
           <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
         ))}
@@ -84,7 +84,7 @@ export default function ToolRoute({ lang, slug }: { lang: SupportedLang; slug: s
   const page = getSitePage(lang, slug);
   if (!page) notFound();
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
+    <div className="page-shell">
       <SiteHeader lang={lang} alternateHref={page.alternate ? page.alternate[otherLang] : `/${otherLang}/`} />
       <main id="main-content" className="flex-1">
         <InfoArticle lang={lang} page={page} />
