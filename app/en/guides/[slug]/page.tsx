@@ -38,7 +38,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   if (!guide) notFound();
   const bg = pairedGuide(guide);
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50">
+    <div className="page-shell">
       <SiteHeader lang="en" alternateHref={bg ? `/bg/ruchovodstva/${bg.slug}/` : '/bg/ruchovodstva/'} />
       <main id="main-content" className="flex-1">
         <GuideArticle guide={guide} />

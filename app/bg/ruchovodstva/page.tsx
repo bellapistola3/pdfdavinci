@@ -20,15 +20,15 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50">
+    <div className="page-shell">
       <SiteHeader lang="bg" alternateHref="/en/guides/" />
-      <main id="main-content" className="mx-auto w-full max-w-3xl flex-1 px-4 py-8">
+      <main id="main-content" className="site-wrap flex-1 py-10">
         <h1 className="text-3xl font-black">Ръководства</h1>
-        <ul className="mt-4 space-y-3">
+        <ul className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {guidesFor('bg').map((guide) => (
-            <li key={guide.slug}>
-              <Link className="text-lg font-bold text-indigo-700" href={`/bg/ruchovodstva/${guide.slug}/`}>{guide.h1}</Link>
-              <p className="text-sm text-slate-700">{guide.metaDescription}</p>
+            <li key={guide.slug} className="surface-card p-5">
+              <Link className="text-lg font-bold text-[#C84724]" href={`/bg/ruchovodstva/${guide.slug}/`}>{guide.h1}</Link>
+              <p className="mt-2 text-sm text-slate-700">{guide.metaDescription}</p>
             </li>
           ))}
         </ul>

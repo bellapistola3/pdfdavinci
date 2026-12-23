@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 export default function Page() {
   const schemas = homeSchemas('bg');
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
+    <div className="page-shell">
       {schemas.map((schema, index) => (
         <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       ))}

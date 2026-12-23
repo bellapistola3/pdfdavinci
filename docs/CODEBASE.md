@@ -17,7 +17,7 @@
 | Icons | `lucide-react` `^0.468.0` | Consistent icon set |
 | PDF Engine | `pdfjs-dist` `^3.11.174` | Self-hosted worker (`/public/pdf.worker.min.js`), `/public/cmaps/` (169 files), `/public/standard_fonts/` (16 files) |
 | Archiving | `jszip` `^3.10.1` | In-memory ZIP generation for batch JPG + TXT exports |
-| Node / npm | Node `v24.13.0`, npm `11.6.2` | `package-lock.json` present (note: parent directory `C:\Users\Hristo Dimov\package-lock.json` triggers a Next.js workspace root warning) |
+| Node / npm | Node `v24.13.0`, npm `11.6.2` | `package-lock.json` present (note: a parent-directory lockfile can trigger a Next.js workspace root warning) |
 | Automated Tests | **None** in `package.json` | Only an ad-hoc script `scripts/comprehensive-qa-audit.cjs` checking file existence & MHTML strings |
 
 ---

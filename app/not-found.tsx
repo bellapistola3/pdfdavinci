@@ -17,16 +17,16 @@ export default function NotFound() {
   const dict = getDictionary(lang);
   const tools = getReadyTools().slice(0, 6);
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
+    <div className="page-shell">
       <SiteHeader lang={lang} alternateHref={lang === 'bg' ? '/en/' : '/bg/'} />
       <meta name="robots" content="noindex" />
-      <main id="main-content" className="mx-auto w-full max-w-3xl flex-1 px-4 py-10">
+      <main id="main-content" className="site-wrap max-w-4xl flex-1 py-10">
         <h1 className="text-3xl font-black">{dict.notFound.title}</h1>
         <p className="mt-3 text-slate-700">{dict.notFound.description}</p>
-        <label className="mt-6 block text-sm font-semibold">
+        <label className="ui-label mt-6 block">
           {dict.home.searchLabel}
           <input
-            className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-3"
+            className="ui-field"
             placeholder={dict.home.searchPlaceholder}
             onChange={(event) => {
               const q = event.target.value.trim().toLowerCase();
@@ -40,14 +40,14 @@ export default function NotFound() {
         <ul className="mt-4 space-y-2">
           {tools.map((tool) => (
             <li key={tool.id} data-nf="">
-              <Link className="font-bold text-indigo-700" href={getToolUrl(lang, tool)}>
+              <Link className="font-bold text-[#C84724]" href={getToolUrl(lang, tool)}>
                 {dict.tools[tool.id as keyof typeof dict.tools].name}
               </Link>
             </li>
           ))}
         </ul>
         <p className="mt-6">
-          <Link className="font-bold text-indigo-700" href={`/${lang}/`}>{dict.notFound.backHome}</Link>
+          <Link className="font-bold text-[#C84724]" href={`/${lang}/`}>{dict.notFound.backHome}</Link>
         </p>
       </main>
       <SiteFooter lang={lang} />

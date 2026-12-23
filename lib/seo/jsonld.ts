@@ -11,12 +11,6 @@ export function organizationNode() {
     url: SITE_URL,
     legalName: SITE_CONFIG.operator.legalName,
     email: SITE_CONFIG.operator.contactEmail,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'zh.k. Bratya Miladinovi, bl. 117, ent. 7',
-      addressLocality: 'Burgas',
-      addressCountry: 'BG',
-    },
     logo: `${SITE_URL}/icon.svg`,
   };
 }

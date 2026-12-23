@@ -16,11 +16,11 @@ const op = SITE_CONFIG.operator;
 const pages: Record<string, SitePage> = {
   'en/about': {
     metaTitle: 'About PDFDaVinci | PDFDaVinci',
-    metaDescription: 'PDFDaVinci is a free set of PDF tools that run in your browser. PDFDaVinci Team operates it from Burgas, Bulgaria.',
+    metaDescription: 'PDFDaVinci is a free set of PDF tools that run in your browser. PDFDaVinci Team operates the site.',
     h1: 'About',
     alternate: { en: '/en/about/', bg: '/bg/za-nas/' },
     paragraphs: [
-      `PDFDaVinci Team runs this site from ${op.address}.`,
+      'PDFDaVinci Team operates this site.',
       `Contact: ${op.contactEmail}. Support: ${op.supportEmail}.`,
       'The tools process files in the visitor’s browser. This site does not offer a server-side conversion API.',
       'There is no company registration number published here because the operator is an individual, not a registered company. If that changes, this page will show the company name and EIK.',
@@ -28,11 +28,11 @@ const pages: Record<string, SitePage> = {
   },
   'bg/za-nas': {
     metaTitle: 'За PDFDaVinci | PDFDaVinci',
-    metaDescription: 'PDFDaVinci е безплатен набор от PDF инструменти, които работят в браузъра. Екипът на PDFDaVinci го поддържа от Бургас.',
+    metaDescription: 'PDFDaVinci е безплатен набор от PDF инструменти, които работят в браузъра. Екипът на PDFDaVinci поддържа сайта.',
     h1: 'За нас',
     alternate: { en: '/en/about/', bg: '/bg/za-nas/' },
     paragraphs: [
-      `Екипът на PDFDaVinci поддържа сайта от адрес ${op.addressBg}.`,
+      'Екипът на PDFDaVinci поддържа този сайт.',
       `Връзка: ${op.contactEmail}. Поддръжка: ${op.supportEmail}.`,
       'Инструментите обработват файловете в браузъра на посетителя. Сайтът няма сървърна услуга за конвертиране.',
       'Тук няма публикуван ЕИК, защото операторът е физическо лице, а не регистрирана фирма. Ако това се промени, страницата ще покаже името на фирмата и ЕИК.',
@@ -97,7 +97,7 @@ const pages: Record<string, SitePage> = {
     contactForm: true,
     alternate: { en: '/en/contact/', bg: '/bg/kontakti/' },
     paragraphs: [
-      `Operator: ${op.legalName}, ${op.address}.`,
+      `Operator: ${op.legalName}.`,
       `Legal and privacy: ${op.contactEmail}. Tool help: ${op.supportEmail}.`,
       'Do not attach confidential PDFs to an email. The tools never needed the file to leave your browser, and an email inbox is a different place.',
     ],
@@ -109,7 +109,7 @@ const pages: Record<string, SitePage> = {
     contactForm: true,
     alternate: { en: '/en/contact/', bg: '/bg/kontakti/' },
     paragraphs: [
-      `Оператор: ${op.legalNameBg}, ${op.addressBg}.`,
+      `Оператор: ${op.legalNameBg}.`,
       `Правни въпроси и поверителност: ${op.contactEmail}. Помощ за инструмент: ${op.supportEmail}.`,
       'Не прикачвай поверителни PDF файлове към писмо. Инструментите не искат файлът да напуска браузъра, а пощенската кутия е друго място.',
     ],

@@ -30,30 +30,30 @@ export default function ContactForm({ lang }: { lang: 'en' | 'bg' }) {
   }
 
   return (
-    <form data-testid="contact-form" className="mt-6 grid max-w-lg gap-3" onSubmit={onSubmit}>
+    <form data-testid="contact-form" className="surface-card mt-6 grid max-w-xl gap-4 p-5 sm:p-6" onSubmit={onSubmit}>
       <input type="hidden" name="_subject" value="PDFDaVinci contact" />
       <input type="hidden" name="_template" value="table" />
-      <label className="text-sm font-semibold text-slate-800">
+      <label className="ui-label">
         {bg ? 'Име' : 'Name'}
-        <input name="name" required className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
+        <input name="name" required className="ui-field" autoComplete="name" />
       </label>
-      <label className="text-sm font-semibold text-slate-800">
+      <label className="ui-label">
         {bg ? 'Имейл' : 'Email'}
-        <input name="email" type="email" required className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
+        <input name="email" type="email" required className="ui-field" autoComplete="email" />
       </label>
-      <label className="text-sm font-semibold text-slate-800">
+      <label className="ui-label">
         {bg ? 'Съобщение' : 'Message'}
-        <textarea name="message" required rows={5} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" />
+        <textarea name="message" required rows={5} className="ui-field min-h-[140px] resize-y" />
       </label>
-      <button type="submit" disabled={state === 'sending'} className="min-h-11 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-bold text-white disabled:opacity-60">
+      <button type="submit" disabled={state === 'sending'} className="ui-btn w-full sm:w-auto">
         {state === 'sending' ? (bg ? 'Изпраща се…' : 'Sending…') : bg ? 'Изпрати' : 'Send'}
       </button>
-      {state === 'sent' && <p className="text-sm font-semibold text-emerald-800" data-testid="contact-sent">{bg ? 'Съобщението е изпратено.' : 'The message was sent.'}</p>}
-      {state === 'error' && <p className="text-sm font-semibold text-red-700" data-testid="contact-error">{note}</p>}
+      {state === 'sent' && <p className="ui-alert-success mt-0 text-sm font-semibold text-emerald-900" data-testid="contact-sent">{bg ? 'Съобщението е изпратено.' : 'The message was sent.'}</p>}
+      {state === 'error' && <p className="ui-alert-error mt-0" data-testid="contact-error">{note}</p>}
       <p className="text-sm text-slate-700">
-        <a className="font-bold text-indigo-700" href={`mailto:${CONTACT_FORM.email}`}>{CONTACT_FORM.email}</a>
+        <a className="font-bold text-[#C84724]" href={`mailto:${CONTACT_FORM.email}`}>{CONTACT_FORM.email}</a>
         {' · '}
-        <a className="font-bold text-indigo-700" href="mailto:support@pdfdavinci.com">support@pdfdavinci.com</a>
+        <a className="font-bold text-[#C84724]" href="mailto:support@pdfdavinci.com">support@pdfdavinci.com</a>
       </p>
     </form>
   );
