@@ -28,6 +28,8 @@ import { getReadyTools, getToolUrl } from '@/lib/tools/registry';
 import { getDictionary } from '@/lib/i18n';
 import { fileSession } from '@/lib/session/fileSession';
 import { QuickStartPanel, ShowcaseBands } from '@/components/CinematicScenes';
+import HeroCanvas from '@/components/HeroCanvas';
+import ScrollReveal, { trackSpotlight } from '@/components/ScrollReveal';
 
 const ICONS: Record<string, LucideIcon> = {
   'merge-pdf': Files,
@@ -93,14 +95,15 @@ export default function HomeExperience({ lang }: { lang: SupportedLang }) {
 
   return (
     <div className="pb-14">
-      <section className="hero-band w-full border-b border-slate-200/80">
-        <div className="site-wrap relative grid items-center gap-6 py-6 md:grid-cols-[1.15fr_0.85fr] md:py-8">
+      <section className="hero-band w-full border-b border-slate-800">
+        <HeroCanvas />
+        <div className="site-wrap relative z-10 grid items-center gap-6 py-8 md:grid-cols-[1.15fr_0.85fr] md:py-10">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wide text-[#2563EB]">{dict.home.trustStrip}</p>
-            <h1 className="mt-2 max-w-2xl text-[1.65rem] font-black leading-tight tracking-tight text-slate-900 sm:text-4xl">
+            <p className="text-xs font-bold uppercase tracking-wide text-cyan-200">{dict.home.trustStrip}</p>
+            <h1 className="mt-2 max-w-2xl text-[1.65rem] font-black leading-tight tracking-tight text-white sm:text-4xl">
               {dict.home.h1}
             </h1>
-            <p className="mt-2 max-w-xl text-sm text-slate-700 sm:text-base">{dict.home.subtitle}</p>
+            <p className="mt-2 max-w-xl text-sm text-slate-200 sm:text-base">{dict.home.subtitle}</p>
             <label className="ui-label mt-4 block">
               <span className="sr-only">{dict.home.searchLabel}</span>
               <input
@@ -145,13 +148,13 @@ export default function HomeExperience({ lang }: { lang: SupportedLang }) {
           ))}
         </div>
 
-        <ul id="tool-grid" data-testid="tool-grid" className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+        <ul id="tool-grid" data-testid="tool-grid" key={`${category}-${query}`} className="tool-grid-fade mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
           {visible.map((tool) => {
             const copy = dict.tools[tool.id as keyof typeof dict.tools];
             const Icon = ICONS[tool.id] || Files;
             return (
               <li key={tool.id}>
-                <Link data-testid="tool-card" href={getToolUrl(lang, tool)} prefetch={false} className="tool-card">
+                <Link data-testid="tool-card" href={getToolUrl(lang, tool)} prefetch={false} className="tool-card spotlight" onMouseMove={trackSpotlight}>
                   <span className={`inline-flex h-11 w-11 items-center justify-center rounded-xl ${CATEGORY_BADGE[tool.category]}`}>
                     <Icon className="h-6 w-6" strokeWidth={1.75} aria-hidden />
                   </span>
@@ -176,6 +179,7 @@ export default function HomeExperience({ lang }: { lang: SupportedLang }) {
           <QuickStartPanel lang={lang} />
         </div>
 
+        <ScrollReveal>
         <section className="surface-card mt-10 border-dashed p-5 sm:p-6">
           <h2 className="text-lg font-black text-slate-900">{dict.home.suggestTitle}</h2>
           <p className="mt-1 text-sm text-slate-700">{dict.home.suggestBody}</p>
@@ -209,7 +213,9 @@ export default function HomeExperience({ lang }: { lang: SupportedLang }) {
           )}
           {suggestion === dict.dropzone.invalidType && <p className="ui-alert-error">{suggestion}</p>}
         </section>
+        </ScrollReveal>
 
+        <ScrollReveal>
         <ShowcaseBands
           labels={{
             merge: { title: dict.home.sceneMergeTitle, line: dict.home.sceneMerge },
@@ -217,7 +223,9 @@ export default function HomeExperience({ lang }: { lang: SupportedLang }) {
             word: { title: dict.home.sceneWordTitle, line: dict.home.sceneWord },
           }}
         />
+        </ScrollReveal>
 
+        <ScrollReveal>
         <section className="mt-10">
           <h2 className="text-xl font-black">{dict.home.howItWorksTitle}</h2>
           <ol className="mt-4 grid gap-4 md:grid-cols-3">
@@ -234,7 +242,9 @@ export default function HomeExperience({ lang }: { lang: SupportedLang }) {
             ))}
           </ol>
         </section>
+        </ScrollReveal>
 
+        <ScrollReveal>
         <section className="mt-10 max-w-3xl">
           <h2 className="text-xl font-black">{dict.home.privateTitle}</h2>
           <p className="mt-2 text-sm text-slate-700">{dict.home.privateBody}</p>
@@ -250,7 +260,9 @@ export default function HomeExperience({ lang }: { lang: SupportedLang }) {
             </Link>
           </p>
         </section>
+        </ScrollReveal>
 
+        <ScrollReveal>
         <section className="mt-10">
           <h2 className="text-xl font-black">{dict.home.compareTitle}</h2>
           <p className="mt-1 text-xs text-slate-600">{dict.home.compareNote}</p>
@@ -283,7 +295,9 @@ export default function HomeExperience({ lang }: { lang: SupportedLang }) {
             </table>
           </div>
         </section>
+        </ScrollReveal>
 
+        <ScrollReveal>
         <section className="mt-10">
           <h2 className="text-xl font-black">{dict.home.guidesTitle}</h2>
           <ul className="mt-3 grid gap-3 sm:grid-cols-3">
@@ -292,7 +306,9 @@ export default function HomeExperience({ lang }: { lang: SupportedLang }) {
             <li className="surface-card p-4"><Link className="text-sm font-semibold text-[#1D4ED8]" href={lang === 'bg' ? '/bg/ruchovodstva/pdf-v-word/' : '/en/guides/pdf-to-word/'}>{lang === 'bg' ? 'Какво да очакваш от PDF в Word' : 'What to expect from PDF to Word'}</Link></li>
           </ul>
         </section>
+        </ScrollReveal>
 
+        <ScrollReveal>
         <section className="mt-10 max-w-3xl">
           <h2 className="text-xl font-black">{dict.home.faqTitle}</h2>
           <dl className="mt-3 space-y-3 text-sm">
@@ -304,6 +320,7 @@ export default function HomeExperience({ lang }: { lang: SupportedLang }) {
             ))}
           </dl>
         </section>
+        </ScrollReveal>
       </div>
     </div>
   );

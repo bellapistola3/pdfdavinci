@@ -1,4 +1,7 @@
+'use client';
+
 import Link from 'next/link';
+import { trackSpotlight } from '@/components/ScrollReveal';
 import {
   ArrowRight,
   FileImage,
@@ -44,9 +47,9 @@ export function QuickStartPanel({ lang }: { lang: SupportedLang }) {
   const tools = getReadyTools();
 
   return (
-    <aside className="surface-card p-4 sm:p-5" aria-label={dict.home.quickStartTitle}>
+    <aside className="glass-panel p-4 sm:p-5" aria-label={dict.home.quickStartTitle}>
       <p className="text-xs font-bold uppercase tracking-wide text-[#2563EB]">{dict.home.quickStartTitle}</p>
-      <ul className="mt-3 divide-y divide-slate-100">
+      <ul className="mt-3 divide-y divide-slate-200/70">
         {QUICK_START_IDS.map((id) => {
           const tool = tools.find((entry) => entry.id === id);
           if (!tool) return null;
@@ -57,7 +60,8 @@ export function QuickStartPanel({ lang }: { lang: SupportedLang }) {
               <Link
                 href={getToolUrl(lang, tool)}
                 prefetch={false}
-                className="group flex items-center gap-3 py-2.5 transition hover:bg-[#EFF6FF]"
+                className="spotlight group flex items-center gap-3 rounded-xl px-2 py-2.5 transition hover:bg-[#EFF6FF]"
+                onMouseMove={trackSpotlight}
               >
                 <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#2563EB]">
                   <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden />
