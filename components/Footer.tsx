@@ -37,6 +37,16 @@ export default function Footer() {
               <p className="mt-2 text-xs text-slate-300">
                 Operated by {SITE_CONFIG.operator.legalName} ({SITE_CONFIG.operator.legalForm}).
               </p>
+              <div className="mt-4 inline-flex max-w-full items-center gap-2 rounded-full border border-white/15 bg-white/5 py-1 pl-1 pr-3">
+                <img
+                  src="/dimoff-solution-logo.png"
+                  alt="DimoFF Solution"
+                  width={40}
+                  height={40}
+                  className="h-10 w-10 rounded-full object-contain ring-1 ring-white/20"
+                />
+                <span className="text-xs font-bold text-white">Built by DimoFF Solution</span>
+              </div>
             </div>
 
             <div className="mt-5 space-y-2.5">

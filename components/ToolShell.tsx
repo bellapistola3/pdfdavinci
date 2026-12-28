@@ -10,6 +10,7 @@ import { fileSession } from '@/lib/session/fileSession';
 import { takePendingFiles } from '@/lib/session/pendingFiles';
 import { executeTool, type ToolOptions } from '@/lib/tools/executeTool';
 import { track } from '@/lib/analytics';
+import ResultPreview from '@/components/ResultPreview';
 
 interface ToolShellProps {
   lang: SupportedLang;
@@ -150,6 +151,7 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
       setErrorMsg(null);
       setResultBlob(null);
       setResultSummary(null);
+      setExtractedText('');
       setDownloaded(false);
       const { detectFileMagicBytes } = await import('@/lib/engines/validators');
       const incoming = Array.from(fileList);
@@ -597,9 +599,12 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
                     setSelectedFiles([]);
                     setResultBlob(null);
                     setResultSummary(null);
+                    setExtractedText('');
                     setErrorMsg(null);
                     setPageOrder([]);
                     setDeletePages([]);
+                    setDownloaded(false);
+                    setCopied(false);
                   }}
                   className="ui-btn-secondary"
                 >
@@ -625,6 +630,7 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
                 {resultFileName}
                 {resultSummary ? ` — ${resultSummary}` : ''}
               </p>
+              <ResultPreview lang={lang} blob={resultBlob} fileName={resultFileName} text={extractedText} />
               <div className="mt-3 flex flex-wrap justify-center gap-2">
                 <button type="button" data-testid="tool-download" onClick={handleDownload} className="inline-flex min-h-12 items-center rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-800">
                   {ui.download}

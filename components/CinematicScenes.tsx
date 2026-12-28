@@ -8,7 +8,6 @@ import {
   FileText,
   FileType2,
   Files,
-  LockKeyhole,
   Scissors,
   Shrink,
   type LucideIcon,
@@ -19,15 +18,15 @@ import { getDictionary } from '@/lib/i18n';
 
 type SceneId = 'merge' | 'images' | 'word';
 
-const QUICK_START_IDS = ['merge-pdf', 'compress-pdf', 'split-pdf', 'pdf-to-word', 'word-to-pdf', 'unlock-pdf'] as const;
+const QUICK_START_IDS = ['compress-pdf', 'merge-pdf', 'split-pdf', 'pdf-to-word', 'word-to-pdf', 'jpg-to-pdf'] as const;
 
 const QUICK_ICONS: Record<(typeof QUICK_START_IDS)[number], LucideIcon> = {
-  'merge-pdf': Files,
   'compress-pdf': Shrink,
+  'merge-pdf': Files,
   'split-pdf': Scissors,
   'pdf-to-word': FileText,
   'word-to-pdf': FileType2,
-  'unlock-pdf': LockKeyhole,
+  'jpg-to-pdf': FileImage,
 };
 
 function TextCard({ icon: Icon, title, line }: { icon: LucideIcon; title: string; line: string }) {

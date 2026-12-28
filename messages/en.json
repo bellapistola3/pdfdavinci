@@ -117,7 +117,15 @@
     "howTo": "How to use it",
     "faq": "Common questions",
     "moved": "This page has moved.",
-    "continue": "Continue"
+    "continue": "Continue",
+    "previewTitle": "Result preview",
+    "previewLoading": "Loading preview…",
+    "previewFailed": "The preview could not be drawn. You can still download the file.",
+    "previewPrev": "Previous",
+    "previewNext": "Next",
+    "previewPage": "Page {n} of {total}",
+    "previewEmpty": "There is nothing to show in this preview.",
+    "previewCounts": "{chars} characters · {words} words"
   },
   "tools": {
     "merge-pdf": {
@@ -309,6 +317,7 @@
     "guides": "Guides",
     "tools": "All tools",
     "tagline": "Browser-based. Files stay on your device.",
+    "builtBy": "Built by DimoFF Solution",
     "popular": "Popular tools",
     "convertSecurity": "Convert and security",
     "company": "Company and legal"

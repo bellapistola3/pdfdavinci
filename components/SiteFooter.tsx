@@ -6,8 +6,8 @@ import { getReadyTools, getToolUrl } from '@/lib/tools/registry';
 import { getDictionary } from '@/lib/i18n';
 import { SITE_CONFIG } from '@/lib/siteConfig';
 
-const POPULAR = ['merge-pdf', 'compress-pdf', 'split-pdf', 'pdf-to-word', 'pdf-to-jpg', 'unlock-pdf'];
-const CONVERT = ['word-to-pdf', 'jpg-to-pdf', 'pdf-to-png', 'pdf-to-text', 'rotate-pdf', 'organize-pdf'];
+const POPULAR = ['compress-pdf', 'merge-pdf', 'split-pdf', 'pdf-to-word', 'word-to-pdf', 'jpg-to-pdf'];
+const CONVERT = ['pdf-to-jpg', 'pdf-to-png', 'pdf-to-text', 'sign-pdf', 'unlock-pdf', 'rotate-pdf'];
 
 export default function SiteFooter({ lang }: { lang: SupportedLang }) {
   const dict = getDictionary(lang);
@@ -34,6 +34,16 @@ export default function SiteFooter({ lang }: { lang: SupportedLang }) {
         <div>
           <p className="text-lg font-black tracking-tight text-white">{dict.brand.name}</p>
           <p className="mt-2 text-sm leading-relaxed text-blue-100">{dict.footer.tagline}</p>
+          <div className="mt-4 inline-flex max-w-full items-center gap-2 rounded-full border border-[rgba(147,197,253,0.35)] bg-white/5 py-1 pl-1 pr-3">
+            <img
+              src="/dimoff-solution-logo.png"
+              alt="DimoFF Solution"
+              width={40}
+              height={40}
+              className="h-10 w-10 rounded-full object-contain ring-1 ring-white/20"
+            />
+            <span className="min-w-0 text-xs font-bold text-white">{dict.footer.builtBy}</span>
+          </div>
           <div className="mt-4 inline-flex max-w-full flex-col gap-1 rounded-2xl border border-[rgba(147,197,253,0.35)] bg-white/5 px-3 py-2 text-sm font-semibold">
             <a className="text-white hover:text-[#BFDBFE]" href={`mailto:${SITE_CONFIG.operator.contactEmail}`}>{SITE_CONFIG.operator.contactEmail}</a>
             <a className="text-white hover:text-[#BFDBFE]" href={`mailto:${SITE_CONFIG.operator.supportEmail}`}>{SITE_CONFIG.operator.supportEmail}</a>
@@ -61,7 +71,7 @@ export default function SiteFooter({ lang }: { lang: SupportedLang }) {
       </div>
       <div className="border-t border-[rgba(147,197,253,0.25)]">
         <div className="site-wrap flex flex-col gap-2 py-4 text-xs text-blue-100 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} PDFDaVinci Team</p>
+          <p>© {new Date().getFullYear()} PDFDaVinci · DimoFF Solution</p>
           <button type="button" className="text-left font-semibold text-white hover:text-[#BFDBFE]" onClick={() => window.dispatchEvent(new CustomEvent('pdfdavinci:open-consent'))}>
             {dict.footer.cookieSettings}
           </button>

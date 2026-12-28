@@ -4,10 +4,10 @@ export const SITE_CONFIG = {
   adsenseClientId: process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || 'ca-pub-8552016454740259',
   googleSiteVerification: '-eLm-jBtjOPY16PRycplu77TwSyIHujm1G5b1DNUUh0',
   operator: {
-    legalName: 'PDFDaVinci Team',
-    legalNameBg: 'PDFDaVinci Team',
-    legalForm: 'Individual Operator',
-    legalFormBg: 'Физическо лице',
+    legalName: 'DimoFF Solution',
+    legalNameBg: 'DimoFF Solution',
+    legalForm: 'Independent software team',
+    legalFormBg: 'Независим екип от софтуерни инженери',
     // Note: Personal EGN is intentionally omitted from public pages for GDPR/privacy protection.
     // If operating via a registered company (EOOD/OOD/ET), set the 9-digit EIK here.
     eik: '',

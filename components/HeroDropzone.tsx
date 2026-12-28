@@ -11,7 +11,7 @@ import { setPendingFiles } from '@/lib/session/pendingFiles';
 
 type Kind = 'pdf' | 'docx' | 'image' | 'unknown';
 
-const PDF_TOOLS = ['compress-pdf', 'merge-pdf', 'split-pdf', 'pdf-to-word', 'pdf-to-jpg', 'unlock-pdf'];
+const PDF_TOOLS = ['compress-pdf', 'merge-pdf', 'split-pdf', 'pdf-to-word', 'pdf-to-jpg', 'sign-pdf'];
 
 export default function HeroDropzone({ lang }: { lang: SupportedLang }) {
   const dict = getDictionary(lang);

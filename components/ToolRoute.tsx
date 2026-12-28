@@ -6,6 +6,7 @@ import ToolArticle from '@/components/ToolArticle';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import InfoArticle from '@/components/InfoArticle';
+import AboutArticle from '@/components/AboutArticle';
 import JsonLd from '@/components/JsonLd';
 import { getDictionary } from '@/lib/i18n';
 import { getToolBySlug, getToolUrl, type SupportedLang } from '@/lib/tools/registry';
@@ -84,7 +85,7 @@ export default function ToolRoute({ lang, slug }: { lang: SupportedLang; slug: s
       <JsonLd data={schemas} />
       <SiteHeader lang={lang} alternateHref={page.alternate ? page.alternate[otherLang] : `/${otherLang}/`} />
       <main id="main-content" className="flex-1">
-        <InfoArticle lang={lang} page={page} slug={slug} />
+        {slug === 'about' || slug === 'za-nas' ? <AboutArticle lang={lang} /> : <InfoArticle lang={lang} page={page} slug={slug} />}
       </main>
       <SiteFooter lang={lang} />
     </div>

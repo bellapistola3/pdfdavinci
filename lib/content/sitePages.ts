@@ -15,27 +15,25 @@ const op = SITE_CONFIG.operator;
 
 const pages: Record<string, SitePage> = {
   'en/about': {
-    metaTitle: 'About PDFDaVinci – Free Browser PDF Tools Team',
-    metaDescription: 'PDFDaVinci is a free set of PDF tools that run in your browser with no upload. PDFDaVinci Team operates the site and answers at the published emails.',
+    metaTitle: 'About DimoFF Solution – Free Browser PDF Tools | PDFDaVinci',
+    metaDescription: 'PDFDaVinci is built by DimoFF Solution, an independent team of software engineers. Free browser PDF tools, no upload, files stay on your device.',
     h1: 'About',
     alternate: { en: '/en/about/', bg: '/bg/za-nas/' },
     paragraphs: [
-      'PDFDaVinci Team operates this site.',
+      'PDFDaVinci is built by DimoFF Solution, an independent team of software engineers, est. 2025.',
       `Contact: ${op.contactEmail}. Support: ${op.supportEmail}.`,
       'The tools process files in the visitor’s browser. This site does not offer a server-side conversion API.',
-      'There is no company registration number published here because the operator is an individual, not a registered company. If that changes, this page will show the company name and EIK.',
     ],
   },
   'bg/za-nas': {
-    metaTitle: 'За PDFDaVinci – безплатни PDF инструменти в браузъра',
-    metaDescription: 'PDFDaVinci е безплатен набор от PDF инструменти, които работят в браузъра без качване. Екипът на PDFDaVinci поддържа сайта и отговаря на посочените имейли.',
+    metaTitle: 'За DimoFF Solution – безплатни PDF инструменти | PDFDaVinci',
+    metaDescription: 'PDFDaVinci е създаден от DimoFF Solution, независим екип от софтуерни инженери. Безплатни PDF инструменти в браузъра, без качване на файлове.',
     h1: 'За нас',
     alternate: { en: '/en/about/', bg: '/bg/za-nas/' },
     paragraphs: [
-      'Екипът на PDFDaVinci поддържа този сайт.',
+      'PDFDaVinci е създаден от DimoFF Solution, независим екип от софтуерни инженери, основан през 2025 г.',
       `Връзка: ${op.contactEmail}. Поддръжка: ${op.supportEmail}.`,
       'Инструментите обработват файловете в браузъра на посетителя. Сайтът няма сървърна услуга за конвертиране.',
-      'Тук няма публикуван ЕИК, защото операторът е физическо лице, а не регистрирана фирма. Ако това се промени, страницата ще покаже името на фирмата и ЕИК.',
     ],
   },
   'en/privacy': {
@@ -97,7 +95,7 @@ const pages: Record<string, SitePage> = {
     contactForm: true,
     alternate: { en: '/en/contact/', bg: '/bg/kontakti/' },
     paragraphs: [
-      `Operator: ${op.legalName}.`,
+      `PDFDaVinci is built by ${op.legalName}.`,
       `Legal and privacy: ${op.contactEmail}. Tool help: ${op.supportEmail}.`,
       'Do not attach confidential PDFs to an email. The tools never needed the file to leave your browser, and an email inbox is a different place.',
     ],
@@ -109,7 +107,7 @@ const pages: Record<string, SitePage> = {
     contactForm: true,
     alternate: { en: '/en/contact/', bg: '/bg/kontakti/' },
     paragraphs: [
-      `Оператор: ${op.legalNameBg}.`,
+      `PDFDaVinci е разработен от ${op.legalNameBg}.`,
       `Правни въпроси и поверителност: ${op.contactEmail}. Помощ за инструмент: ${op.supportEmail}.`,
       'Не прикачвай поверителни PDF файлове към писмо. Инструментите не искат файлът да напуска браузъра, а пощенската кутия е друго място.',
     ],
