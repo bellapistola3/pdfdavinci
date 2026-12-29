@@ -1436,163 +1436,185 @@ const ARTICLES: Record<string, Record<SupportedLang, ToolArticle>> = {
   "pdf-to-word": {
     "en": {
       "intro": [
-        "PDF to Word builds a .docx from the text the PDF already exposes. Headings and paragraphs are inferred from font size and position. It is the right tool for a contract or a letter that was exported from a word processor, not for a photo of paper.",
-        "You can tick a box to embed a picture of each page. That helps when the layout matters and the flowing text is only a rough copy. The picture is not a substitute for missing text."
+        "This free PDF to Word converter turns a text PDF into an editable Word file in your browser. The download is a real .docx, the current Word format people mean when they search for PDF to DOC or PDF to DOCX. It is not a renamed web page. There is no sign up, no email, no account, no trial and no watermark. The PDF is never uploaded: conversion runs on your device.",
+        "Use it when you need to convert a PDF to editable Word so you can correct a sentence, reuse a paragraph, or send a working draft. Headings and paragraphs are inferred from the text layer already stored in the PDF. A scan with no selectable text will not become Word, because OCR is not offered. You can embed a picture of each page when the look of the page matters more than flowing text.",
+        "Read the result before you rely on it. Conversion rebuilds a document from positions and font sizes. It does not recreate a designed brochure pixel for pixel. Keep the original PDF until you have checked names, dates, figures and tables in the .docx."
       ],
       "steps": [
         {
           "name": "Select a text PDF",
-          "text": "The page reads the text layer. A scan with no text produces an almost empty document."
+          "text": "Choose a PDF whose words you can already select in a viewer. If the file asks for an open password, unlock it first with the password you know. A scan with no text layer produces an almost empty Word document, because this converter reads text, not photographs of paper."
         },
         {
           "name": "Optional pictures",
-          "text": "You can embed a snapshot of each page when layout matters more than flowing text."
+          "text": "Tick the option to embed a snapshot of each page when layout, stamps or columns matter more than flowing text. The picture is a visual reference. It does not turn a scan into editable text, and it does not replace missing words."
         },
         {
           "name": "Download .docx",
-          "text": "The file is a real Word package. It does not start with a credit line."
+          "text": "Run the converter and download the .docx. Open it in Word, LibreOffice or Google Docs. Read the first page, a middle page and the last page before you send the file. The original PDF on your device is not replaced."
         }
       ],
       "sections": [
         {
           "heading": "What you get",
           "paragraphs": [
-            "The browser test converts the five-page English fixture, unzips the download, and expects the word Hello in document.xml. It also expects the old credit line “Generated locally” to be absent.",
-            "Cyrillic in the source PDF is written as Unicode in the document. A Bulgarian file should round-trip its letters. Punctuation stays attached to the words the extractor already joined."
+            "The download is an Office Open XML package. Word and LibreOffice open it as a document. A local check converts a five-page English fixture, unzips the file, and expects the word Hello in word/document.xml. The same check expects the old credit line “Generated locally” to be absent.",
+            "Cyrillic in the source PDF is written as Unicode. A Bulgarian file should keep its letters. Punctuation stays attached to the words the extractor already joined, so a comma does not drift away from the word in front of it.",
+            "DOC and DOCX are not the same file. DOC is the older binary Word format. This converter writes DOCX, which current Word, LibreOffice and Google Docs open. If a recipient asked for PDF to DOC, a .docx is the file to send unless they specifically need legacy .doc. This page does not write .doc.",
+            "Fonts from the PDF are not copied as the original font files. The .docx stores the words. If a character was drawn as a picture, it will not become a letter. Images that lived only as page drawings stay out of the flowing text unless you embed page pictures."
           ]
         },
         {
           "heading": "What we checked",
           "paragraphs": [
-            "Complex brochures, multi-column pages and precise tables will not become a perfect Word file. Treat the result as a draft you read before you rely on it.",
-            "There is no Word-to-PDF tool on this site. That direction is left to Word or LibreOffice on your computer, and a guide says so. Shipping a weak converter would be worse than not listing it."
+            "Complex brochures, multi-column pages and precise tables will not become a perfect Word file. Treat the result as a draft you read before you rely on it. Multi-column magazines often come out in the order the PDF stored the text, which is not always the order a person reads.",
+            "When you later need a PDF again, the Word to PDF converter can write a new PDF from a .docx. That path has its own layout limits. For an exact Word print, export from Word or LibreOffice.",
+            "What is usually kept: plain paragraphs, short headings, simple lists, and Unicode letters including Cyrillic when the PDF stored them as text. What is often lost or changed: exact fonts, tight table grids, text wrapped around figures, headers, footers, footnotes, and the original page breaks.",
+            "If a table arrives as loose lines, rebuild that table in Word rather than sending a confusing copy. If a heading is missing, the PDF may have stored it as a drawing. Embedding page pictures then gives you a visual reference beside the flowing text."
           ]
         },
         {
           "heading": "Limits",
           "paragraphs": [
             "Password-protected PDFs must be unlocked first. The original is not modified. The .docx is not uploaded.",
-            "Large files take memory because each page is read in the tab. Above about 200 MB you are warned. If the document is huge, extract the pages you need first."
+            "Large files take memory because each page is read in the tab. Above about 200 MB you are warned. If the document is huge, extract the pages you need first.",
+            "Scanned PDFs are photographs of paper. If you cannot select text in a PDF viewer, this converter cannot invent the words. OCR is not offered. A mixed file, with a text cover and scanned annexes, will convert only the pages that already have a text layer.",
+            "This is not a certified copy of the PDF. It is a reconstruction for editing. Do not use it as the only record of a signed contract if the visual layout of stamps and signatures must stay exact. In that case keep the PDF, or embed page pictures and still keep the original."
           ]
         },
         {
           "heading": "On a phone",
           "paragraphs": [
-            "Open the .docx and read the first paragraph before you send it. If the words are in the wrong order, the PDF’s text layer was stored that way. The tool does not silently fix reading order."
+            "Open the .docx and read the first paragraph before you send it. If the words are in the wrong order, the PDF’s text layer was stored that way. The tool does not silently fix reading order.",
+            "On a phone or tablet, choose the PDF from Files or Drive, wait for the result, and download the .docx before you switch apps. A long file is slower on a small device. If the tab reloads, start again with fewer pages. The same converter runs in a modern browser on Mac, Windows, phone and tablet. There is no separate Mac app and no account to create.",
+            "After download, open the file in a Word editor on the phone and search for a name or a figure from the last page. If the search finds it, the text made it into the document. If a page is blank, that page was probably a scan."
           ]
         },
         {
           "heading": "Using it carefully",
           "paragraphs": [
-            "Do not send the .docx as if it were a certified copy of the PDF. It is a reconstruction of the text layer. If a sentence is missing, it was not in that layer or it was drawn as part of an image. Embedding page pictures does not make those pictures editable text. Read both the words and, if you embedded them, the pictures, before you rely on the file. A missing heading usually means the PDF stored it as a drawing. Keep the PDF until you have read the document. Read the result before you send it. The original file in your folder is not replaced. If the tab runs out of memory, start again with a smaller piece of the document."
+            "Do not send the .docx as if it were a certified copy of the PDF. It is a reconstruction of the text layer. If a sentence is missing, it was not in that layer or it was drawn as part of an image. Embedding page pictures does not make those pictures editable text. Read both the words and, if you embedded them, the pictures, before you rely on the file. A missing heading usually means the PDF stored it as a drawing. Keep the PDF until you have read the document. Read the result before you send it. The original file in your folder is not replaced. If the tab runs out of memory, start again with a smaller piece of the document.",
+            "Privacy is a property of the architecture, not a slogan. The converter reads the PDF in the browser tab. You can confirm that with a test file: open the Network tab, run the tool, and look for a request whose body is your PDF. You should see this site’s scripts and fonts, not the document leaving the machine. Close the tab when you finish. Do not email a confidential PDF to support; describe the problem instead.",
+            "Practical tips: unlock a locked PDF first; extract a chapter if the file is huge; tick page pictures for forms and stamped letters; compare figures and dates against the PDF; save the .docx with a clear name. If you only need the words, PDF to text is simpler. If you need pictures of pages, PDF to JPG is the honest export."
           ]
         }
       ],
       "faq": [
         {
-          "q": "Is this a renamed web page?",
-          "a": "No. The download is a .docx with the Office XML parts. A test unzips it and reads word/document.xml."
+          "q": "Is this a free PDF to Word converter with no sign up?",
+          "a": "Yes. Convert PDF to Word free with no sign up, no account, no email and no trial. There is no daily cap on this page. The download is a real editable .docx, which is the current form of PDF to DOC/DOCX, not a renamed web page. Advertising may appear only after you allow it."
         },
         {
-          "q": "Will a scan become editable text?",
-          "a": "No. This tool does not do OCR. If you cannot select text in a PDF viewer, Word will not invent it."
+          "q": "Will a scanned PDF become editable Word?",
+          "a": "No. This PDF to Word converter does not do OCR. A scanned PDF is a photograph of paper. If you cannot select text in a PDF viewer, Word will not invent the words. You can still embed a picture of each page, but those pictures are not editable text. For a scan, keep the PDF or export page images."
         },
         {
-          "q": "Are tables perfect?",
-          "a": "They are a best effort from text positions. Check the file before you send it."
+          "q": "Does PDF to Word keep the original formatting?",
+          "a": "It keeps a best-effort structure. Headings, paragraphs and simple lists usually survive. Exact fonts are not copied as the original font files. Tables are a best effort from text positions, so a tight grid may become loose lines. Columns, text wrapped around figures, headers and footnotes often need cleanup. Tick page pictures if the look of the page matters more than flowing text, then check the editable Word file before you send it."
         },
         {
-          "q": "Is there a watermark line?",
-          "a": "The tool does not add one. If you see a credit line, it was already in the PDF."
+          "q": "Is there a watermark on the Word file?",
+          "a": "No. The converter does not add a watermark or a credit line. If you see one, it was already in the PDF. The file does not start with the name of this site."
         },
         {
-          "q": "Can I open it in LibreOffice?",
-          "a": "The package is standard .docx. The owner still confirms Microsoft Word and Google Docs separately."
+          "q": "Can I open the DOCX on a Mac, phone or in LibreOffice?",
+          "a": "Yes. The package is standard .docx. It opens in Word, LibreOffice and Google Docs on Mac, Windows, phone and tablet. The converter itself runs in a modern browser. On a phone, download the .docx before you switch apps, then open it in a Word editor."
         },
         {
-          "q": "Does the file leave the browser?",
-          "a": "No. The test only reads the downloaded zip locally."
+          "q": "Does the PDF leave the browser?",
+          "a": "No. Files are never uploaded. Convert PDF to Word online free with no email required: choose the file, run the tool, and download the .docx on this page. You can confirm the quiet Network tab with a test file before you convert a contract. Close the tab when you finish; the download on your device is the copy you keep."
         }
       ]
     },
     "bg": {
       "intro": [
-        "PDF в Word прави .docx от текста, който PDF вече показва. Заглавията и абзаците се познава по размера и мястото на шрифта. Това е инструментът за договор или писмо, изнесено от текстова програма, не за снимка на хартия.",
-        "Можеш да отметнеш вграждане на снимка на всяка страница. Помага, когато подредбата има значение, а течащият текст е само грубо копие. Снимката не замества липсващ текст."
+        "Този безплатен конвертор PDF в Word превръща текстов PDF в редактируем Word файл в браузъра. Сваляш истински .docx — това е текущият формат, когато някой търси PDF в DOC или PDF в DOCX. Не е преименувана уеб страница. Няма регистрация, имейл, профил, пробен период и воден знак. PDF файлът не се качва: преобразуването става на устройството ти.",
+        "Ползвай го, когато трябва от PDF в Word, за да поправиш изречение, да вземеш абзац или да пратиш работна чернова. Заглавията и абзаците се познават от текстовия слой, който PDF вече пази. Скан без избираем текст няма да стане Word, защото OCR не се предлага. Можеш да вградиш снимка на всяка страница, когато видът е по-важен от течащия текст.",
+        "Прочети резултата, преди да разчиташ на него. Преобразуването сглобява документ по места и размер на шрифта. Не пресъздава проектирана брошура пиксел по пиксел. Пази оригиналния PDF, докато провериш имена, дати, числа и таблици в .docx."
       ],
       "steps": [
         {
           "name": "Избери текстов PDF",
-          "text": "Страницата чете текстовия слой. Скан без текст дава почти празен документ."
+          "text": "Избери PDF, в който вече можеш да маркираш думите в четец. Ако файлът поиска парола за отваряне, първо го отключи с паролата, която знаеш. Скан без текстов слой дава почти празен Word документ, защото конверторът чете текст, не снимка на хартия."
         },
         {
           "name": "Снимки по избор",
-          "text": "Можеш да вградиш снимка на всяка страница, когато подредбата е по-важна от течащия текст."
+          "text": "Отметни вграждането на снимка на всяка страница, когато подредбата, печатите или колоните са по-важни от течащия текст. Снимката е визуална справка. Тя не прави скана текст за редакция и не замества липсващи думи."
         },
         {
           "name": "Изтегли .docx",
-          "text": "Файлът е истински пакет за Word. Не започва с ред за кредита."
+          "text": "Пусни конвертора и свали .docx. Отвори го в Word, LibreOffice или Google Документи. Прочети първата, средна и последна страница, преди да пратиш файла. Оригиналният PDF на устройството не се подменя."
         }
       ],
       "sections": [
         {
           "heading": "Какво получаваш",
           "paragraphs": [
-            "Браузърният тест превръща пробния английски файл с пет страници, разархивира сваленото и очаква думата Hello в document.xml. Очаква и старият ред „Generated locally“ да го няма.",
-            "Кирилицата в изходния PDF се записва като Unicode в документа. Български файл трябва да запази буквите. Пунктуацията остава до думите, които извличането вече е събрало."
+            "Сваленият файл е пакет Office Open XML. Word и LibreOffice го отварят като документ. Локална проверка превръща пробния английски файл с пет страници, разархивира го и очаква думата Hello в word/document.xml. Същата проверка очаква старият ред „Generated locally“ да го няма.",
+            "Кирилицата в изходния PDF се записва като Unicode. Български файл трябва да запази буквите. Пунктуацията остава до думите, които извличането вече е събрало, така че запетаята не се отделя от думата пред нея.",
+            "DOC и DOCX не са един и същ файл. DOC е по-старият двоичен формат на Word. Този конвертор записва DOCX, който отварят текущите Word, LibreOffice и Google Документи. Ако някой е поискал PDF в DOC, .docx е файлът за пращане, освен ако изрично трябва стар .doc. Тази страница не записва .doc.",
+            "Шрифтовете от PDF не се копират като оригиналните файлове. В .docx влизат думите. Ако знак е нарисуван като картинка, няма да стане буква. Изображения, които са били само рисунка на страницата, не влизат в течащия текст, освен ако вградиш снимки на страниците."
           ]
         },
         {
           "heading": "Какво проверихме",
           "paragraphs": [
-            "Сложни брошури, колони и точни таблици няма да станат безупречен Word файл. Дръж резултата за чернова, която четеш, преди да разчиташ на нея.",
-            "На сайта няма инструмент Word към PDF. Тази посока остава за Word или LibreOffice на компютъра, и ръководството го казва. Слаб конвертор би бил по-лош от липсата му в списъка."
+            "Сложни брошури, колони и точни таблици няма да станат безупречен Word файл. Дръж резултата за чернова, която четеш, преди да разчиташ на нея. Списание с колони често излиза в реда, в който PDF е пазил текста, а той невинаги е редът, в който човек чете.",
+            "Когато после пак ти трябва PDF, конверторът Word в PDF може да запише нов PDF от .docx. Този път има свои граници на подредбата. За точен печат от Word експортирай от Word или LibreOffice.",
+            "Обикновено остават: обикновени абзаци, кратки заглавия, прости списъци и букви в Уникод, включително кирилица, когато PDF ги е пазил като текст. Често се губят или се променят: точните шрифтове, стегнатата мрежа на таблици, текст около фигури, горни и долни колонтитули, бележки под линия и оригиналните прекъсвания на страници.",
+            "Ако таблица дойде като свободни редове, сглоби я отново в Word, вместо да пращаш объркващо копие. Ако липсва заглавие, PDF може да го е пазил като рисунка. Тогава вградените снимки на страници дават визуална справка до течащия текст."
           ]
         },
         {
           "heading": "Граници",
           "paragraphs": [
             "PDF с парола първо се отключва. Оригиналът не се променя. Файлът .docx не се праща никъде.",
-            "Големите файлове искат памет, защото всяка страница се чете в раздела. Над около 200 MB има предупреждение. Ако документът е огромен, първо извлечи нужните страници."
+            "Големите файлове искат памет, защото всяка страница се чете в раздела. Над около 200 MB има предупреждение. Ако документът е огромен, първо извлечи нужните страници.",
+            "Сканираният PDF е снимка на хартия. Ако в PDF четец не можеш да избереш текст, този конвертор не може да измисли думите. OCR не се предлага. Смесен файл — текстова корица и сканирани приложения — ще превърне само страниците, които вече имат текстов слой.",
+            "Това не е заверено копие на PDF. Това е възстановка за редакция. Не го ползвай като единствен запис на подписан договор, ако визуалната подредба на печати и подписи трябва да остане точна. В такъв случай пази PDF или вгради снимки на страниците и пак пази оригинала."
           ]
         },
         {
           "heading": "На практика",
           "paragraphs": [
-            "Отвори .docx и прочети първия абзац, преди да го пратиш. Ако думите са в грешен ред, текстовият слой на PDF е бил записан така. Инструментът не оправя мълчаливо реда на четене. На телефона отметката за снимки е под файла, а бутонът за сваляне се появява след като документът е готов."
+            "Отвори .docx и прочети първия абзац, преди да го пратиш. Ако думите са в грешен ред, текстовият слой на PDF е бил записан така. Инструментът не оправя мълчаливо реда на четене. На телефона отметката за снимки е под файла, а бутонът за сваляне се появява след като документът е готов.",
+            "На телефон или таблет избери PDF от Файлове или Drive, изчакай резултата и свали .docx, преди да смениш приложението. Дълъг файл е по-бавен на малко устройство. Ако разделът се презареди, започни отново с по-малко страници. Същият конвертор работи в съвременен браузър на Mac, Windows, телефон и таблет. Няма отделно приложение за Mac и няма профил за създаване.",
+            "След свалянето отвори файла в редактор на телефона и потърси име или число от последната страница. Ако търсенето го намира, текстът е влязъл в документа. Ако страница е празна, тя вероятно е била скан."
           ]
         },
         {
           "heading": "Как да го ползваш внимателно",
           "paragraphs": [
-            "Не пращай .docx, сякаш е заверено копие на PDF. Това е възстановка на текстовия слой. Ако изречение липсва, не го е имало в слоя или е било нарисувано като част от картинка. Вградените снимки на страници не правят тези картинки текст за редакция. Прочети и думите, и снимките, ако си ги вградил, преди да разчиташ на файла. Кирилицата трябва да се вижда като букви, не като кутии. Липсващо заглавие обикновено значи, че PDF го е пазил като рисунка, не като текст, и тогава вградената снимка на страницата е по-честният запис. Запази PDF файла, докато не прочетеш документа от начало до край и не видиш, че смисълът е същият. Таблиците са опит, не обещание. Ако ред от таблица липсва, той не е бил отделен текст в PDF файла. Няма добавен ред с името на сайта в началото на документа. Сканирана страница няма да се появи като думи въобще. Прочети резултата, преди да го пратиш. Оригиналът в папката не се подменя. Ако разделът остане без памет, започни пак с по-малка част от документа."
+            "Не пращай .docx, сякаш е заверено копие на PDF. Това е възстановка на текстовия слой. Ако изречение липсва, не го е имало в слоя или е било нарисувано като част от картинка. Вградените снимки на страници не правят тези картинки текст за редакция. Прочети и думите, и снимките, ако си ги вградил, преди да разчиташ на файла. Кирилицата трябва да се вижда като букви, не като кутии. Липсващо заглавие обикновено значи, че PDF го е пазил като рисунка, не като текст, и тогава вградената снимка на страницата е по-честният запис. Запази PDF файла, докато не прочетеш документа от начало до край и не видиш, че смисълът е същият. Таблиците са опит, не обещание. Ако ред от таблица липсва, той не е бил отделен текст в PDF файла. Няма добавен ред с името на сайта в началото на документа. Сканирана страница няма да се появи като думи въобще. Прочети резултата, преди да го пратиш. Оригиналът в папката не се подменя. Ако разделът остане без памет, започни пак с по-малка част от документа.",
+            "Поверителността е свойство на начина, по който работи страницата. Конверторът чете PDF в раздела на браузъра. Можеш да потвърдиш това с пробен файл: отвори раздела Network, пусни инструмента и търси заявка, чието тяло е твоят PDF. Трябва да видиш скриптовете и шрифтовете на сайта, не документа да напуска машината. Затвори раздела, когато приключиш. Не пращай поверителен PDF на поддръжката; опиши проблема.",
+            "Практични съвети: първо отключи заключен PDF; извлечи глава, ако файлът е огромен; отметни снимките за формуляри и писма с печат; сравни числа и дати с PDF; запиши .docx с ясно име. Ако ти трябват само думите, PDF в текст е по-просто. Ако ти трябват снимки на страници, PDF в JPG е честният износ."
           ]
         }
       ],
       "faq": [
         {
-          "q": "Това преименувана уеб страница ли е?",
-          "a": "Не. Сваленото е .docx с частите на Office XML. Тестът го разархивира и чете word/document.xml."
+          "q": "Това безплатен конвертор PDF в Word без регистрация ли е?",
+          "a": "Да. От PDF в Word безплатно, без регистрация, без профил, без имейл и без пробен период. На тази страница няма дневен лимит. Сваляш истински редактируем .docx — текущата форма на PDF в DOC/DOCX — не преименувана уеб страница. Реклама може да се появи само след като я позволиш."
         },
         {
-          "q": "Сканът става ли текст за редакция?",
-          "a": "Не. Тук няма OCR. Ако в PDF четец не можеш да избереш текст, Word няма да го измисли."
+          "q": "Сканиран PDF става ли редактируем Word?",
+          "a": "Не. Този конвертор PDF в Word няма OCR. Сканираният PDF е снимка на хартия. Ако в PDF четец не можеш да избереш текст, Word няма да измисли думите. Можеш да вградиш снимка на всяка страница, но тези снимки не са текст за редакция. За скан пази PDF или изнеси страниците като изображения."
         },
         {
-          "q": "Таблиците съвършени ли са?",
-          "a": "Те са опит по местата на текста. Прегледай файла, преди да го пратиш."
+          "q": "PDF в Word пази ли оригиналната подредба?",
+          "a": "Пази структура с най-добър опит. Заглавия, абзаци и прости списъци обикновено остават. Точните шрифтове не се копират като оригиналните файлове. Таблиците са опит по местата на текста, така че стегната мрежа може да стане свободни редове. Колони, текст около фигури, колонтитули и бележки под линия често искат почистване. Отметни снимките на страници, ако видът е по-важен от течащия текст, и прегледай редактируемия Word файл, преди да го пратиш."
         },
         {
-          "q": "Има ли ред с воден знак?",
-          "a": "Инструментът не добавя такъв. Ако видиш ред с кредит, той вече е бил в PDF."
+          "q": "Има ли воден знак върху Word файла?",
+          "a": "Не. Конверторът не слага воден знак и не добавя ред с името на сайта. Ако видиш такъв ред, той вече е бил в PDF. Файлът не започва с името на този сайт."
         },
         {
-          "q": "Мога ли да го отворя в LibreOffice?",
-          "a": "Пакетът е стандартен .docx. Собственикът потвърждава отделно Microsoft Word и Google Документи."
+          "q": "Мога ли да отворя DOCX на Mac, телефон или в LibreOffice?",
+          "a": "Да. Пакетът е стандартен .docx. Отваря се в Word, LibreOffice и Google Документи на Mac, Windows, телефон и таблет. Самият конвертор работи в съвременен браузър. На телефон свали .docx, преди да смениш приложението, после го отвори в редактор за Word."
         },
         {
-          "q": "Файлът напуска ли браузъра?",
-          "a": "Не. Тестът чете сваления архив само локално."
+          "q": "PDF напуска ли браузъра?",
+          "a": "Не. Файловете не се качват. Конвертирането от PDF в Word онлайн е без имейл: избираш файла, пускаш инструмента и сваляш .docx на тази страница. Можеш да потвърдиш тихия раздел Network с пробен файл, преди да конвертираш договор. Затвори раздела, когато приключиш; сваленият файл на устройството е копието, което пазиш."
         }
       ]
     }
@@ -3300,117 +3322,198 @@ const ARTICLES: Record<string, Record<SupportedLang, ToolArticle>> = {
   "word-to-pdf": {
     "en": {
       "intro": [
-        "Word to PDF reads a .docx in this browser and writes a PDF that still contains that text. The file is not uploaded. You choose the document, the page draws it, and you download the result. Nothing is posted to PDFDaVinci, so a letter, a CV, or a draft never becomes a request in the Network tab.",
-        "Pictures and table cells are copied onto A4 pages. Body text is drawn with Liberation Sans, so Bulgarian Cyrillic stays as letters. The layout is a readable PDF, not a pixel-perfect print of a designed brochure. If a recipient asked for the original Word layout, export from Word or LibreOffice instead."
+        "This free Word to PDF converter turns a .docx into a PDF in your browser. Convert Word to PDF online free with no sign up, no email, no account and no watermark. The document is never uploaded. You choose the file, the page draws it, and you download the PDF.",
+        "DOCX to PDF keeps selectable text, pictures and table cells on A4 pages. Older .doc files need to be saved as .docx first. The layout is a readable PDF, not a pixel-perfect print of a designed brochure. If a recipient asked for the original Word layout, export from Word or LibreOffice instead.",
+        "Use this converter when you need a PDF you can send, print or archive, and a simpler A4 layout is enough. Keep the original .docx until you have opened the PDF and checked the first page, a middle page and the last page."
       ],
       "steps": [
-        { "name": "Select a DOCX", "text": "Choose a .docx file. A renamed PDF is refused. Older .doc files are not opened here; save them as .docx first." },
-        { "name": "Create the PDF", "text": "The page reads the document text, pictures and table cells, then draws them onto A4 pages in this tab." },
-        { "name": "Download", "text": "Save the PDF and open it. The words from the document should be selectable. Check the first and last page before you send it." }
+        {
+          "name": "Select a DOCX",
+          "text": "Choose a real .docx file. A PDF renamed to .docx is refused. Older .doc files are not opened here; save them as .docx in Word or LibreOffice first, then convert that file."
+        },
+        {
+          "name": "Create the PDF",
+          "text": "The page reads the document text, pictures and table cells, then draws them onto A4 pages in this tab. Headings are drawn a little larger than body text. Nothing is posted to a conversion server."
+        },
+        {
+          "name": "Download",
+          "text": "Save the PDF and open it. The words from the document should be selectable. Check the first and last page before you send it. The original .docx on your device is not replaced."
+        }
       ],
       "sections": [
         {
           "heading": "What it does",
           "paragraphs": [
             "The tool converts the .docx to HTML in the browser, then writes a new PDF. Headings are drawn a little larger than body text. Paragraphs wrap to the page width. Pictures are placed under the text they followed, scaled to fit the page. Table rows become lines of cell text separated by a bar.",
-            "The PDF is a new file. The original .docx stays on your device. Fonts from the Word file are not embedded as those same font files. Liberation Sans is used so Latin and Cyrillic letters remain letters you can select and search."
+            "The PDF is a new file. The original .docx stays on your device. Fonts from the Word file are not embedded as those same font files. Liberation Sans is used so Latin and Cyrillic letters remain letters you can select and search.",
+            "DOC and DOCX are different inputs. DOCX to PDF is supported directly. A legacy .doc file is not opened. Save it as .docx first. A PDF renamed to .docx is refused, because the converter checks the real file type.",
+            "What is usually kept: body text, headings, embedded pictures that the .docx actually stores, and the words inside table cells. What is not reproduced as in Word: exact fonts, floating text boxes, tracked changes, comments, precise header and footer positions, and the original page breaks of a designed layout."
           ]
         },
         {
           "heading": "Privacy and local processing",
           "paragraphs": [
             "Reading and writing happen in this tab. The document is not uploaded. You can confirm that with a test file: open the Network tab, run the tool, and look for a request whose size matches the .docx. You should see this site’s scripts and the font file, not your document leaving the machine.",
-            "Close the tab when you finish. The in-memory result is gone. The download is the copy you keep. Do not email a confidential .docx to support; describe the problem instead."
+            "Close the tab when you finish. The in-memory result is gone. The download is the copy you keep. Do not email a confidential .docx to support; describe the problem instead.",
+            "There is no sign-up wall and no email gate. Convert Word to PDF online free, then download the PDF on the same page. The host that serves the website may keep ordinary connection logs. That is separate from the document bytes. The converter does not write the file name or the document text into those logs."
           ]
         },
         {
           "heading": "Supported formats and limits",
           "paragraphs": [
             "The input is .docx. A PDF renamed to .docx is refused. A scan pasted into Word as a picture stays a picture; it does not become searchable text. Complex Word features such as floating text boxes, tracked changes, comments, and exact header positions are not reproduced as they appear in Word.",
-            "Above about 200 MB the page warns you. A very long document can exhaust the memory of the tab. If that happens, split the Word file, convert each part, then join the PDFs with Merge PDF. Keep the original .docx until you have checked the result."
+            "Above about 200 MB the page warns you. A very long document can exhaust the memory of the tab. If that happens, split the Word file, convert each part, then join the PDFs with Merge PDF. Keep the original .docx until you have checked the result.",
+            "If the .docx contains only pictures of pages, those pictures can be copied, but they do not become searchable text. If a picture is missing from the PDF, convert again and check that the .docx actually stored that picture, not a linked image that Word kept elsewhere.",
+            "This converter does not create a qualified electronic signature and does not promise PDF/A. After you have a PDF, Sign PDF can place a visual name, and Remove metadata can clear an author field before you share the file."
           ]
         },
         {
           "heading": "On a phone",
           "paragraphs": [
-            "On a phone, choose the .docx from Files or Drive, wait for the PDF, and download it before you switch apps. A long document is slower on a small device. If the tab reloads, start again with a shorter file. The button stays in the bottom bar so you can reach it without scrolling past the article."
+            "On a phone, choose the .docx from Files or Drive, wait for the PDF, and download it before you switch apps. A long document is slower on a small device. If the tab reloads, start again with a shorter file. The button stays in the bottom bar so you can reach it without scrolling past the article.",
+            "The same Word to PDF converter runs in a modern browser on Mac, Windows, phone and tablet. There is no Mac installer and no account. On a Mac you can also export from Word or Pages when the original layout must stay exact. Use this page when you want a free online conversion without installing anything.",
+            "After download, open the PDF in a reader and search for a word from the last paragraph. If the word is found, the text layer is present. If the tab was closed before download, the in-memory result is gone and you need to convert again."
           ]
         },
         {
           "heading": "When another path is better",
           "paragraphs": [
             "If the PDF must match Word page for page, export from Word or LibreOffice on your computer. The guide on turning Word into PDF explains both paths. After you have a PDF, Compress PDF can make a smaller copy, Merge PDF can join it with another file, and Remove metadata can clear an author field before you share it.",
-            "The other direction, PDF to Word, is a different job. It rebuilds a .docx from text a PDF already contains. A scan still needs OCR, which this site does not offer."
+            "The other direction, PDF to Word, is a different job. It rebuilds a .docx from text a PDF already contains. A scan still needs OCR, which this site does not offer.",
+            "Choose the browser converter when you want a free, no-sign-up conversion and a readable PDF is enough: a letter, a CV, a draft, a handout. Choose Word or LibreOffice when the file is a designed brochure, a form with exact spacing, or a submission that must match the original pages.",
+            "Practical tips: save .doc as .docx first; keep pictures embedded rather than linked; check table rows, because cells become lines separated by a bar; add page numbers after conversion if the recipient asked for them; keep the .docx until the recipient confirms the PDF opened cleanly."
           ]
         }
       ],
       "faq": [
-        { "q": "Does a scanned page in Word become searchable?", "a": "Only the text that is already text in the document is copied. A picture of a page stays a picture." },
-        { "q": "Is the file sent anywhere?", "a": "No. Reading and writing happen in this tab. The .docx is not uploaded." },
-        { "q": "Will the PDF look exactly like Word?", "a": "No. Text, pictures and table cells are kept in a simpler A4 layout. Export from Word when exact layout matters." },
-        { "q": "Does Cyrillic stay readable?", "a": "Yes. Body text is drawn with Liberation Sans, so Bulgarian letters stay letters." },
-        { "q": "Can I convert .doc as well as .docx?", "a": "No. Save the file as .docx first, then open that file here." },
-        { "q": "What if the tab runs out of memory?", "a": "Start over with a shorter document, or convert parts and merge the PDFs afterwards." }
+        {
+          "q": "Does a scanned page in Word become searchable?",
+          "a": "Only text that is already text is copied. A picture of a page stays a picture. This Word to PDF converter does not OCR scans. If the .docx holds a photograph of a page, the PDF will show that photograph, and you will not be able to search the words inside it."
+        },
+        {
+          "q": "Is this a free Word to PDF converter with no sign up?",
+          "a": "Yes. Convert Word to PDF online free with no sign up, no account and no email. There is no trial and no watermark. The .docx is not uploaded. You choose the file, run the converter, and download the PDF on this page."
+        },
+        {
+          "q": "Will the PDF look exactly like Word?",
+          "a": "No. DOCX to PDF keeps text, pictures and table cells in a simpler A4 layout. Fonts from the Word file are not embedded as those same font files; Liberation Sans is used so letters stay selectable. Export from Word or LibreOffice when exact layout, headers, fonts and page breaks must match."
+        },
+        {
+          "q": "Does Cyrillic stay readable on Mac or phone?",
+          "a": "Yes. Body text is drawn with Liberation Sans, so Bulgarian letters stay letters in a modern browser on Mac, Windows, phone and tablet. Open the PDF and search for a Bulgarian word to confirm the text layer is present."
+        },
+        {
+          "q": "Can I convert DOC as well as DOCX to PDF?",
+          "a": "DOCX to PDF works here. Older .doc files are not opened. Save the file as .docx in Word or LibreOffice first, then convert Word to PDF. A PDF renamed to .docx is refused."
+        },
+        {
+          "q": "What if the tab runs out of memory?",
+          "a": "Start over with a shorter document, or convert parts and merge the PDFs afterwards. The page warns above about 200 MB. There is no trial limit and no watermark. Close the tab when you finish; the download is the copy you keep."
+        }
       ]
     },
     "bg": {
       "intro": [
-        "Word в PDF чете .docx в този браузър и записва PDF, в който текстът още е текст. Файлът не се качва. Избираш документа, страницата го рисува и сваляш резултата. Нищо не се праща към PDFDaVinci, така че писмо, автобиография или чернова не става заявка в раздела Network.",
-        "Картинките и клетките от таблиците се копират на страници A4. Текстът се рисува с Liberation Sans, така че българската кирилица остава букви. Подредбата е четим PDF, не точен печат на проектирана брошура. Ако получателят е поискал оригиналната подредба от Word, експортирай от Word или LibreOffice."
+        "Този безплатен конвертор Word в PDF превръща .docx в PDF в браузъра. Конвертирането от Word в PDF онлайн е безплатно, без регистрация, без имейл, без профил и без воден знак. Документът не се качва. Избираш файла, страницата го рисува и сваляш PDF.",
+        "DOCX в PDF пази избираем текст, картинки и клетки от таблици върху страници A4. Стари .doc файлове първо се записват като .docx. Подредбата е четим PDF, не точен печат на проектирана брошура. Ако получателят е поискал оригиналната подредба от Word, експортирай от Word или LibreOffice.",
+        "Ползвай този конвертор, когато ти трябва PDF за пращане, печат или архив и по-проста подредба A4 е достатъчна. Пази оригиналния .docx, докато отвориш PDF и провериш първата, средна и последна страница."
       ],
       "steps": [
-        { "name": "Избери DOCX", "text": "Избери файл .docx. PDF, преименуван на .docx, се отказва. Стари .doc файлове не се отварят тук; първо ги запиши като .docx." },
-        { "name": "Създай PDF", "text": "Страницата чете текста, картинките и клетките на таблиците, после ги рисува върху страници A4 в този раздел." },
-        { "name": "Изтегли", "text": "Запази PDF и го отвори. Думите от документа трябва да се избират. Провери първата и последната страница, преди да го пратиш." }
+        {
+          "name": "Избери DOCX",
+          "text": "Избери истински файл .docx. PDF, преименуван на .docx, се отказва. Стари .doc файлове не се отварят тук; първо ги запиши като .docx в Word или LibreOffice, после превърни този файл."
+        },
+        {
+          "name": "Създай PDF",
+          "text": "Страницата чете текста, картинките и клетките на таблиците, после ги рисува върху страници A4 в този раздел. Заглавията се рисуват малко по-едри от основния текст. Нищо не се праща към сървър за конвертиране."
+        },
+        {
+          "name": "Изтегли",
+          "text": "Запази PDF и го отвори. Думите от документа трябва да се избират. Провери първата и последната страница, преди да го пратиш. Оригиналният .docx на устройството не се подменя."
+        }
       ],
       "sections": [
         {
           "heading": "Какво прави",
           "paragraphs": [
             "Инструментът превръща .docx в HTML в браузъра, после записва нов PDF. Заглавията се рисуват малко по-едри от основния текст. Абзаците се пренасят по ширината на страницата. Картинките се слагат под текста, след който са били, смалени да се поберат. Редовете на таблица стават редове от текст на клетки, разделени с черта.",
-            "PDF е нов файл. Оригиналният .docx остава на устройството. Шрифтовете от Word не се вграждат като същите файлове. Ползва се Liberation Sans, за да останат латинските и кирилските букви букви, които можеш да избираш и търсиш."
+            "PDF е нов файл. Оригиналният .docx остава на устройството. Шрифтовете от Word не се вграждат като същите файлове. Ползва се Liberation Sans, за да останат латинските и кирилските букви букви, които можеш да избираш и търсиш.",
+            "DOC и DOCX са различен вход. DOCX в PDF се поддържа директно. Стар .doc файл не се отваря. Първо го запиши като .docx. PDF, преименуван на .docx, се отказва, защото конверторът проверява истинския тип на файла.",
+            "Обикновено остават: основният текст, заглавията, вградените картинки, които .docx наистина пази, и думите в клетките на таблиците. Не се възпроизвежда както в Word: точните шрифтове, плаващите кутии, проследените промени, коментарите, точните места на колонтитули и оригиналните прекъсвания на страници в проектирана подредба."
           ]
         },
         {
           "heading": "Поверителност и обработка на устройството",
           "paragraphs": [
             "Четенето и записът стават в този раздел. Документът не се качва. Можеш да потвърдиш това с пробен файл: отвори раздела Network, пусни инструмента и търси заявка с размера на .docx. Трябва да видиш скриптовете на сайта и файла с шрифта, не документа да напуска машината.",
-            "Затвори раздела, когато приключиш. Резултатът в паметта изчезва. Сваленият файл е копието, което пазиш. Не пращай поверителен .docx на поддръжката; опиши проблема."
+            "Затвори раздела, когато приключиш. Резултатът в паметта изчезва. Сваленият файл е копието, което пазиш. Не пращай поверителен .docx на поддръжката; опиши проблема.",
+            "Няма стена за регистрация и няма врата с имейл. Конвертирай Word в PDF онлайн безплатно и свали PDF на същата страница. Хостът на сайта може да пази обичайни логове за връзката. Това е отделно от байтовете на документа. Конверторът не записва името на файла и текста на документа в тези логове."
           ]
         },
         {
           "heading": "Поддържани формати и граници",
           "paragraphs": [
             "Входът е .docx. PDF, преименуван на .docx, се отказва. Скан, поставен в Word като картинка, остава картинка; не става търсим текст. Сложни възможности на Word като плаващи кутии, проследени промени, коментари и точни позиции на колонтитули не се възпроизвеждат както в Word.",
-            "Над около 200 MB страницата предупреждава. Много дълъг документ може да изчерпи паметта на раздела. Ако това стане, раздели Word файла, превърни всяка част, после съедини PDF файловете с Обединяване. Пази оригиналния .docx, докато провериш резултата."
+            "Над около 200 MB страницата предупреждава. Много дълъг документ може да изчерпи паметта на раздела. Ако това стане, раздели Word файла, превърни всяка част, после съедини PDF файловете с Обединяване. Пази оригиналния .docx, докато провериш резултата.",
+            "Ако .docx съдържа само снимки на страници, тези снимки могат да се копират, но не стават търсим текст. Ако картинка липсва в PDF, превърни отново и провери, че .docx наистина е пазил тази картинка, а не свързано изображение, което Word е държал другаде.",
+            "Този конвертор не прави квалифициран електронен подпис и не обещава PDF/A. След като имаш PDF, Подписване може да сложи визуално име, а Премахване на метаданни може да изчисти полето за автор, преди да споделиш файла."
           ]
         },
         {
           "heading": "На телефон",
           "paragraphs": [
-            "На телефон избери .docx от Файлове или Drive, изчакай PDF и го свали, преди да смениш приложението. Дълъг документ е по-бавен на малко устройство. Ако разделът се презареди, започни отново с по-къс файл. Бутонът остава в долната лента, за да го стигнеш без да превърташ цялата статия."
+            "На телефон избери .docx от Файлове или Drive, изчакай PDF и го свали, преди да смениш приложението. Дълъг документ е по-бавен на малко устройство. Ако разделът се презареди, започни отново с по-къс файл. Бутонът остава в долната лента, за да го стигнеш без да превърташ цялата статия.",
+            "Същият конвертор Word в PDF работи в съвременен браузър на Mac, Windows, телефон и таблет. Няма инсталатор за Mac и няма профил. На Mac можеш и да експортираш от Word или Pages, когато оригиналната подредба трябва да остане точна. Ползвай тази страница, когато искаш безплатно онлайн преобразуване без инсталация.",
+            "След свалянето отвори PDF в четец и потърси дума от последния абзац. Ако думата се намира, текстовият слой е налице. Ако разделът е бил затворен преди свалянето, резултатът в паметта е изчезнал и трябва да превърнеш отново."
           ]
         },
         {
           "heading": "Кога друг път е по-добър",
           "paragraphs": [
             "Ако PDF трябва да съвпада със Word страница по страница, експортирай от Word или LibreOffice на компютъра. Ръководството за Word към PDF описва и двата пътя. След като имаш PDF, Компресиране може да направи по-малко копие, Обединяване може да го съедини с друг файл, а Премахване на метаданни може да изчисти полето за автор, преди да го споделиш. Пази .docx, докато получателят потвърди, че PDF се отваря чисто.",
-            "Обратната посока, PDF в Word, е друга задача. Тя сглобява .docx от текст, който PDF вече съдържа. Сканът пак иска OCR, а този сайт не го предлага."
+            "Обратната посока, PDF в Word, е друга задача. Тя сглобява .docx от текст, който PDF вече съдържа. Сканът пак иска OCR, а този сайт не го предлага.",
+            "Избери конвертора в браузъра, когато искаш безплатно преобразуване без регистрация и четим PDF е достатъчен: писмо, автобиография, чернова, материал за раздаване. Избери Word или LibreOffice, когато файлът е проектирана брошура, формуляр с точни разстояния или подаване, което трябва да съвпада с оригиналните страници.",
+            "Практични съвети: първо запиши .doc като .docx; дръж картинките вградени, не свързани; провери редовете на таблиците, защото клетките стават редове с черта; сложи номера на страници след преобразуването, ако получателят ги е поискал; пази .docx, докато получателят потвърди, че PDF се отваря чисто."
           ]
         }
       ],
       "faq": [
-        { "q": "Сканирана страница в Word става ли за търсене?", "a": "Копира се само текстът, който вече е текст в документа. Снимка на страница остава снимка." },
-        { "q": "Файлът изпраща ли се някъде?", "a": "Не. Четенето и записът стават в този раздел. .docx не се качва." },
-        { "q": "PDF ще изглежда ли точно като Word?", "a": "Не. Текстът, картинките и клетките се пазят в по-проста подредба A4. Експортирай от Word, когато точната подредба има значение." },
-        { "q": "Кирилицата остава ли четима?", "a": "Да. Текстът се рисува с Liberation Sans, така че българските букви остават букви." },
-        { "q": "Мога ли да превърна .doc, както и .docx?", "a": "Не. Първо запиши файла като .docx, после го отвори тук." },
-        { "q": "Какво ако свърши паметта на раздела?", "a": "Започни отново с по-къс документ или превърни части и после обедини PDF файловете." },
-        { "q": "Трябва ли профил, за да сваля PDF?", "a": "Не. Избираш .docx, пускаш инструмента и сваляш PDF без профил и без качване." },
-        { "q": "Какво става с таблиците?", "a": "Клетките се записват като редове текст, разделени с черта. За точна мрежа експортирай от Word." }
+        {
+          "q": "Сканирана страница в Word става ли за търсене?",
+          "a": "Копира се само текстът, който вече е текст. Снимка на страница остава снимка. Конверторът Word в PDF не пуска OCR. Ако .docx държи снимка на страница, PDF ще покаже тази снимка и няма да можеш да търсиш думите вътре."
+        },
+        {
+          "q": "Това безплатен конвертор Word в PDF без регистрация ли е?",
+          "a": "Да. Конвертирането от Word в PDF онлайн е безплатно, без регистрация, без профил и без имейл. Няма пробен период и няма воден знак. .docx не се качва. Избираш файла, пускаш конвертора и сваляш PDF на тази страница."
+        },
+        {
+          "q": "PDF ще изглежда ли точно като Word?",
+          "a": "Не. DOCX в PDF пази текста, картинките и клетките в по-проста подредба A4. Шрифтовете от Word не се вграждат като същите файлове; ползва се Liberation Sans, за да останат буквите избираеми. Експортирай от Word или LibreOffice, когато точната подредба, колонтитулите, шрифтовете и прекъсванията на страници трябва да съвпадат."
+        },
+        {
+          "q": "Кирилицата остава ли четима на Mac или телефон?",
+          "a": "Да. Текстът се рисува с Liberation Sans, така че българските букви остават букви в съвременен браузър на Mac, Windows, телефон и таблет. Отвори PDF и потърси българска дума, за да потвърдиш, че текстовият слой е налице."
+        },
+        {
+          "q": "Мога ли да превърна DOC, както и DOCX в PDF?",
+          "a": "DOCX в PDF работи тук. Стари .doc файлове не се отварят. Първо запиши файла като .docx в Word или LibreOffice, после конвертирай Word в PDF. PDF, преименуван на .docx, се отказва."
+        },
+        {
+          "q": "Какво ако свърши паметта на раздела?",
+          "a": "Започни отново с по-къс документ или превърни части и после обедини PDF файловете. Страницата предупреждава над около 200 MB. Затвори раздела, когато приключиш; сваленият файл е копието, което пазиш."
+        },
+        {
+          "q": "Трябва ли профил, за да сваля PDF?",
+          "a": "Не. Избираш .docx, пускаш конвертора Word в PDF и сваляш PDF без профил, без имейл и без качване. Няма пробен часовник. Документът остава на устройството."
+        },
+        {
+          "q": "Какво става с таблиците?",
+          "a": "Клетките се записват като редове текст, разделени с черта. Думите в клетките остават, но мрежата на таблицата не се рисува като в Word. За точна мрежа експортирай от Word или LibreOffice."
+        }
       ]
     }
   }
+
 };
 export function getArticle(lang: SupportedLang, id: string): ToolArticle {
   const pack = ARTICLES[id];

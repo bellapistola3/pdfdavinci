@@ -203,9 +203,9 @@
     "pdf-to-word": {
       "name": "PDF в Word",
       "shortDesc": "Направи истински .docx от текста в PDF файла.",
-      "metaTitle": "PDF в Word .docx онлайн – безплатно, без качване | PDFDaVinci",
-      "metaDescription": "Превърни PDF в Word безплатно в браузъра и свали истински .docx. Сканирани страници не се разпознават. Без качване и без воден знак.",
-      "h1": "PDF в Word",
+      "metaTitle": "PDF в Word конвертор – безплатно, без регистрация | PDFDaVinci",
+      "metaDescription": "Безплатен конвертор от PDF в Word без регистрация и без имейл. Превърни PDF в редактируем DOC или DOCX в браузъра. Файловете не се качват.",
+      "h1": "PDF в Word конвертор",
       "cta": "Създай .docx"
     },
     "pdf-to-text": {
@@ -219,9 +219,9 @@
     "word-to-pdf": {
       "name": "Word в PDF",
       "shortDesc": "Превърни .docx в PDF в този браузър.",
-      "metaTitle": "Word в PDF онлайн – безплатно, в браузъра | PDFDaVinci",
-      "metaDescription": "Превърни Word в PDF безплатно в браузъра от .docx и свали резултата. Без качване: документът се чете само на твоето устройство.",
-      "h1": "Word в PDF",
+      "metaTitle": "Word в PDF конвертор – безплатно, без регистрация | PDFDaVinci",
+      "metaDescription": "Безплатен конвертор от Word в PDF без регистрация. Конвертирай DOC или DOCX в PDF онлайн в браузъра. Без профил и без качване на файла.",
+      "h1": "Word в PDF конвертор",
       "cta": "Създай PDF"
     },
     "jpg-to-pdf": {

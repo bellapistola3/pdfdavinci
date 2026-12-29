@@ -203,9 +203,9 @@
     "pdf-to-word": {
       "name": "PDF to Word",
       "shortDesc": "Build a real .docx from the text in the PDF.",
-      "metaTitle": "PDF to Word .docx Online – Free, No Upload | PDFDaVinci",
-      "metaDescription": "Convert PDF to Word free in your browser and download a real .docx. Scanned pages are not recognized. No upload and no added watermark.",
-      "h1": "PDF to Word",
+      "metaTitle": "PDF to Word Converter – Free, No Sign Up | PDFDaVinci",
+      "metaDescription": "Free PDF to Word converter with no sign up, no email and no watermark. Convert PDF to editable DOC or DOCX in your browser. Files are never uploaded.",
+      "h1": "PDF to Word converter",
       "cta": "Create .docx"
     },
     "pdf-to-text": {
@@ -219,9 +219,9 @@
     "word-to-pdf": {
       "name": "Word to PDF",
       "shortDesc": "Turn a .docx into a PDF in this browser.",
-      "metaTitle": "Word to PDF Online – Free, in Your Browser | PDFDaVinci",
-      "metaDescription": "Convert Word to PDF free in your browser from a .docx and download the result. No upload: the document is read only on your device.",
-      "h1": "Word to PDF",
+      "metaTitle": "Word to PDF Converter – Free, No Sign Up | PDFDaVinci",
+      "metaDescription": "Free Word to PDF converter with no sign up and no email. Convert DOC or DOCX to PDF online in your browser. No account, no watermark, files stay local.",
+      "h1": "Word to PDF converter",
       "cta": "Create PDF"
     },
     "jpg-to-pdf": {
