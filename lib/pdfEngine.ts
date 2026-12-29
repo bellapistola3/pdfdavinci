@@ -170,14 +170,22 @@ export async function processPdfInRam(
       context.fillStyle = '#FFFFFF';
       context.fillRect(0, 0, canvas.width, canvas.height);
     }
-    if (options?.grayscale) {
-      context.filter = 'grayscale(1)';
-    }
-
     await page.render({
       canvasContext: context,
       viewport,
     }).promise;
+
+    if (options?.grayscale) {
+      const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
+      const data = pixels.data;
+      for (let i = 0; i < data.length; i += 4) {
+        const gray = Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
+        data[i] = gray;
+        data[i + 1] = gray;
+        data[i + 2] = gray;
+      }
+      context.putImageData(pixels, 0, 0);
+    }
 
     const dataUrl =
       mimeType === 'image/png'

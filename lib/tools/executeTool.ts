@@ -493,7 +493,7 @@ export async function executeTool(
     const source = await PDFDocument.load(buf);
     const sizes = source.getPages().map((page) => page.getSize());
     const res = await engine.processPdfInRam(primary, 1, 0.82, (p) => onProgress(`${p.percentage}%`), {
-      dpi: 72,
+      dpi: 150,
       grayscale: true,
     });
     const images = await Promise.all(

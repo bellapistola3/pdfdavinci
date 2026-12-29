@@ -88,7 +88,7 @@ export async function addTextWatermark(
   const doc = await loadPdf(buffer);
   const font = await embedFont(doc, options.fontBytes);
   const fontSize = options.fontSize || 48;
-  const opacity = Math.min(0.4, Math.max(0.08, options.opacity ?? 0.16));
+  const opacity = Math.min(0.4, Math.max(0.08, options.opacity ?? 0.3));
 
   for (const page of doc.getPages()) {
     const width = font.widthOfTextAtSize(text, fontSize);
