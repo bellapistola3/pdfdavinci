@@ -1,4 +1,5 @@
 import type { SupportedLang } from '@/lib/tools/registry';
+import { NEW_TOOL_ARTICLES } from './newToolArticles';
 export interface ToolArticle {
   intro: string[];
   steps: { name: string; text: string }[];
@@ -3640,7 +3641,7 @@ const ARTICLES: Record<string, Record<SupportedLang, ToolArticle>> = {
 
 };
 export function getArticle(lang: SupportedLang, id: string): ToolArticle {
-  const pack = ARTICLES[id];
+  const pack = ARTICLES[id] || NEW_TOOL_ARTICLES[id];
   if (!pack) throw new Error('Missing article for ' + id);
   return pack[lang];
 }

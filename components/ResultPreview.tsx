@@ -7,7 +7,7 @@ import { withBase } from '@/lib/basePath';
 import { getDictionary } from '@/lib/i18n';
 import type { SupportedLang } from '@/lib/tools/registry';
 
-type PreviewKind = 'pdf' | 'image' | 'text' | 'docx' | 'zip' | 'unknown';
+type PreviewKind = 'pdf' | 'image' | 'text' | 'docx' | 'zip' | 'xlsx' | 'unknown';
 
 interface ResultPreviewProps {
   lang: SupportedLang;
@@ -41,6 +41,7 @@ function detectKind(fileName: string, blob: Blob): PreviewKind {
   if (name.endsWith('.txt') || type.startsWith('text/plain')) return 'text';
   if (name.endsWith('.docx') || type.includes('wordprocessingml')) return 'docx';
   if (name.endsWith('.zip') || type.includes('zip')) return 'zip';
+  if (name.endsWith('.xlsx') || type.includes('spreadsheetml')) return 'xlsx';
   return 'unknown';
 }
 
@@ -204,6 +205,7 @@ export default function ResultPreview({ lang, blob, fileName, text }: ResultPrev
   const [imageSize, setImageSize] = useState<{ w: number; h: number } | null>(null);
   const [plainText, setPlainText] = useState(text || '');
   const [docxParagraphs, setDocxParagraphs] = useState<string[]>([]);
+  const [sheetRows, setSheetRows] = useState<string[][]>([]);
   const [zipImages, setZipImages] = useState<ZipImageItem[]>([]);
   const [zipImageUrls, setZipImageUrls] = useState<string[]>([]);
   const [zipPdfs, setZipPdfs] = useState<ZipPdfItem[]>([]);
@@ -219,6 +221,7 @@ export default function ResultPreview({ lang, blob, fileName, text }: ResultPrev
     setImageUrl(null);
     setImageSize(null);
     setDocxParagraphs([]);
+    setSheetRows([]);
     setZipImages([]);
     setZipPdfs([]);
     setActiveImage(0);
@@ -258,6 +261,17 @@ export default function ResultPreview({ lang, blob, fileName, text }: ResultPrev
           const xml = await zip.file('word/document.xml')?.async('string');
           if (!cancelled) {
             setDocxParagraphs(xml ? paragraphsFromDocxXml(xml) : []);
+            setStatus('ready');
+          }
+          return;
+        }
+        if (kind === 'xlsx') {
+          const XLSX = await import('xlsx');
+          const workbook = XLSX.read(await blob.arrayBuffer(), { type: 'array' });
+          const sheet = workbook.Sheets[workbook.SheetNames[0]];
+          const rows = sheet ? (XLSX.utils.sheet_to_json(sheet, { header: 1, raw: false }) as string[][]) : [];
+          if (!cancelled) {
+            setSheetRows(rows.slice(0, 40).map((row) => row.map((cell) => String(cell ?? ''))));
             setStatus('ready');
           }
           return;
@@ -393,6 +407,26 @@ export default function ResultPreview({ lang, blob, fileName, text }: ResultPrev
                 {paragraph}
               </p>
             ))
+          )}
+        </div>
+      )}
+
+      {status === 'ready' && kind === 'xlsx' && (
+        <div data-testid="result-preview-xlsx" className="mt-3 max-h-80 overflow-auto rounded-xl border border-slate-200 bg-slate-50">
+          {sheetRows.length === 0 ? (
+            <p className="p-4 text-sm text-slate-600">{ui.previewEmpty}</p>
+          ) : (
+            <table className="min-w-full text-left text-xs text-slate-800">
+              <tbody>
+                {sheetRows.map((row, rowIndex) => (
+                  <tr key={rowIndex} className="border-b border-slate-200">
+                    {row.map((cell, cellIndex) => (
+                      <td key={cellIndex} className="px-2 py-1 align-top">{cell}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           )}
         </div>
       )}

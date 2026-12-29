@@ -55,6 +55,10 @@ const ICONS: Record<string, LucideIcon> = {
   'grayscale-pdf': Contrast,
   'unlock-pdf': LockKeyhole,
   'ocr-pdf': FileText,
+  'excel-to-pdf': FileType2,
+  'pdf-to-excel': FileText,
+  'powerpoint-to-pdf': FileType2,
+  'html-to-pdf': FileText,
 };
 
 const CATEGORY_BADGE: Record<ToolCategory, string> = {

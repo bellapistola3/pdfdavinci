@@ -9,6 +9,10 @@ const EXPECTED = [
   'word-to-pdf',
   'jpg-to-pdf',
   'ocr-pdf',
+  'excel-to-pdf',
+  'pdf-to-excel',
+  'powerpoint-to-pdf',
+  'html-to-pdf',
   'pdf-to-jpg',
   'sign-pdf',
   'unlock-pdf',
@@ -29,7 +33,7 @@ const EXPECTED = [
 describe('tool registry order', () => {
   it('lists the most-used tools first without renaming ids or slugs', () => {
     expect(getReadyTools().map((tool) => tool.id)).toEqual(EXPECTED);
-    expect(TOOL_REGISTRY).toHaveLength(22);
+    expect(TOOL_REGISTRY).toHaveLength(26);
     expect(TOOL_REGISTRY.find((tool) => tool.id === 'compress-pdf')?.slugs).toEqual({
       en: 'compress-pdf',
       bg: 'kompresirane-na-pdf',

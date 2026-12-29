@@ -16,7 +16,7 @@
     "closeMenu": "Close menu"
   },
   "home": {
-    "metaTitle": "Free Online PDF Tools – 22 Private Browser Tools | PDFDaVinci",
+    "metaTitle": "Free Online PDF Tools – 26 Private Browser Tools | PDFDaVinci",
     "metaDescription": "Merge, split, compress, rotate and convert PDFs free in your browser. No account and no upload: files stay on your device while you work.",
     "h1": "All PDF tools. Free. Your files never leave your device.",
     "subtitle": "Pick a tool, choose a file, and download the result. Nothing is sent to our servers.",
@@ -66,7 +66,10 @@
     "invalidType": "This file is not the type this tool can open.",
     "moveUp": "Move up",
     "moveDown": "Move down",
-    "remove": "Remove"
+    "remove": "Remove",
+    "selectExcelButton": "Select Excel or CSV",
+    "selectPptxButton": "Select PPTX",
+    "selectHtmlButton": "Select HTML"
   },
   "ui": {
     "failed": "Something went wrong. Try a smaller file or a different browser.",
@@ -133,7 +136,20 @@
     "ocrLangEn": "English",
     "ocrNote": "OCR reads scans and photos. The engine and language data load only after you start. Files stay in this browser.",
     "ocrCancel": "Cancel OCR",
-    "ocrDownloadDocx": "Download .docx"
+    "ocrDownloadDocx": "Download .docx",
+    "excelSheet": "Sheet",
+    "excelAllSheets": "All sheets",
+    "excelOrientation": "Page orientation",
+    "excelPortrait": "A4 portrait",
+    "excelLandscape": "A4 landscape",
+    "excelNote": "Each sheet becomes a paginated table. Charts, macros and the original Excel layout are not kept. Formulas show the last stored value.",
+    "excelMergeSheets": "Put every page on one sheet",
+    "pdfExcelNote": "Works best on a digital PDF with a clear table. A scan has no text positions. Run OCR first if the page is a picture.",
+    "pptxNote": "Text boxes, pictures, simple shapes and a solid background are drawn. Animations, transitions, SmartArt, charts and older .ppt files are not kept.",
+    "htmlPaste": "Or paste HTML",
+    "htmlPasteHint": "Paste the HTML here. A web address cannot be fetched from this page.",
+    "htmlMargin": "Margin (mm)",
+    "htmlNote": "The HTML is drawn in a sandboxed frame. There is no URL field, because the browser blocks fetching another site. External images load only if that site allows it."
   },
   "tools": {
     "merge-pdf": {
@@ -311,6 +327,38 @@
       "metaDescription": "Unlock a PDF free in your browser with the password you already know, or clear owner limits when it opens freely. No guessing. No upload.",
       "h1": "Unlock a PDF",
       "cta": "Unlock PDF"
+    },
+    "excel-to-pdf": {
+      "name": "Excel to PDF",
+      "shortDesc": "Turn a spreadsheet into a paginated table PDF.",
+      "metaTitle": "Excel to PDF Converter – Free, No Sign Up | PDFDaVinci",
+      "metaDescription": "Convert Excel to PDF free in your browser. XLSX, XLS or CSV becomes a paginated A4 table with Cyrillic text. No upload and no sign up.",
+      "h1": "Excel to PDF converter",
+      "cta": "Create PDF"
+    },
+    "pdf-to-excel": {
+      "name": "PDF to Excel",
+      "shortDesc": "Rebuild a spreadsheet from text in a digital PDF.",
+      "metaTitle": "PDF to Excel Converter – Free, No Upload | PDFDaVinci",
+      "metaDescription": "Convert a digital PDF table to Excel free in your browser. Text positions rebuild rows and columns into XLSX. Scans need OCR first. No upload.",
+      "h1": "PDF to Excel converter",
+      "cta": "Create Excel"
+    },
+    "powerpoint-to-pdf": {
+      "name": "PowerPoint to PDF",
+      "shortDesc": "Turn a .pptx into PDF pages in this browser.",
+      "metaTitle": "PowerPoint to PDF – Free Browser Converter | PDFDaVinci",
+      "metaDescription": "Convert PowerPoint to PDF free in your browser from a .pptx file. Text, pictures and simple shapes are drawn. Animations are not kept. No upload.",
+      "h1": "PowerPoint to PDF converter",
+      "cta": "Create PDF"
+    },
+    "html-to-pdf": {
+      "name": "HTML to PDF",
+      "shortDesc": "Turn an HTML file or pasted markup into PDF.",
+      "metaTitle": "HTML to PDF Converter – Free, No Sign Up | PDFDaVinci",
+      "metaDescription": "Convert HTML to PDF free in your browser from a file or pasted markup. A4 pages with selectable text. No URL fetch and no upload.",
+      "h1": "HTML to PDF converter",
+      "cta": "Create PDF"
     }
   },
   "categories": {

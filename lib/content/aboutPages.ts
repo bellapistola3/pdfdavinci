@@ -40,13 +40,13 @@ const ABOUT: Record<SupportedLang, AboutPageContent> = {
     who: [
       'DimoFF Solution is a small, independent team of software engineers. We were tired of bloated PDF sites that ask for an account, stamp a watermark on the file, stop you after two documents a day, or upload a contract to a remote server just to turn a page. Those limits get in the way of real work. We wanted a quieter toolkit: open a file, finish the job, download the result, and keep the original on the device in front of you.',
       'So we built the set we needed ourselves: compress, merge, split, convert, sign, unlock, and the other everyday PDF jobs. When the tools were useful enough for our own week, we published PDFDaVinci and kept it free.',
-      'We are engineers who still use these pages. The product stays practical: 22 tools, English and Bulgarian, phone, tablet, and desktop, and no account wall.',
+      'We are engineers who still use these pages. The product stays practical: 26 tools, English and Bulgarian, phone, tablet, and desktop, and no account wall.',
     ],
     privacyTitle: 'Why everything runs in your browser',
     privacy: [
       'Privacy here is a design choice. When you pick a file, PDFDaVinci reads it in the browser tab. WebAssembly and modern browser APIs process the document in local memory. The bytes stay on your computer, phone, or tablet. This site does not offer a server-side conversion API, and the tools do not keep a copy of your file after you close the tab.',
       'You can check that yourself. Open the Network tab, run a tool on a file you can spare, and watch the request list. You should see this site’s scripts and fonts. You should not see your PDF uploaded as the body of a request. The step-by-step check lives on the verification page.',
-      'This architecture has honest limits. A very large file can exhaust the memory of the tab. A scan without a text layer will not become editable Word or plain text, because OCR is not offered.',
+      'This architecture has honest limits. A very large file can exhaust the memory of the tab. PDF to Word and PDF to text read a text layer that is already in the file. A scan without that layer needs the OCR tool.',
     ],
     verifyHref: '/en/verify/',
     verifyLabel: 'Check it yourself in the Network tab',
@@ -62,7 +62,7 @@ const ABOUT: Record<SupportedLang, AboutPageContent> = {
       },
       {
         title: 'Built for real work',
-        body: '22 practical tools that work cleanly on a phone, a tablet, and a desktop, in English and Bulgarian.',
+        body: '26 practical tools that work cleanly on a phone, a tablet, and a desktop, in English and Bulgarian.',
       },
       {
         title: 'Honest and transparent',
@@ -71,11 +71,11 @@ const ABOUT: Record<SupportedLang, AboutPageContent> = {
     ],
     offersTitle: 'What PDFDaVinci offers today',
     offers: [
-      'Today PDFDaVinci offers 22 practical tools in English and Bulgarian. Organizing tools merge, split, reorder, extract, delete, and rotate pages. Conversion tools move between PDF, Word, JPG, PNG, and plain text. Compression reduces size when the file allows it. Signing and securing tools add a visual signature, unlock a file whose password you already know, flatten annotations, and remove stored metadata.',
+      'Today PDFDaVinci offers 26 practical tools in English and Bulgarian. Organizing tools merge, split, reorder, extract, delete, and rotate pages. Conversion tools move between PDF, Word, Excel, PowerPoint, HTML, JPG, PNG, and plain text, and OCR reads a scan. Compression reduces size when the file allows it. Signing and securing tools add a visual signature, unlock a file whose password you already know, flatten annotations, and remove stored metadata.',
       'Each tool has its own page, a short explanation of what it can and cannot do, and a result you can inspect before you download. Start from the tools hub, or read a guide if you want the longer explanation of a workflow.',
     ],
     toolsHref: '/en/tools/',
-    toolsLabel: 'Browse all 22 tools',
+    toolsLabel: 'Browse all 26 tools',
     guidesHref: '/en/guides/',
     guidesLabel: 'Read the guides',
     contactTitle: 'Get in touch',
@@ -96,13 +96,13 @@ const ABOUT: Record<SupportedLang, AboutPageContent> = {
     who: [
       'DimoFF Solution е малък независим екип от софтуерни инженери. Омръзнаха ни сайтовете за PDF, които искат регистрация, слагат воден знак, спират те след два файла на ден или качват договор на чужд сървър само за да завъртиш една страница. Тези ограничения пречат на истинската работа. Искахме по-тих набор: отваряш файла, свършваш задачата, изтегляш резултата и оригиналът остава на устройството пред теб.',
       'Затова събрахме инструментите, които ни трябваха. Компресирай сканиран файл, преди да го пратиш по имейл. Обедини няколко подписани страници. Раздели дълъг доклад. Превърни PDF в Word или Word в PDF. Направи PDF от снимки и снимки от страниците на PDF. Подпиши, отключи, завърти, изрежи, номерирай и изчисти метаданните. Когато инструментите вече вършеха работа през нашата седмица, пуснахме PDFDaVinci и го оставихме безплатен.',
-      'Не сме голяма фирма за конвертиране. Ние сме инженери, които още ползват тези страници. Затова продуктът остава практичен: 22 инструмента, на български и английски, на телефон, таблет и компютър, без стена за профил.',
+      'Не сме голяма фирма за конвертиране. Ние сме инженери, които още ползват тези страници. Затова продуктът остава практичен: 26 инструмента, на български и английски, на телефон, таблет и компютър, без стена за профил.',
     ],
     privacyTitle: 'Защо всичко работи в браузъра',
     privacy: [
       'Поверителността тук е решение в архитектурата. Когато избереш файл, PDFDaVinci го чете в раздела на браузъра. WebAssembly и съвременните API на браузъра обработват документа в локалната памет. Байтовете остават на компютъра, телефона или таблета. Сайтът няма сървърна услуга за конвертиране, а инструментите не пазят копие на файла, след като затвориш раздела.',
       'Можеш да го провериш сам. Отвори раздела Network, пусни инструмент върху файл, който можеш да ползваш за проба, и гледай списъка със заявки. Трябва да видиш скриптовете и шрифтовете на този сайт. Не трябва да видиш твоя PDF качен като тяло на заявка. Стъпките са на страницата за проверка.',
-      'Тази архитектура има честни граници. Много голям файл може да изчерпи паметта на раздела. Скан без текстов слой няма да стане редактируем Word или обикновен текст, защото OCR не се предлага. Предпочитаме да го кажем ясно, вместо да крием качване зад лента за напредък.',
+      'Тази архитектура има честни граници. Много голям файл може да изчерпи паметта на раздела. PDF в Word и PDF в текст четат текстов слой, който вече е във файла. Скан без такъв слой иска инструмента OCR. Предпочитаме да го кажем ясно, вместо да крием качване зад лента за напредък.',
     ],
     verifyHref: '/bg/proverka/',
     verifyLabel: 'Провери сам в раздела Network',
@@ -118,7 +118,7 @@ const ABOUT: Record<SupportedLang, AboutPageContent> = {
       },
       {
         title: 'Направени за реална работа',
-        body: '22 практични инструмента, които работят чисто на телефон, таблет и компютър, на български и английски.',
+        body: '26 практични инструмента, които работят чисто на телефон, таблет и компютър, на български и английски.',
       },
       {
         title: 'Честно и прозрачно',
@@ -127,11 +127,11 @@ const ABOUT: Record<SupportedLang, AboutPageContent> = {
     ],
     offersTitle: 'Какво предлага PDFDaVinci днес',
     offers: [
-      'Днес PDFDaVinci предлага 22 практични инструмента на български и английски. Инструментите за подреждане обединяват, разделят, пренареждат, извличат, изтриват и завъртат страници. Конвертирането мести между PDF, Word, JPG, PNG и обикновен текст. Компресията намалява размера, когато файлът го позволява. Подписът и защитата слагат визуален подпис, отключват файл, чиято парола вече знаеш, махат анотации и чистят записаните метаданни.',
+      'Днес PDFDaVinci предлага 26 практични инструмента на български и английски. Инструментите за подреждане обединяват, разделят, пренареждат, извличат, изтриват и завъртат страници. Конвертирането мести между PDF, Word, Excel, PowerPoint, HTML, JPG, PNG и обикновен текст, а OCR чете скан. Компресията намалява размера, когато файлът го позволява. Подписът и защитата слагат визуален подпис, отключват файл, чиято парола вече знаеш, махат анотации и чистят записаните метаданни.',
       'Всеки инструмент има своя страница, кратко обяснение какво може и какво не може, и резултат, който можеш да прегледаш преди да го изтеглиш. Започни от всички инструменти или прочети ръководство, ако искаш по-дългото обяснение на дадена задача.',
     ],
     toolsHref: '/bg/instrumenti/',
-    toolsLabel: 'Виж всичките 22 инструмента',
+    toolsLabel: 'Виж всичките 26 инструмента',
     guidesHref: '/bg/ruchovodstva/',
     guidesLabel: 'Прочети ръководствата',
     contactTitle: 'Връзка с нас',

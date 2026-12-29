@@ -92,6 +92,9 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
   const isImageInput = tool.input === 'images';
   const isDocxInput = tool.input === 'docx';
   const isOcrInput = tool.input === 'pdf_or_image';
+  const isExcelInput = tool.input === 'excel';
+  const isPptxInput = tool.input === 'pptx';
+  const isHtmlInput = tool.input === 'html';
   const abortRef = React.useRef<AbortController | null>(null);
 
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
@@ -130,7 +133,13 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
     signText: '',
     cropMarginMm: 10,
     ocrLang: 'bul+eng',
+    excelSheet: 'all',
+    excelOrientation: 'portrait',
+    excelMergeSheets: false,
+    htmlPaste: '',
+    htmlMarginMm: 15,
   });
+  const [excelSheets, setExcelSheets] = useState<string[]>([]);
 
   useEffect(() => {
     if (selectedFiles.length !== 1 || tool.input !== 'pdf') return;
@@ -180,6 +189,24 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
             setErrorMsg(`"${file.name}": ${dict.dropzone.invalidType}`);
             return;
           }
+        } else if (isExcelInput) {
+          const lower = file.name.toLowerCase();
+          const ok = lower.endsWith('.xlsx') || lower.endsWith('.xls') || lower.endsWith('.csv');
+          if (!ok) {
+            setErrorMsg(`"${file.name}": ${dict.dropzone.invalidType}`);
+            return;
+          }
+        } else if (isPptxInput) {
+          if (kind !== 'zip' || !file.name.toLowerCase().endsWith('.pptx')) {
+            setErrorMsg(`"${file.name}": ${dict.dropzone.invalidType}`);
+            return;
+          }
+        } else if (isHtmlInput) {
+          const lower = file.name.toLowerCase();
+          if (!lower.endsWith('.html') && !lower.endsWith('.htm')) {
+            setErrorMsg(`"${file.name}": ${dict.dropzone.invalidType}`);
+            return;
+          }
         } else if (kind !== 'pdf') {
           setErrorMsg(`"${file.name}": ${dict.dropzone.invalidType}`);
           return;
@@ -192,8 +219,18 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
       }
       track('file_selected', { tool: tool.id, count: valid.length });
       setSelectedFiles((prev) => (isMultiFile ? [...prev, ...valid] : [valid[0]]));
+      if (isExcelInput && valid[0]) {
+        const { listExcelSheetNames } = await import('@/lib/engines/excelToPdf');
+        try {
+          const names = listExcelSheetNames(await valid[0].arrayBuffer());
+          setExcelSheets(names);
+          setOptions((prev) => ({ ...prev, excelSheet: 'all' }));
+        } catch {
+          setExcelSheets([]);
+        }
+      }
     },
-    [dict.dropzone.invalidType, isDocxInput, isImageInput, isMultiFile, isOcrInput, tool.id, ui.tooLarge]
+    [dict.dropzone.invalidType, isDocxInput, isExcelInput, isHtmlInput, isImageInput, isMultiFile, isOcrInput, isPptxInput, tool.id, ui.tooLarge]
   );
 
   useEffect(() => {
@@ -244,7 +281,7 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
         tool.id,
         selectedFiles,
         lang,
-        { ...options, pageOrder, deletePages },
+        { ...options, pageOrder, deletePages, htmlPaste: options.htmlPaste },
         setStatusText,
         controller.signal
       );
@@ -288,11 +325,18 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
       ? dict.dropzone.selectImagesButton
       : isDocxInput
         ? dict.dropzone.selectDocxButton
-        : isMultiFile
-          ? dict.dropzone.selectMultipleButton
-          : dict.dropzone.selectButton;
+        : isExcelInput
+          ? dict.dropzone.selectExcelButton
+          : isPptxInput
+            ? dict.dropzone.selectPptxButton
+            : isHtmlInput
+              ? dict.dropzone.selectHtmlButton
+              : isMultiFile
+                ? dict.dropzone.selectMultipleButton
+                : dict.dropzone.selectButton;
 
-  const step = resultBlob ? 3 : selectedFiles.length > 0 ? 2 : 1;
+  const htmlReady = isHtmlInput && Boolean(options.htmlPaste.trim());
+  const step = resultBlob ? 3 : selectedFiles.length > 0 || htmlReady ? 2 : 1;
   const steps = [
     { n: 1, label: dict.home.step1Title },
     { n: 2, label: dict.ui.howTo },
@@ -339,12 +383,12 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
             data-testid="tool-file-input"
             type="file"
             multiple={isMultiFile}
-            accept={isOcrInput ? 'application/pdf,.pdf,image/jpeg,image/png,.jpg,.jpeg,.png' : isImageInput ? 'image/jpeg,image/png,.jpg,.jpeg,.png' : isDocxInput ? '.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document' : 'application/pdf,.pdf'}
+            accept={isOcrInput ? 'application/pdf,.pdf,image/jpeg,image/png,.jpg,.jpeg,.png' : isImageInput ? 'image/jpeg,image/png,.jpg,.jpeg,.png' : isDocxInput ? '.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document' : isExcelInput ? '.xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv' : isPptxInput ? '.pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation' : isHtmlInput ? '.html,.htm,text/html' : 'application/pdf,.pdf'}
             onChange={(event) => handleFilesAdded(event.target.files)}
             className="sr-only"
           />
 
-          {selectedFiles.length === 0 ? (
+          {selectedFiles.length === 0 && !htmlReady ? (
             <div className={`dropzone-panel ${isDragging ? 'is-active' : ''}`}>
               <button
                 type="button"
@@ -356,6 +400,18 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
                 <span>{selectLabel}</span>
               </button>
               <p className="mt-3 text-sm font-medium text-slate-600">{dict.dropzone.dragHint}</p>
+              {isHtmlInput && (
+                <label className="ui-label mt-4 w-full max-w-xl text-left">
+                  {ui.htmlPaste}
+                  <textarea
+                    data-testid="html-paste"
+                    value={options.htmlPaste}
+                    onChange={(event) => setOptions({ ...options, htmlPaste: event.target.value })}
+                    className="ui-field min-h-32"
+                    placeholder={ui.htmlPasteHint}
+                  />
+                </label>
+              )}
             </div>
           ) : (
             <div className="space-y-4">
@@ -608,6 +664,85 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
               {tool.id === 'remove-metadata' && <p className="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700">{ui.metadataNote}</p>}
               {tool.id === 'pdf-to-word' && <p className="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700">{ui.wordNote}</p>}
 
+              {tool.id === 'excel-to-pdf' && (
+                <OptionCard>
+                  <label className="ui-label">
+                    {ui.excelSheet}
+                    <select
+                      data-testid="excel-sheet"
+                      className="ui-field"
+                      value={options.excelSheet}
+                      onChange={(event) => setOptions({ ...options, excelSheet: event.target.value })}
+                    >
+                      <option value="all">{ui.excelAllSheets}</option>
+                      {excelSheets.map((name) => (
+                        <option key={name} value={name}>{name}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <ChoiceField
+                    testId="excel-orientation"
+                    label={ui.excelOrientation}
+                    value={options.excelOrientation}
+                    onChange={(excelOrientation) => setOptions({ ...options, excelOrientation })}
+                    options={[
+                      { value: 'portrait', label: ui.excelPortrait },
+                      { value: 'landscape', label: ui.excelLandscape },
+                    ]}
+                  />
+                  <p className="text-xs font-medium text-slate-600">{ui.excelNote}</p>
+                </OptionCard>
+              )}
+
+              {tool.id === 'pdf-to-excel' && (
+                <OptionCard>
+                  <label className="flex items-start gap-3 text-sm text-slate-800">
+                    <input
+                      data-testid="excel-merge"
+                      type="checkbox"
+                      className="ui-check"
+                      checked={options.excelMergeSheets}
+                      onChange={(event) => setOptions({ ...options, excelMergeSheets: event.target.checked })}
+                    />
+                    <span>{ui.excelMergeSheets}</span>
+                  </label>
+                  <p className="text-xs font-medium text-slate-600">{ui.pdfExcelNote}</p>
+                </OptionCard>
+              )}
+
+              {tool.id === 'powerpoint-to-pdf' && (
+                <p className="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700">{ui.pptxNote}</p>
+              )}
+
+              {tool.id === 'html-to-pdf' && (
+                <OptionCard>
+                  {selectedFiles.length === 0 && (
+                    <label className="ui-label">
+                      {ui.htmlPaste}
+                      <textarea
+                        data-testid="html-paste"
+                        value={options.htmlPaste}
+                        onChange={(event) => setOptions({ ...options, htmlPaste: event.target.value })}
+                        className="ui-field min-h-32"
+                      />
+                    </label>
+                  )}
+                  <label className="ui-label">
+                    {ui.htmlMargin}
+                    <input
+                      data-testid="html-margin"
+                      type="number"
+                      min={8}
+                      max={30}
+                      value={options.htmlMarginMm}
+                      onChange={(event) => setOptions({ ...options, htmlMarginMm: Number(event.target.value) })}
+                      className="ui-field"
+                    />
+                  </label>
+                  <p className="text-xs font-medium text-slate-600">{ui.htmlNote}</p>
+                </OptionCard>
+              )}
+
               {tool.id === 'ocr-pdf' && (
                 <OptionCard>
                   <ChoiceField
@@ -644,6 +779,8 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
                   onClick={() => {
                     abortRef.current?.abort();
                     setSelectedFiles([]);
+                    setExcelSheets([]);
+                    setOptions((prev) => ({ ...prev, htmlPaste: '', excelSheet: 'all' }));
                     setResultBlob(null);
                     setResultSummary(null);
                     setExtractedText('');

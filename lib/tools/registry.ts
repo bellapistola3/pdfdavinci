@@ -18,7 +18,7 @@ export interface ToolRegistryEntry {
   legacyRedirects: string[];
   relatedIds: string[];
   accentHex: string;
-  input: 'pdf' | 'images' | 'docx' | 'pdf_or_image';
+  input: 'pdf' | 'images' | 'docx' | 'pdf_or_image' | 'excel' | 'pptx' | 'html';
   multiple: boolean;
   synonyms: Record<SupportedLang, string[]>;
 }
@@ -107,6 +107,54 @@ export const TOOL_REGISTRY: ToolRegistryEntry[] = [
     input: 'pdf_or_image',
     multiple: true,
     synonyms: { en: ['ocr', 'recognize text', 'scanned pdf'], bg: ['разпознаване на текст', 'сканиран pdf', 'ocr'] },
+  },
+  {
+    id: 'excel-to-pdf',
+    category: 'convert_to_pdf',
+    status: 'ready',
+    slugs: { en: 'excel-to-pdf', bg: 'excel-v-pdf' },
+    legacyRedirects: [],
+    relatedIds: ['pdf-to-excel', 'word-to-pdf', 'html-to-pdf', 'compress-pdf'],
+    accentHex: '#047857',
+    input: 'excel',
+    multiple: false,
+    synonyms: { en: ['xlsx to pdf', 'spreadsheet to pdf', 'csv to pdf'], bg: ['xlsx в pdf', 'таблица в pdf'] },
+  },
+  {
+    id: 'pdf-to-excel',
+    category: 'convert_from_pdf',
+    status: 'ready',
+    slugs: { en: 'pdf-to-excel', bg: 'pdf-v-excel' },
+    legacyRedirects: [],
+    relatedIds: ['excel-to-pdf', 'pdf-to-word', 'ocr-pdf', 'pdf-to-text'],
+    accentHex: '#0F766E',
+    input: 'pdf',
+    multiple: false,
+    synonyms: { en: ['pdf to xlsx', 'pdf table to excel'], bg: ['pdf в xlsx', 'таблица от pdf'] },
+  },
+  {
+    id: 'powerpoint-to-pdf',
+    category: 'convert_to_pdf',
+    status: 'ready',
+    slugs: { en: 'powerpoint-to-pdf', bg: 'powerpoint-v-pdf' },
+    legacyRedirects: [],
+    relatedIds: ['word-to-pdf', 'html-to-pdf', 'jpg-to-pdf', 'compress-pdf'],
+    accentHex: '#C2410C',
+    input: 'pptx',
+    multiple: false,
+    synonyms: { en: ['pptx to pdf', 'slides to pdf'], bg: ['pptx в pdf', 'слайдове в pdf'] },
+  },
+  {
+    id: 'html-to-pdf',
+    category: 'convert_to_pdf',
+    status: 'ready',
+    slugs: { en: 'html-to-pdf', bg: 'html-v-pdf' },
+    legacyRedirects: [],
+    relatedIds: ['word-to-pdf', 'excel-to-pdf', 'powerpoint-to-pdf', 'compress-pdf'],
+    accentHex: '#1D4ED8',
+    input: 'html',
+    multiple: false,
+    synonyms: { en: ['html file to pdf', 'webpage to pdf'], bg: ['html в pdf', 'страница в pdf'] },
   },
   {
     id: 'pdf-to-jpg',

@@ -96,8 +96,8 @@ async function main() {
     { path: bg, lang: 'bg', pair: en, home: bg === '/bg/' },
   ]);
 
-  if (pages.length !== 76) fail(`expected 76 pages, found ${pages.length}`);
-  else pass('76 localized pages listed');
+  if (pages.length !== 84) fail(`expected 84 pages, found ${pages.length}`);
+  else pass('84 localized pages listed');
 
   const titles = [];
   const descriptions = [];
@@ -153,9 +153,9 @@ async function main() {
   }
 
   if (new Set(titles).size !== titles.length) fail('titles are not unique');
-  else pass('76 unique titles in 45–65 chars');
+  else pass('84 unique titles in 45–65 chars');
   if (new Set(descriptions).size !== descriptions.length) fail('descriptions are not unique');
-  else pass('76 unique descriptions in 120–165 chars');
+  else pass('84 unique descriptions in 120–165 chars');
 
   const apple = path.join(OUT, 'apple-touch-icon.png');
   if (!fs.existsSync(apple)) fail('out/apple-touch-icon.png missing');
@@ -190,8 +190,8 @@ async function main() {
       }
     }
   }
-  if (urlCount !== 76) fail(`sitemap URL count ${urlCount}`);
-  else pass(`sitemaps use ${today} and list 76 URLs`);
+  if (urlCount !== 84) fail(`sitemap URL count ${urlCount}`);
+  else pass(`sitemaps use ${today} and list 84 URLs`);
 
   const forbidden = ['miladinov', 'миладинов', 'burgas', 'бургас', 'hristo', 'христо', 'dimov', 'димов'];
   let leaks = 0;

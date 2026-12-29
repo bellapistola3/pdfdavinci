@@ -31,6 +31,10 @@ const EN_GUIDES: Record<string, string[]> = {
   'grayscale-pdf': ['which-dpi', 'is-it-safe'],
   'unlock-pdf': ['is-it-safe', 'pdf-to-word', 'pdf-to-text'],
   'ocr-pdf': ['is-it-safe', 'pdf-to-word', 'pdf-to-text'],
+  'excel-to-pdf': ['is-it-safe', 'word-to-pdf-on-your-computer'],
+  'pdf-to-excel': ['is-it-safe', 'pdf-to-text', 'pdf-to-word'],
+  'powerpoint-to-pdf': ['is-it-safe', 'word-to-pdf-on-your-computer'],
+  'html-to-pdf': ['is-it-safe', 'word-to-pdf-on-your-computer'],
 };
 
 export function relatedGuideSlugs(lang: SupportedLang, toolId: string): string[] {

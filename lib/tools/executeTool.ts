@@ -25,6 +25,11 @@ export interface ToolOptions {
   signText: string;
   cropMarginMm: number;
   ocrLang: 'bul+eng' | 'bul' | 'eng';
+  excelSheet: string;
+  excelOrientation: 'portrait' | 'landscape';
+  excelMergeSheets: boolean;
+  htmlPaste: string;
+  htmlMarginMm: number;
 }
 
 export interface ToolRunResult {
@@ -113,6 +118,9 @@ export async function executeTool(
   onProgress: (text: string) => void,
   signal?: AbortSignal
 ): Promise<ToolRunResult> {
+  if (toolId === 'html-to-pdf' && files.length === 0 && options.htmlPaste?.trim()) {
+    files = [new File([options.htmlPaste], 'pasted.html', { type: 'text/html' })];
+  }
   if (files.length === 0) throw new Error(lang === 'bg' ? 'Първо избери файл.' : 'Select a file first.');
 
   if (toolId === 'ocr-pdf') {
@@ -143,6 +151,56 @@ export async function executeTool(
       extraBlob,
       extraFileName: `${base}-ocr.docx`,
     };
+  }
+
+  if (toolId === 'excel-to-pdf') {
+    onProgress(lang === 'bg' ? 'Четене на таблицата…' : 'Reading the workbook…');
+    const { excelBufferToPdf } = await import('@/lib/engines/excelToPdf');
+    const bytes = await excelBufferToPdf(await files[0].arrayBuffer(), {
+      fontBytes: await fontBytes(),
+      sheetName: options.excelSheet || 'all',
+      orientation: options.excelOrientation || 'portrait',
+    });
+    const base = files[0].name.replace(/\.[^.]+$/, '') || 'workbook';
+    return pdfBlob(bytes, `${base}.pdf`, lang === 'bg' ? 'таблицата е на страниците' : 'the sheet is on the pages');
+  }
+
+  if (toolId === 'pdf-to-excel') {
+    const ready = await preparePdf(files[0], options.password, lang);
+    onProgress(lang === 'bg' ? 'Четене на текста…' : 'Reading the text…');
+    const { pdfBufferToXlsx } = await import('@/lib/engines/pdfToExcel');
+    const bytes = await pdfBufferToXlsx(await ready.arrayBuffer(), { mergeSheets: Boolean(options.excelMergeSheets) });
+    const base = ready.name.replace(/\.[^.]+$/, '') || 'document';
+    const copy = new Uint8Array(bytes);
+    return {
+      blob: new Blob([copy], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }),
+      fileName: `${base}.xlsx`,
+      summary: lang === 'bg' ? 'клетки от текста в PDF' : 'cells rebuilt from the PDF text',
+    };
+  }
+
+  if (toolId === 'powerpoint-to-pdf') {
+    onProgress(lang === 'bg' ? 'Четене на слайдовете…' : 'Reading the slides…');
+    const { pptxBufferToPdf } = await import('@/lib/engines/powerpointToPdf');
+    const bytes = await pptxBufferToPdf(await files[0].arrayBuffer(), await fontBytes());
+    const base = files[0].name.replace(/\.[^.]+$/, '') || 'slides';
+    return pdfBlob(bytes, `${base}.pdf`, lang === 'bg' ? 'слайдовете са страници' : 'slides became pages');
+  }
+
+  if (toolId === 'html-to-pdf') {
+    onProgress(lang === 'bg' ? 'Рисуване на HTML…' : 'Drawing the HTML…');
+    const { htmlToPdf } = await import('@/lib/engines/htmlToPdf');
+    const raw = files[0] ? await files[0].text() : options.htmlPaste;
+    const result = await htmlToPdf(raw, await fontBytes(), options.htmlMarginMm || 15);
+    const base = (files[0]?.name || 'page').replace(/\.[^.]+$/, '') || 'page';
+    const note = result.skippedImages
+      ? lang === 'bg'
+        ? `${result.skippedImages} картинки не се заредиха`
+        : `${result.skippedImages} images could not load`
+      : lang === 'bg'
+        ? 'текстът може да се избира'
+        : 'the text can be selected';
+    return pdfBlob(result.bytes, `${base}.pdf`, note);
   }
 
   const needsPdf = toolId !== 'jpg-to-pdf' && toolId !== 'word-to-pdf';

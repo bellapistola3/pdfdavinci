@@ -163,7 +163,7 @@ const pages: Record<string, SitePage> = {
     alternate: { en: '/en/licenses/', bg: '/bg/licenzi/' },
     paragraphs: [
       'pdf.js (Apache-2.0) reads and draws PDFs. pdf-lib (MIT) copies, rotates and writes PDFs. @pdf-lib/fontkit (MIT) embeds a font for Cyrillic page numbers and watermarks.',
-      'docx (MIT) writes .docx files. JSZip (MIT, dual-licensed; we use the MIT terms) builds zip archives. Lucide (ISC) provides icons. Next.js and React (MIT) build the pages.',
+      'docx (MIT) writes .docx files. JSZip (MIT, dual-licensed; we use the MIT terms) builds zip archives. SheetJS Community Edition (Apache-2.0) reads and writes spreadsheets. Lucide (ISC) provides icons. Next.js and React (MIT) build the pages.',
       'Liberation Sans, shipped for standard font data and for embedding, is used under the SIL Open Font License. No AGPL or GPL-only library is included in the client bundle. MuPDF and Ghostscript builds were not added.',
     ],
   },
@@ -174,7 +174,7 @@ const pages: Record<string, SitePage> = {
     alternate: { en: '/en/licenses/', bg: '/bg/licenzi/' },
     paragraphs: [
       'pdf.js (Apache-2.0) чете и рисува PDF. pdf-lib (MIT) копира, върти и записва PDF. @pdf-lib/fontkit (MIT) вгражда шрифт за кирилица при номера и водни знаци.',
-      'docx (MIT) записва .docx. JSZip (MIT; пакетът е с двоен лиценз и ползваме MIT) прави zip архиви. Lucide (ISC) дава иконите. Next.js и React (MIT) изграждат страниците.',
+      'docx (MIT) записва .docx. JSZip (MIT; пакетът е с двоен лиценз и ползваме MIT) прави zip архиви. SheetJS Community Edition (Apache-2.0) чете и записва таблици. Lucide (ISC) дава иконите. Next.js и React (MIT) изграждат страниците.',
       'Liberation Sans, доставен за стандартни шрифтове и за вграждане, се ползва под SIL Open Font License. В клиентския пакет няма AGPL или само GPL библиотека. MuPDF и Ghostscript не са добавени.',
     ],
   },
@@ -189,7 +189,7 @@ const pages: Record<string, SitePage> = {
     ],
   },
   'bg/instrumenti': {
-    metaTitle: 'Безплатни онлайн PDF инструменти – 22 в браузъра | PDFDaVinci',
+    metaTitle: 'Безплатни онлайн PDF инструменти – 26 в браузъра | PDFDaVinci',
     metaDescription: 'Всеки PDF инструмент в PDFDaVinci, подреден по това какво прави. Работи в браузъра и има своя страница на български и английски.',
     h1: 'Всички инструменти',
     alternate: { en: '/en/tools/', bg: '/bg/instrumenti/' },
