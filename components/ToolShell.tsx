@@ -174,24 +174,28 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
       for (const file of incoming) {
         const header = await file.slice(0, 1024).arrayBuffer();
         const kind = detectFileMagicBytes(header);
-        if ((isExcelInput || isPptxInput || isHtmlInput || tool.id === 'pdf-to-excel') && file.size === 0) {
+        if ((isExcelInput || isPptxInput || isHtmlInput || tool.id === 'pdf-to-excel' || tool.input === 'pdf') && file.size === 0) {
           setErrorMsg(lang === 'bg' ? 'Файлът е празен.' : 'This file is empty.');
+          setSelectedFiles([]);
           return;
         }
         if (isImageInput) {
           if (kind !== 'jpeg' && kind !== 'png') {
             setErrorMsg(`"${file.name}": ${dict.dropzone.invalidType}`);
+            setSelectedFiles([]);
             return;
           }
         } else if (isOcrInput) {
           if (kind !== 'pdf' && kind !== 'jpeg' && kind !== 'png') {
             setErrorMsg(`"${file.name}": ${dict.dropzone.invalidType}`);
+            setSelectedFiles([]);
             return;
           }
         } else if (isDocxInput) {
           const docxName = file.name.toLowerCase().endsWith('.docx');
           if (kind !== 'zip' || !docxName) {
             setErrorMsg(`"${file.name}": ${dict.dropzone.invalidType}`);
+            setSelectedFiles([]);
             return;
           }
         } else if (isExcelInput) {
@@ -199,21 +203,25 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
           const ok = lower.endsWith('.xlsx') || lower.endsWith('.xls') || lower.endsWith('.csv');
           if (!ok) {
             setErrorMsg(`"${file.name}": ${dict.dropzone.invalidType}`);
+            setSelectedFiles([]);
             return;
           }
         } else if (isPptxInput) {
           if (kind !== 'zip' || !file.name.toLowerCase().endsWith('.pptx')) {
-            setErrorMsg(`"${file.name}": ${dict.dropzone.invalidType}`);
+            setErrorMsg(lang === 'bg' ? 'Файлът е повреден или не е истински PowerPoint файл.' : 'This file is damaged or is not a real PowerPoint file.');
+            setSelectedFiles([]);
             return;
           }
         } else if (isHtmlInput) {
           const lower = file.name.toLowerCase();
           if (!lower.endsWith('.html') && !lower.endsWith('.htm')) {
             setErrorMsg(`"${file.name}": ${dict.dropzone.invalidType}`);
+            setSelectedFiles([]);
             return;
           }
         } else if (kind !== 'pdf') {
-          setErrorMsg(`"${file.name}": ${dict.dropzone.invalidType}`);
+          setErrorMsg(lang === 'bg' ? 'Файлът е повреден или не е истински PDF файл.' : 'This file is damaged or is not a real PDF file.');
+          setSelectedFiles([]);
           return;
         }
         if (file.size > 200 * 1024 * 1024) {
@@ -782,7 +790,7 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
               )}
 
               <div className="tool-actions sticky bottom-0 z-20 -mx-4 flex items-center justify-center gap-3 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0">
-                <button type="button" data-testid="tool-run" disabled={isProcessing} onClick={handleRunTool} className="ui-btn">
+                <button type="button" data-testid="tool-run" disabled={isProcessing || Boolean(errorMsg) || (selectedFiles.length === 0 && !htmlReady)} onClick={handleRunTool} className="ui-btn">
                   {isProcessing ? statusText || dict.dropzone.processing : toolStrings.cta}
                 </button>
                 {tool.id === 'ocr-pdf' && isProcessing && (

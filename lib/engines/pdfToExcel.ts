@@ -41,17 +41,23 @@ function clusterRows(items: PdfTextItem[]): Run[][] {
   return rows.map(mergeLine);
 }
 
+function isNumericToken(value: string): boolean {
+  return /^-?\d+(?:[.,]\d+)?$/.test(value.trim());
+}
+
 function mergeLine(row: Run[]): Run[] {
-  const visible = row.filter((item) => item.str.trim());
+  const visible = row.filter((item) => item.str.trim()).sort((a, b) => a.x - b.x || a.y - b.y);
   const merged: Run[] = [];
   for (const item of visible) {
     const prev = merged[merged.length - 1];
     const gap = prev ? item.x - (prev.x + prev.width) : 0;
-    const space = Math.max(2.4, (item.height || 10) * 0.38);
-    const fragment = /^[\p{P}\p{S}]/u.test(item.str.trim()) || item.str.trim().length <= 1 || (prev?.str.trim().length ?? 0) <= 1;
-    if (prev && gap <= space && fragment) {
-      const joiner = gap > 0.8 && !prev.str.endsWith(' ') ? ' ' : '';
-      prev.str = `${prev.str}${joiner}${item.str}`.replace(/\s+/g, ' ').trim();
+    const space = Math.max(2.2, (item.height || 10) * 0.32);
+    const numericPair = Boolean(prev && isNumericToken(prev.str) && isNumericToken(item.str));
+    const punctuation = /^[\p{P}\p{S}]/u.test(item.str.trim());
+    const close = prev && gap >= -0.35 && gap <= (punctuation ? space * 1.8 : 0.9);
+    if (prev && close && !(numericPair && gap > space * 0.7)) {
+      const joiner = !punctuation && gap > Math.max(1.1, space * 0.45) && !/\s$/.test(prev.str) ? ' ' : '';
+      prev.str = `${prev.str}${joiner}${item.str}`.replace(/[^\S\n]+/g, ' ').trim();
       prev.width = Math.max(prev.width, item.x + item.width - prev.x);
       prev.height = Math.max(prev.height, item.height);
     } else {
@@ -70,6 +76,15 @@ function buildColumns(rows: Run[][]): Column[] {
   const seed = rows.reduce((best, row) => (row.length > best.length ? row : best), rows[0] || []);
   const columns = seed.map((run) => ({ left: run.x, right: run.x + run.width }));
   for (const run of rows.flat()) {
+    if (isNumericToken(run.str)) {
+      const right = run.x + run.width;
+      const column = columns.find((entry) => Math.abs(entry.right - right) <= 8);
+      if (column) {
+        column.left = Math.min(column.left, run.x);
+        column.right = Math.max(column.right, right);
+        continue;
+      }
+    }
     const hits = columns.filter((column) => overlap(run, column) > 0).length;
     if (hits === 1) {
       const column = columns.find((entry) => overlap(run, entry) > 0);
@@ -77,7 +92,7 @@ function buildColumns(rows: Run[][]): Column[] {
         column.left = Math.min(column.left, run.x);
         column.right = Math.max(column.right, run.x + run.width);
       }
-    } else if (columns.length === 0) {
+    } else if (hits === 0) {
       columns.push({ left: run.x, right: run.x + run.width });
     }
   }
@@ -102,13 +117,15 @@ function parseCell(value: string): string | number {
 
 function rowToCells(row: Run[], columns: Column[]): (string | number)[] {
   const cells: (string | number)[] = columns.map(() => '');
-  for (const run of row) {
+  for (const run of [...row].sort((a, b) => a.x - b.x)) {
     let best = 0;
     let bestOverlap = -1;
     columns.forEach((column, index) => {
       const amount = overlap(run, column);
-      if (amount > bestOverlap) {
-        bestOverlap = amount;
+      const rightGap = Math.abs(column.right - (run.x + run.width));
+      const score = isNumericToken(run.str) ? (rightGap <= 8 ? 1000 - rightGap : amount) : amount;
+      if (score > bestOverlap) {
+        bestOverlap = score;
         best = index;
       }
     });

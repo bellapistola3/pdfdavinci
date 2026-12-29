@@ -225,18 +225,70 @@ function placeholderStyle(key: string | null, layoutShape: string | null, master
   return { levels: levels.length ? levels : [{ sz: '1800' }] };
 }
 
-function bulletPrefix(paragraph: string, level: number, masterXml: string, layoutShape: string | null): string {
-  if (/<a:buNone\b/.test(paragraph)) return '';
-  const local = paragraph.match(/<a:buChar\b[^>]*char="([^"]+)"/)?.[1];
-  if (local) return decodeXml(local);
-  if (/<a:buAutoNum\b/.test(paragraph)) return `${level}.`;
-  const style = `${layoutShape || ''}\n${masterXml}`;
-  const block = style.match(new RegExp(`<a:lvl${level}pPr\\b[\\s\\S]*?</a:lvl${level}pPr>`))?.[0] || '';
-  if (/<a:buNone\b/.test(block)) return '';
-  const inherited = block.match(/<a:buChar\b[^>]*char="([^"]+)"/)?.[1];
-  if (inherited) return decodeXml(inherited);
-  if (/<a:buAutoNum\b/.test(block)) return '•';
-  return '';
+interface BulletProps {
+  kind: 'none' | 'char' | 'auto' | '';
+  char: string;
+  color: Rgb | null;
+  sizePct: number;
+  marL: number | null;
+  indent: number | null;
+}
+
+function levelBlock(xml: string, level: number): string {
+  if (!xml) return '';
+  return xml.match(new RegExp(`<a:lvl${level}pPr\\b[\\s\\S]*?</a:lvl${level}pPr>`))?.[0] || '';
+}
+
+function bulletFrom(xml: string, theme: Theme): BulletProps | null {
+  if (!xml) return null;
+  const marL = xml.match(/\bmarL="(-?\d+)"/)?.[1];
+  const indent = xml.match(/\bindent="(-?\d+)"/)?.[1];
+  const base = {
+    color: resolveColor(xml.match(/<a:buClr>[\s\S]*?<\/a:buClr>/)?.[0] || '', theme),
+    sizePct: Number(xml.match(/<a:buSzPct\b[^>]*val="(\d+)"/)?.[1] || 100000) / 100000,
+    marL: marL ? Number(marL) / EMU_PER_PT : null,
+    indent: indent ? Number(indent) / EMU_PER_PT : null,
+  };
+  if (/<a:buNone\b/.test(xml)) return { kind: 'none', char: '', ...base };
+  const char = xml.match(/<a:buChar\b[^>]*char="([^"]+)"/)?.[1];
+  if (char) return { kind: 'char', char: decodeXml(char), ...base };
+  if (/<a:buAutoNum\b/.test(xml)) return { kind: 'auto', char: '', ...base };
+  if (base.marL != null || base.indent != null) return { kind: '', char: '', ...base };
+  return null;
+}
+
+function resolveBullet(
+  paragraph: string,
+  level: number,
+  layoutShape: string | null,
+  masterShape: string | null,
+  masterXml: string,
+  placeholderType: string,
+  theme: Theme
+): BulletProps {
+  const pPr = paragraph.match(/<a:pPr\b[\s\S]*?<\/a:pPr>|<a:pPr\b[^>]*\/>/)?.[0] || '';
+  const layoutStyle = layoutShape?.match(/<a:lstStyle[\s\S]*?<\/a:lstStyle>/)?.[0] || '';
+  const masterStyle = masterShape?.match(/<a:lstStyle[\s\S]*?<\/a:lstStyle>/)?.[0] || '';
+  const txStyle = placeholderType === 'title'
+    ? masterXml.match(/<p:titleStyle[\s\S]*?<\/p:titleStyle>/)?.[0] || ''
+    : placeholderType === 'body' || placeholderType === 'subTitle'
+      ? masterXml.match(/<p:bodyStyle[\s\S]*?<\/p:bodyStyle>/)?.[0] || ''
+      : masterXml.match(/<p:otherStyle[\s\S]*?<\/p:otherStyle>/)?.[0] || '';
+  const chain = [pPr, levelBlock(layoutStyle, level), levelBlock(masterStyle, level), levelBlock(txStyle, level)];
+  const resolved: BulletProps = { kind: '', char: '', color: null, sizePct: 1, marL: null, indent: null };
+  for (const block of chain) {
+    const props = bulletFrom(block, theme);
+    if (!props) continue;
+    if (!resolved.kind && props.kind) {
+      resolved.kind = props.kind;
+      resolved.char = props.char;
+    }
+    if (!resolved.color && props.color) resolved.color = props.color;
+    if (resolved.sizePct === 1 && props.sizePct !== 1) resolved.sizePct = props.sizePct;
+    if (resolved.marL == null && props.marL != null) resolved.marL = props.marL;
+    if (resolved.indent == null && props.indent != null) resolved.indent = props.indent;
+  }
+  return resolved;
 }
 
 function drawTable(
@@ -265,7 +317,12 @@ function drawTable(
     const cells = row.match(/<a:tc\b[\s\S]*?<\/a:tc>/g) || [];
     cells.forEach((cell, colIndex) => {
       const cellW = (cols[colIndex] || colSum / cells.length) * scale;
-      const fill = fillColor(cell, theme) || { r: 1, g: 1, b: 1 };
+      const styleId = shape.match(/<a:tableStyleId>([^<]+)<\/a:tableStyleId>/)?.[1] || '';
+      const mediumAccent = styleId.includes('5C22544A-7EE6-4342-B048-85BDC9FD1C3A') || !fillColor(cell, theme);
+      const accent = theme.scheme.accent1 || { r: 0.27, g: 0.45, b: 0.77 };
+      const band = { r: accent.r * 0.25 + 0.75, g: accent.g * 0.25 + 0.75, b: accent.b * 0.25 + 0.75 };
+      const header = mediumAccent && rowIndex === 0;
+      const fill = fillColor(cell, theme) || (header ? accent : mediumAccent && rowIndex % 2 === 0 ? band : { r: 1, g: 1, b: 1 });
       page.drawRectangle({
         x: left,
         y: top,
@@ -277,13 +334,13 @@ function drawTable(
       });
       const text = [...cell.matchAll(/<a:t(?:\s[^>]*)?>([\s\S]*?)<\/a:t>/g)].map((match) => decodeXml(match[1])).join('');
       if (text) {
-        const size = Math.max(8, Math.min(16, rowH - 6));
+        const size = Math.max(10, Math.min(18, rowH - 8));
         page.drawText(text.slice(0, 80), {
-          x: left + 3,
-          y: top + Math.max(2, (rowH - size) / 2),
+          x: left + 4,
+          y: top + Math.max(3, (rowH - size) / 2),
           size,
-          font: fonts.regular,
-          color: rgb(0.1, 0.12, 0.16),
+          font: header ? fonts.bold : fonts.regular,
+          color: header ? rgb(1, 1, 1) : rgb(0.1, 0.12, 0.16),
         });
       }
       left += cellW;
@@ -416,7 +473,8 @@ async function drawSlide(
     }
 
     const shapeProps = shape.match(/<p:spPr[\s\S]*?<\/p:spPr>/)?.[0] || shape.match(/<p:cxnSp[\s\S]*$/)?.[0] || '';
-    const fill = fillColor(shapeProps, theme);
+    const styleFill = shape.match(/<a:fillRef\b[\s\S]*?<\/a:fillRef>/)?.[0] || '';
+    const fill = fillColor(shapeProps, theme) || resolveColor(styleFill, theme);
     const geom = shapeProps.match(/prstGeom[^>]*prst="([^"]+)"/)?.[1] || 'rect';
     if (shape.startsWith('<p:cxnSp') || geom === 'line') {
       page.drawLine({ start: { x, y: y + h }, end: { x: x + w, y }, thickness: 1.25, color: rgb(0.15, 0.18, 0.22) });
@@ -457,21 +515,26 @@ async function drawSlide(
       const sz = Number(attr(runProps, 'sz') || attr(defProps, 'sz') || levelStyle?.sz || 1800) / 100;
       const bold = attr(runProps, 'b') === '1' || attr(defProps, 'b') === '1' || levelStyle?.bold === true;
       const italic = attr(runProps, 'i') === '1' || attr(defProps, 'i') === '1' || levelStyle?.italic === true;
-      const color = resolveColor(runProps, theme) || resolveColor(defProps, theme) || resolveColor(paragraph, theme) || levelStyle?.color || { r: 0.1, g: 0.1, b: 0.12 };
+      const shapeFont = shape.match(/<a:fontRef\b[\s\S]*?<\/a:fontRef>/)?.[0] || '';
+      const color = resolveColor(runProps, theme) || resolveColor(defProps, theme) || resolveColor(paragraph, theme) || (fill ? resolveColor(shapeFont, theme) : null) || levelStyle?.color || { r: 0.1, g: 0.1, b: 0.12 };
       const size = Math.max(8, Math.min(72, sz));
       const font = pickFont(fonts, bold, italic);
-      const align = paragraph.match(/<a:pPr\b[^>]*\balgn="([^"]+)"/)?.[1] || levelStyle?.align || 'l';
-      const bullet = bulletPrefix(paragraph, level, masterXml, layoutShape);
-      const indent = Math.max(0, level - 1) * 14 + (bullet ? 12 : 0);
-      const labeled = bullet ? `${bullet} ${text}` : text;
+      const align = paragraph.match(/<a:pPr\b[^>]*\balgn="([^"]+)"/)?.[1] || levelStyle?.align || (key ? 'l' : 'ctr');
+      const bullet = resolveBullet(paragraph, level, layoutShape, masterShape, masterXml, key?.split(':')[0] || '', theme);
+      const showBullet = bullet.kind === 'char' || bullet.kind === 'auto';
+      const marL = bullet.marL ?? (showBullet ? 18 + (level - 1) * 14 : 0);
+      const hanging = bullet.indent ?? (showBullet ? -12 : 0);
+      const indent = Math.max(0, marL);
+      const mark = bullet.kind === 'char' ? bullet.char : bullet.kind === 'auto' ? `${level}.` : '';
+      const labeled = mark ? `${mark} ${text}` : text;
       for (const line of wrap(font, labeled, size, Math.max(8, w - 10 - indent))) {
-        lines.push({ text: line, size, font, color, align, indent });
+        lines.push({ text: line, size, font, color, align, indent: Math.max(0, indent + hanging) });
       }
     }
     const textHeight = lines.reduce((sum, line) => sum + line.size + 3, 0);
     const anchor = textSource.match(/<a:bodyPr\b[^>]*\banchor="([^"]+)"/)?.[1]
       || layoutShape?.match(/<a:bodyPr\b[^>]*\banchor="([^"]+)"/)?.[1]
-      || 't';
+      || (key ? 't' : 'ctr');
     let cursor = anchor === 'ctr' ? y + (h + textHeight) / 2 : anchor === 'b' ? y + textHeight + 4 : y + h - 4;
     for (const line of lines) {
       cursor -= line.size + 3;

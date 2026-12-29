@@ -6,7 +6,7 @@ import { PDFDocument, rgb } from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
 import * as XLSX from 'xlsx';
 import { excelBufferToPdf } from '../lib/engines/excelToPdf';
-import { pdfBufferToXlsx } from '../lib/engines/pdfToExcel';
+import { pagesToWorkbook, pdfBufferToXlsx } from '../lib/engines/pdfToExcel';
 import { pptxBufferToPdf } from '../lib/engines/powerpointToPdf';
 import { htmlToPdf } from '../lib/engines/htmlToPdf';
 
@@ -368,5 +368,47 @@ describe('office conversion tools', () => {
     expect(text).toContain('Cell B');
     expect(text).toContain('Bullet item');
     expect(text).not.toContain('txBody');
+  });
+
+  it('draws master body bullets on a python-pptx title and content slide', async () => {
+    const pptx = fs.readFileSync(path.join(process.cwd(), 'tests/fixtures/qa-presentation.pptx'));
+    const pdf = await pptxBufferToPdf(pptx, { regular: fontBytes, bold: boldFontBytes });
+    const text = await pdfText(pdf);
+    expect(text).toContain('• Приходи: 120 000 лв.');
+    expect(text).toContain('• Нови клиенти: 45');
+    expect(text).toContain('• Revenue grew 18% year over year');
+  });
+
+  it('keeps a split period with its word and separates right-aligned numbers', async () => {
+    const header = pagesToWorkbook([[
+      { str: 'Code', x: 40, y: 700, width: 28, height: 10 },
+      { str: 'Product', x: 120, y: 700, width: 42, height: 10 },
+      { str: 'Qty', x: 250, y: 700, width: 20, height: 10 },
+      { str: 'Price', x: 320, y: 700, width: 28, height: 10 },
+      { str: 'Ед', x: 40, y: 680, width: 14, height: 10 },
+      { str: '.', x: 54.2, y: 680, width: 3, height: 10 },
+      { str: 'цена', x: 60.5, y: 680, width: 24, height: 10 },
+    ]], false);
+    const headerRow = XLSX.utils.sheet_to_json(header.Sheets['Page 1'], { header: 1, raw: true }) as (string | number)[][];
+    expect(headerRow.some((row) => row.includes('Ед. цена'))).toBe(true);
+
+    const page = (qtyX: number, price: string) => ([
+      { str: 'Code', x: 40, y: 700, width: 28, height: 10 },
+      { str: 'Product', x: 120, y: 700, width: 42, height: 10 },
+      { str: 'Qty', x: 250, y: 700, width: 20, height: 10 },
+      { str: 'Price', x: 330, y: 700, width: 28, height: 10 },
+      { str: 'A1', x: 40, y: 680, width: 14, height: 10 },
+      { str: 'Bolt', x: 120, y: 680, width: 24, height: 10 },
+      { str: '1', x: qtyX, y: 680, width: 6, height: 10 },
+      { str: price, x: 330, y: 680, width: 24, height: 10 },
+    ]);
+    const book = pagesToWorkbook([page(264, '1.25'), page(258, '12.50')], true);
+    const rows = XLSX.utils.sheet_to_json(book.Sheets.Pages, { header: 1, raw: true }) as (string | number)[][];
+    console.log('Right aligned rows:', JSON.stringify(rows));
+    const first = rows.find((row) => row[0] === 'A1' && row[3] === 1.25);
+    expect(first?.[2]).toBe(1);
+    expect(typeof first?.[3]).toBe('number');
+    const second = rows.find((row) => row[3] === 12.5);
+    expect(second?.[2]).toBe(1);
   });
 });
