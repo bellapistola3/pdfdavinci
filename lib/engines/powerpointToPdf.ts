@@ -149,23 +149,146 @@ function parseClrMap(xml: string): Record<string, string> {
   return map;
 }
 
+function normalizePhType(type: string | null): string {
+  if (!type || type === 'ctrTitle') return type === 'ctrTitle' ? 'title' : 'body';
+  return type;
+}
+
 function placeholderKey(shape: string): string | null {
   const ph = shape.match(/<p:ph\b[^>]*\/?>/)?.[0];
   if (!ph) return null;
-  return `${attr(ph, 'type') || 'body'}:${attr(ph, 'idx') || ''}`;
+  return `${normalizePhType(attr(ph, 'type'))}:${attr(ph, 'idx') || ''}`;
 }
 
 function shapeText(shape: string): string {
-  return [...shape.matchAll(/<a:t[^>]*>([\s\S]*?)<\/a:t>/g)].map((m) => decodeXml(m[1])).join('').trim();
+  return [...shape.matchAll(/<a:t(?:\s[^>]*)?>([\s\S]*?)<\/a:t>/g)].map((m) => decodeXml(m[1])).join('').trim();
 }
 
 function xfrmOf(shape: string): string {
-  return shape.match(/<a:xfrm[\s\S]*?<\/a:xfrm>/)?.[0] || '';
+  return shape.match(/<a:xfrm[\s\S]*?<\/a:xfrm>/)?.[0] || shape.match(/<p:xfrm[\s\S]*?<\/p:xfrm>/)?.[0] || '';
 }
 
 function findPlaceholder(xml: string, key: string): string | null {
-  const shapes = xml.match(/<p:sp[\s\S]*?<\/p:sp>/g) || [];
+  const shapes = xml.match(/<p:sp(?:\s[^>]*)?>[\s\S]*?<\/p:sp>/g) || [];
   return shapes.find((shape) => placeholderKey(shape) === key) || null;
+}
+
+interface LevelStyle {
+  sz?: string;
+  bold?: boolean;
+  italic?: boolean;
+  align?: string;
+  color?: Rgb | null;
+}
+
+function levelsFrom(xml: string, theme: Theme): LevelStyle[] {
+  const levels: LevelStyle[] = [];
+  for (let level = 1; level <= 9; level += 1) {
+    const block = xml.match(new RegExp(`<a:lvl${level}pPr\\b[\\s\\S]*?</a:lvl${level}pPr>`))?.[0] || '';
+    if (!block) continue;
+    const def = block.match(/<a:defRPr\b[^>]*\/?>/)?.[0] || '';
+    levels[level - 1] = {
+      sz: attr(def, 'sz') || undefined,
+      bold: attr(def, 'b') === '1',
+      italic: attr(def, 'i') === '1',
+      align: attr(block.match(/<a:lvl\d+pPr\b[^>]*>/)?.[0] || '', 'algn') || undefined,
+      color: resolveColor(block, theme),
+    };
+  }
+  return levels;
+}
+
+function placeholderStyle(key: string | null, layoutShape: string | null, masterXml: string, theme: Theme): { levels: LevelStyle[] } {
+  const type = key?.split(':')[0] || '';
+  const masterBlock = type === 'title'
+    ? masterXml.match(/<p:titleStyle[\s\S]*?<\/p:titleStyle>/)?.[0] || ''
+    : type === 'body' || type === 'subTitle'
+      ? masterXml.match(/<p:bodyStyle[\s\S]*?<\/p:bodyStyle>/)?.[0] || ''
+      : masterXml.match(/<p:otherStyle[\s\S]*?<\/p:otherStyle>/)?.[0] || '';
+  const layoutBlock = layoutShape?.match(/<a:lstStyle[\s\S]*?<\/a:lstStyle>/)?.[0] || '';
+  const masterLevels = levelsFrom(masterBlock, theme);
+  const layoutLevels = levelsFrom(layoutBlock, theme);
+  const levels = masterLevels.map((level, index) => {
+    const over = layoutLevels[index];
+    if (!over) return level;
+    return {
+      sz: over.sz || level.sz,
+      bold: over.bold || level.bold,
+      italic: over.italic || level.italic,
+      align: over.align || level.align,
+      color: over.color || level.color,
+    };
+  });
+  for (let i = 0; i < layoutLevels.length; i += 1) {
+    if (!levels[i]) levels[i] = layoutLevels[i];
+  }
+  return { levels: levels.length ? levels : [{ sz: '1800' }] };
+}
+
+function bulletPrefix(paragraph: string, level: number, masterXml: string, layoutShape: string | null): string {
+  if (/<a:buNone\b/.test(paragraph)) return '';
+  const local = paragraph.match(/<a:buChar\b[^>]*char="([^"]+)"/)?.[1];
+  if (local) return decodeXml(local);
+  if (/<a:buAutoNum\b/.test(paragraph)) return `${level}.`;
+  const style = `${layoutShape || ''}\n${masterXml}`;
+  const block = style.match(new RegExp(`<a:lvl${level}pPr\\b[\\s\\S]*?</a:lvl${level}pPr>`))?.[0] || '';
+  if (/<a:buNone\b/.test(block)) return '';
+  const inherited = block.match(/<a:buChar\b[^>]*char="([^"]+)"/)?.[1];
+  if (inherited) return decodeXml(inherited);
+  if (/<a:buAutoNum\b/.test(block)) return '•';
+  return '';
+}
+
+function drawTable(
+  page: PDFPage,
+  fonts: { regular: PDFFont; bold: PDFFont; italic: PDFFont; boldItalic: PDFFont },
+  shape: string,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  theme: Theme
+) {
+  const cols = [...shape.matchAll(/<a:gridCol\b[^>]*w="(\d+)"/g)].map((match) => Number(match[1]) / 12700);
+  const rows = shape.match(/<a:tr\b[\s\S]*?<\/a:tr>/g) || [];
+  if (!cols.length || !rows.length) return;
+  const colSum = cols.reduce((a, b) => a + b, 0) || w;
+  const scale = w / colSum;
+  const rowHeights = rows.map((row) => Number(row.match(/<a:tr\b[^>]*h="(\d+)"/)?.[1] || 0) / 12700);
+  const rowSum = rowHeights.reduce((a, b) => a + b, 0) || h;
+  const rowScale = h / rowSum;
+  let top = y + h;
+  rows.forEach((row, rowIndex) => {
+    const rowH = (rowHeights[rowIndex] || rowSum / rows.length) * rowScale;
+    top -= rowH;
+    let left = x;
+    const cells = row.match(/<a:tc\b[\s\S]*?<\/a:tc>/g) || [];
+    cells.forEach((cell, colIndex) => {
+      const cellW = (cols[colIndex] || colSum / cells.length) * scale;
+      const fill = fillColor(cell, theme) || { r: 1, g: 1, b: 1 };
+      page.drawRectangle({
+        x: left,
+        y: top,
+        width: cellW,
+        height: rowH,
+        color: rgb(fill.r, fill.g, fill.b),
+        borderColor: rgb(0.2, 0.24, 0.3),
+        borderWidth: 0.6,
+      });
+      const text = [...cell.matchAll(/<a:t(?:\s[^>]*)?>([\s\S]*?)<\/a:t>/g)].map((match) => decodeXml(match[1])).join('');
+      if (text) {
+        const size = Math.max(8, Math.min(16, rowH - 6));
+        page.drawText(text.slice(0, 80), {
+          x: left + 3,
+          y: top + Math.max(2, (rowH - size) / 2),
+          size,
+          font: fonts.regular,
+          color: rgb(0.1, 0.12, 0.16),
+        });
+      }
+      left += cellW;
+    });
+  });
 }
 
 function pickFont(fonts: { regular: PDFFont; bold: PDFFont; italic: PDFFont; boldItalic: PDFFont }, bold: boolean, italic: boolean): PDFFont {
@@ -184,7 +307,14 @@ export async function pptxBufferToPdf(buffer: ArrayBuffer | Uint8Array, fontByte
   const fontsIn: PptxFonts = fontBytes instanceof ArrayBuffer || fontBytes instanceof Uint8Array
     ? { regular: fontBytes, bold: fontBytes }
     : fontBytes;
-  const zip = await JSZip.loadAsync(buffer);
+  const raw = buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer);
+  if (raw.byteLength === 0) throw new Error('EMPTY_FILE');
+  let zip: JSZip;
+  try {
+    zip = await JSZip.loadAsync(raw);
+  } catch {
+    throw new Error('DAMAGED_PPTX');
+  }
   const presentation = await zip.file('ppt/presentation.xml')?.async('string');
   if (!presentation) throw new Error('This file is not a readable .pptx presentation.');
   const sizeTag = presentation.match(/<p:sldSz[^>]*>/)?.[0] || '';
@@ -251,7 +381,7 @@ async function drawSlide(
   layoutXml: string,
   masterXml: string
 ) {
-  const shapes = xml.match(/<p:sp[\s\S]*?<\/p:sp>|<p:pic[\s\S]*?<\/p:pic>/g) || [];
+  const shapes = xml.match(/<p:sp(?:\s[^>]*)?>[\s\S]*?<\/p:sp>|<p:pic[\s\S]*?<\/p:pic>|<p:graphicFrame[\s\S]*?<\/p:graphicFrame>|<p:cxnSp[\s\S]*?<\/p:cxnSp>/g) || [];
   for (const shape of shapes) {
     const key = placeholderKey(shape);
     const layoutShape = key ? findPlaceholder(layoutXml, key) : null;
@@ -280,9 +410,31 @@ async function drawSlide(
       continue;
     }
 
-    const shapeProps = shape.match(/<p:spPr[\s\S]*?<\/p:spPr>/)?.[0] || '';
+    if (shape.startsWith('<p:graphicFrame')) {
+      drawTable(page, fonts, shape, x, y, w, h, theme);
+      continue;
+    }
+
+    const shapeProps = shape.match(/<p:spPr[\s\S]*?<\/p:spPr>/)?.[0] || shape.match(/<p:cxnSp[\s\S]*$/)?.[0] || '';
     const fill = fillColor(shapeProps, theme);
-    if (fill) page.drawRectangle({ x, y, width: w, height: h, color: rgb(fill.r, fill.g, fill.b) });
+    const geom = shapeProps.match(/prstGeom[^>]*prst="([^"]+)"/)?.[1] || 'rect';
+    if (shape.startsWith('<p:cxnSp') || geom === 'line') {
+      page.drawLine({ start: { x, y: y + h }, end: { x: x + w, y }, thickness: 1.25, color: rgb(0.15, 0.18, 0.22) });
+      continue;
+    }
+    if (fill && geom === 'ellipse') {
+      page.drawEllipse({ x: x + w / 2, y: y + h / 2, xScale: w / 2, yScale: h / 2, color: rgb(fill.r, fill.g, fill.b) });
+    } else if (fill && geom === 'roundRect') {
+      const radius = Math.min(12, w / 6, h / 6);
+      page.drawRectangle({ x: x + radius, y, width: Math.max(1, w - radius * 2), height: h, color: rgb(fill.r, fill.g, fill.b) });
+      page.drawRectangle({ x, y: y + radius, width: w, height: Math.max(1, h - radius * 2), color: rgb(fill.r, fill.g, fill.b) });
+      page.drawEllipse({ x: x + radius, y: y + radius, xScale: radius, yScale: radius, color: rgb(fill.r, fill.g, fill.b) });
+      page.drawEllipse({ x: x + w - radius, y: y + radius, xScale: radius, yScale: radius, color: rgb(fill.r, fill.g, fill.b) });
+      page.drawEllipse({ x: x + radius, y: y + h - radius, xScale: radius, yScale: radius, color: rgb(fill.r, fill.g, fill.b) });
+      page.drawEllipse({ x: x + w - radius, y: y + h - radius, xScale: radius, yScale: radius, color: rgb(fill.r, fill.g, fill.b) });
+    } else if (fill) {
+      page.drawRectangle({ x, y, width: w, height: h, color: rgb(fill.r, fill.g, fill.b) });
+    }
 
     const textSource = shapeText(shape)
       ? shape
@@ -291,30 +443,48 @@ async function drawSlide(
         : masterShape && shapeText(masterShape)
           ? masterShape
           : shape;
-    const paragraphs = textSource.match(/<a:p[\s\S]*?<\/a:p>/g) || [];
-    let cursor = y + h - 4;
+    const style = placeholderStyle(key, layoutShape, masterXml, theme);
+    const paragraphs = textSource.match(/<a:p(?:\s[^>]*)?>[\s\S]*?<\/a:p>/g) || [];
+    const lines: { text: string; size: number; font: PDFFont; color: Rgb; align: string; indent: number }[] = [];
     for (const paragraph of paragraphs) {
-      const texts = [...paragraph.matchAll(/<a:t[^>]*>([\s\S]*?)<\/a:t>/g)].map((m) => decodeXml(m[1]));
+      const texts = [...paragraph.matchAll(/<a:t(?:\s[^>]*)?>([\s\S]*?)<\/a:t>/g)].map((m) => decodeXml(m[1]));
       const text = texts.join('');
       if (!text) continue;
-      const runProps = paragraph.match(/<a:rPr\b[^>]*>/)?.[0] || textSource.match(/<a:defRPr\b[^>]*>/)?.[0] || '';
-      const sz = Number(attr(runProps, 'sz') || paragraph.match(/sz="(\d+)"/)?.[1] || textSource.match(/sz="(\d+)"/)?.[1] || layoutShape?.match(/sz="(\d+)"/)?.[1] || 1800) / 100;
-      const bold = /b="1"/.test(runProps) || /b="1"/.test(paragraph);
-      const italic = /i="1"/.test(runProps) || /i="1"/.test(paragraph);
-      const color = resolveColor(paragraph, theme) || resolveColor(textSource, theme) || { r: 0.1, g: 0.1, b: 0.12 };
-      const size = Math.max(8, Math.min(48, sz));
+      const runProps = paragraph.match(/<a:rPr\b[^>]*\/?>/)?.[0] || '';
+      const defProps = paragraph.match(/<a:defRPr\b[^>]*\/?>/)?.[0] || '';
+      const level = Number(paragraph.match(/<a:pPr\b[^>]*\blvl="(\d+)"/)?.[1] || 0) + 1;
+      const levelStyle = style.levels[Math.min(level, style.levels.length) - 1] || style.levels[0];
+      const sz = Number(attr(runProps, 'sz') || attr(defProps, 'sz') || levelStyle?.sz || 1800) / 100;
+      const bold = attr(runProps, 'b') === '1' || attr(defProps, 'b') === '1' || levelStyle?.bold === true;
+      const italic = attr(runProps, 'i') === '1' || attr(defProps, 'i') === '1' || levelStyle?.italic === true;
+      const color = resolveColor(runProps, theme) || resolveColor(defProps, theme) || resolveColor(paragraph, theme) || levelStyle?.color || { r: 0.1, g: 0.1, b: 0.12 };
+      const size = Math.max(8, Math.min(72, sz));
       const font = pickFont(fonts, bold, italic);
-      for (const line of wrap(font, text, size, Math.max(8, w - 8))) {
-        cursor -= size + 2;
-        if (cursor < y) break;
-        page.drawText(line, {
-          x: x + 4,
-          y: cursor,
-          size,
-          font,
-          color: rgb(color.r, color.g, color.b),
-        });
+      const align = paragraph.match(/<a:pPr\b[^>]*\balgn="([^"]+)"/)?.[1] || levelStyle?.align || 'l';
+      const bullet = bulletPrefix(paragraph, level, masterXml, layoutShape);
+      const indent = Math.max(0, level - 1) * 14 + (bullet ? 12 : 0);
+      const labeled = bullet ? `${bullet} ${text}` : text;
+      for (const line of wrap(font, labeled, size, Math.max(8, w - 10 - indent))) {
+        lines.push({ text: line, size, font, color, align, indent });
       }
+    }
+    const textHeight = lines.reduce((sum, line) => sum + line.size + 3, 0);
+    const anchor = textSource.match(/<a:bodyPr\b[^>]*\banchor="([^"]+)"/)?.[1]
+      || layoutShape?.match(/<a:bodyPr\b[^>]*\banchor="([^"]+)"/)?.[1]
+      || 't';
+    let cursor = anchor === 'ctr' ? y + (h + textHeight) / 2 : anchor === 'b' ? y + textHeight + 4 : y + h - 4;
+    for (const line of lines) {
+      cursor -= line.size + 3;
+      if (cursor < y - 2) break;
+      const textW = line.font.widthOfTextAtSize(line.text, line.size);
+      const tx = line.align === 'ctr' ? x + Math.max(4, (w - textW) / 2) : line.align === 'r' ? x + w - 4 - textW : x + 4 + line.indent;
+      page.drawText(line.text, {
+        x: tx,
+        y: cursor,
+        size: line.size,
+        font: line.font,
+        color: rgb(line.color.r, line.color.g, line.color.b),
+      });
     }
   }
 }

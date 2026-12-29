@@ -173,6 +173,10 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
       for (const file of incoming) {
         const header = await file.slice(0, 1024).arrayBuffer();
         const kind = detectFileMagicBytes(header);
+        if ((isExcelInput || isPptxInput || isHtmlInput || tool.id === 'pdf-to-excel') && file.size === 0) {
+          setErrorMsg(lang === 'bg' ? 'Файлът е празен.' : 'This file is empty.');
+          return;
+        }
         if (isImageInput) {
           if (kind !== 'jpeg' && kind !== 'png') {
             setErrorMsg(`"${file.name}": ${dict.dropzone.invalidType}`);
@@ -803,6 +807,14 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
           {errorMsg && (
             <p data-testid="tool-error" role="alert" className="ui-alert-error text-center">
               {errorMsg}
+              {tool.id === 'pdf-to-excel' && /OCR|скан|scan/i.test(errorMsg) && (
+                <>
+                  {' '}
+                  <a className="font-bold underline" href={lang === 'bg' ? '/bg/ocr-razpoznavane-na-tekst/' : '/en/ocr-pdf/'}>
+                    {lang === 'bg' ? 'Отвори OCR' : 'Open OCR'}
+                  </a>
+                </>
+              )}
             </p>
           )}
 
