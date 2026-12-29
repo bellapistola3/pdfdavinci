@@ -312,6 +312,7 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
       track('tool_failed', { tool: tool.id });
       const message = err instanceof Error ? err.message : ui.failed;
       setErrorMsg(message === 'OCR cancelled' ? (lang === 'bg' ? 'Разпознаването е спряно.' : 'OCR cancelled.') : message);
+      if (/damaged|повреден/i.test(message)) setSelectedFiles([]);
     } finally {
       abortRef.current = null;
       setIsProcessing(false);

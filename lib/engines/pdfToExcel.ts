@@ -45,19 +45,36 @@ function isNumericToken(value: string): boolean {
   return /^-?\d+(?:[.,]\d+)?$/.test(value.trim());
 }
 
+function insertPunctuation(run: Run, item: Run): void {
+  const mark = item.str.trim();
+  const offset = item.x - run.x;
+  const ratio = run.width > 0 ? offset / run.width : 1;
+  const index = Math.max(0, Math.min(run.str.length, Math.round(ratio * run.str.length)));
+  const before = run.str.slice(0, index).replace(/\s+$/g, '');
+  const after = run.str.slice(index).replace(/^\s+/g, '');
+  run.str = `${before}${mark}${after ? ` ${after}` : ''}`;
+  run.width = Math.max(run.width, item.x + item.width - run.x);
+  run.height = Math.max(run.height, item.height);
+}
+
 function mergeLine(row: Run[]): Run[] {
   const visible = row.filter((item) => item.str.trim()).sort((a, b) => a.x - b.x || a.y - b.y);
   const merged: Run[] = [];
   for (const item of visible) {
     const prev = merged[merged.length - 1];
     const gap = prev ? item.x - (prev.x + prev.width) : 0;
-    const space = Math.max(2.2, (item.height || 10) * 0.32);
+    const space = Math.max(3.2, (item.height || 10) * 0.42);
     const numericPair = Boolean(prev && isNumericToken(prev.str) && isNumericToken(item.str));
-    const punctuation = /^[\p{P}\p{S}]/u.test(item.str.trim());
-    const close = prev && gap >= -0.35 && gap <= (punctuation ? space * 1.8 : 0.9);
+    const punctuation = /^[\p{P}\p{S}]+$/u.test(item.str.trim());
+    if (prev && punctuation && item.x >= prev.x - 0.5 && item.x <= prev.x + prev.width + 0.8) {
+      insertPunctuation(prev, item);
+      continue;
+    }
+    const separatedValue = Boolean(prev && (isNumericToken(prev.str) || /^\d{4}-\d{2}-\d{2}$/.test(prev.str)) && gap > 0.8);
+    const close = Boolean(prev && !separatedValue && gap >= -0.4 && gap <= (punctuation ? space * 1.4 : space));
     if (prev && close && !(numericPair && gap > space * 0.7)) {
-      const joiner = !punctuation && gap > Math.max(1.1, space * 0.45) && !/\s$/.test(prev.str) ? ' ' : '';
-      prev.str = `${prev.str}${joiner}${item.str}`.replace(/[^\S\n]+/g, ' ').trim();
+      const joiner = !punctuation && gap > 1.05 && !/\s$/.test(prev.str) ? ' ' : '';
+      prev.str = `${prev.str}${joiner}${item.str.trim()}`.replace(/[^\S\n]+/g, ' ');
       prev.width = Math.max(prev.width, item.x + item.width - prev.x);
       prev.height = Math.max(prev.height, item.height);
     } else {
@@ -72,32 +89,81 @@ interface Column {
   right: number;
 }
 
+function headerRow(rows: Run[][]): Run[] | null {
+  const candidates = rows.filter((row) => row.filter((run) => !isNumericToken(run.str)).length >= 3);
+  if (!candidates.length) return null;
+  return candidates.reduce((best, row) => (row.length > best.length ? row : best), candidates[0]);
+}
+
 function buildColumns(rows: Run[][]): Column[] {
-  const seed = rows.reduce((best, row) => (row.length > best.length ? row : best), rows[0] || []);
-  const columns = seed.map((run) => ({ left: run.x, right: run.x + run.width }));
-  for (const run of rows.flat()) {
-    if (isNumericToken(run.str)) {
-      const right = run.x + run.width;
-      const column = columns.find((entry) => Math.abs(entry.right - right) <= 8);
-      if (column) {
-        column.left = Math.min(column.left, run.x);
-        column.right = Math.max(column.right, right);
-        continue;
+  const header = headerRow(rows);
+  if (header && header.length >= 3) {
+    const sorted = [...header].sort((a, b) => a.x - b.x);
+    const columns = sorted.map((run, index) => ({
+      left: run.x,
+      right: index + 1 < sorted.length ? sorted[index + 1].x - 0.5 : run.x + Math.max(run.width, 36),
+    }));
+    for (const run of rows.flat()) {
+      const index = columnIndex(run, columns);
+      if (index >= 0) {
+        columns[index].left = Math.min(columns[index].left, run.x);
+        columns[index].right = Math.max(columns[index].right, run.x + run.width);
       }
     }
-    const hits = columns.filter((column) => overlap(run, column) > 0).length;
-    if (hits === 1) {
-      const column = columns.find((entry) => overlap(run, entry) > 0);
-      if (column) {
-        column.left = Math.min(column.left, run.x);
-        column.right = Math.max(column.right, run.x + run.width);
-      }
-    } else if (hits === 0) {
-      columns.push({ left: run.x, right: run.x + run.width });
-    }
+    return columns;
+  }
+
+  const columns: Column[] = [];
+  const text = rows.flat().filter((run) => !isNumericToken(run.str));
+  const numbers = rows.flat().filter((run) => isNumericToken(run.str));
+  for (const run of text) {
+    const column = columns.find((entry) => Math.abs(entry.left - run.x) <= 8);
+    if (column) {
+      column.left = Math.min(column.left, run.x);
+      column.right = Math.max(column.right, run.x + run.width);
+    } else columns.push({ left: run.x, right: run.x + run.width });
+  }
+  for (const run of numbers) {
+    const right = run.x + run.width;
+    const column = columns.find((entry) => Math.abs(entry.right - right) <= 8 || (run.x >= entry.left - 2 && right <= entry.right + 8));
+    if (column) {
+      column.left = Math.min(column.left, run.x);
+      column.right = Math.max(column.right, right);
+    } else columns.push({ left: run.x, right });
   }
   columns.sort((a, b) => a.left - b.left);
   return columns.length ? columns : [{ left: 0, right: 1 }];
+}
+
+function columnIndex(run: Run, columns: Column[]): number {
+  const byLeft = columns.findIndex((column, index) => {
+    const next = columns[index + 1];
+    return run.x >= column.left - 2 && (!next || run.x < next.left - 0.2);
+  });
+  if (byLeft >= 0) return byLeft;
+  if (isNumericToken(run.str)) {
+    const right = run.x + run.width;
+    let best = -1;
+    let bestGap = Infinity;
+    columns.forEach((column, index) => {
+      const gap = Math.abs(column.right - right);
+      if (gap < bestGap) {
+        bestGap = gap;
+        best = index;
+      }
+    });
+    if (best >= 0 && bestGap <= 14) return best;
+  }
+  let best = 0;
+  let bestOverlap = -1;
+  columns.forEach((column, index) => {
+    const amount = overlap(run, column);
+    if (amount > bestOverlap) {
+      bestOverlap = amount;
+      best = index;
+    }
+  });
+  return best;
 }
 
 function overlap(run: Run, column: Column): number {
@@ -118,34 +184,26 @@ function parseCell(value: string): string | number {
 function rowToCells(row: Run[], columns: Column[]): (string | number)[] {
   const cells: (string | number)[] = columns.map(() => '');
   for (const run of [...row].sort((a, b) => a.x - b.x)) {
-    let best = 0;
-    let bestOverlap = -1;
-    columns.forEach((column, index) => {
-      const amount = overlap(run, column);
-      const rightGap = Math.abs(column.right - (run.x + run.width));
-      const score = isNumericToken(run.str) ? (rightGap <= 8 ? 1000 - rightGap : amount) : amount;
-      if (score > bestOverlap) {
-        bestOverlap = score;
-        best = index;
-      }
-    });
-    if (bestOverlap <= 0) {
-      best = columns.findIndex((column) => run.x < column.right);
-      if (best < 0) best = columns.length - 1;
-    } else {
-      const tableLeft = columns[0].left;
-      const tableRight = columns[columns.length - 1].right;
-      const spanned = columns.filter((column) => overlap(run, column) > 0).length;
-      if (spanned > 1 && run.width > (tableRight - tableLeft) * 0.45) {
-        const first = columns.findIndex((column) => overlap(run, column) > 0);
-        if (first >= 0) best = first;
-      }
+    const tableLeft = columns[0].left;
+    const tableRight = columns[columns.length - 1].right;
+    const spanned = columns.filter((column) => overlap(run, column) > 0).length;
+    let best = columnIndex(run, columns);
+    if (spanned > 1 && run.width > (tableRight - tableLeft) * 0.45) {
+      const first = columns.findIndex((column) => overlap(run, column) > 0);
+      if (first >= 0) best = first;
     }
     const value = parseCell(run.str);
     const current = cells[best];
     cells[best] = current === '' ? value : `${current} ${run.str}`.trim();
   }
   return cells;
+}
+
+function dropEmptyColumns(grid: (string | number)[][]): (string | number)[][] {
+  if (!grid.length) return grid;
+  const width = Math.max(...grid.map((row) => row.length));
+  const keep = Array.from({ length: width }, (_, index) => grid.some((row) => row[index] !== '' && row[index] != null));
+  return grid.map((row) => row.filter((_, index) => keep[index]));
 }
 
 export function pagesToWorkbook(pages: PdfTextItem[][], mergeSheets: boolean): XLSX.WorkBook {
@@ -155,11 +213,14 @@ export function pagesToWorkbook(pages: PdfTextItem[][], mergeSheets: boolean): X
   const shared = mergeSheets ? buildColumns(clustered.flat()) : null;
   clustered.forEach((rows, index) => {
     const columns = shared || buildColumns(rows);
-    const grid = rows.map((row) => rowToCells(row, columns));
+    const grid = dropEmptyColumns(rows.map((row) => rowToCells(row, columns)));
     if (mergeSheets) merged.push(...grid);
     else XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet(grid.length ? grid : [['']]), `Page ${index + 1}`);
   });
-  if (mergeSheets) XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet(merged.length ? merged : [['']]), 'Pages');
+  if (mergeSheets) {
+    const grid = dropEmptyColumns(merged);
+    XLSX.utils.book_append_sheet(workbook, XLSX.utils.aoa_to_sheet(grid.length ? grid : [['']]), 'Pages');
+  }
   return workbook;
 }
 

@@ -411,4 +411,44 @@ describe('office conversion tools', () => {
     const second = rows.find((row) => row[3] === 12.5);
     expect(second?.[2]).toBe(1);
   });
+
+  it('rebuilds the real LibreOffice invoice and three-page table exactly', async () => {
+    const decode = (name: string) => Buffer.from(fs.readFileSync(path.join(process.cwd(), 'tests/fixtures/qa-real', name), 'utf8'), 'base64');
+    const invoice = XLSX.read(await pdfBufferToXlsx(decode('invoice.pdf.b64')), { type: 'array' });
+    const page1 = XLSX.utils.sheet_to_json(invoice.Sheets['Page 1'], { header: 1, raw: true }) as (string | number)[][];
+    const page2 = XLSX.utils.sheet_to_json(invoice.Sheets['Page 2'], { header: 1, raw: true }) as (string | number)[][];
+    console.log('Real invoice:', JSON.stringify(page1), JSON.stringify(page2));
+    expect(page1[0][0]).toBe('ФАКТУРА № 0042');
+    expect(page1[0].slice(1).every((cell) => cell === '' || cell == null)).toBe(true);
+    expect(page1[1]).toEqual(['Продукт', 'Количество', 'Ед. цена', 'Дата']);
+    expect(page1[2]).toEqual(['Ябълки', 12, 3.4, '2026-03-04']);
+    expect(page1[3]).toEqual(['Хляб', 4, 1.2, '2026-03-05']);
+    expect(page1[4]).toEqual(['Сирене', 2, 14.9, '2026-03-06']);
+    const totalRow = page1.find((row) => row.includes(75.4));
+    expect(totalRow?.[2]).toBe(75.4);
+    expect(page1.some((row) => row[0] === 'Обща сума')).toBe(true);
+    expect(page2[0]).toEqual(['Total', 100]);
+
+    const tableBytes = decode('table3.pdf.b64');
+    const table = XLSX.read(await pdfBufferToXlsx(tableBytes), { type: 'array' });
+    expect(table.SheetNames).toEqual(['Page 1', 'Page 2', 'Page 3']);
+    for (const name of table.SheetNames) {
+      const rows = XLSX.utils.sheet_to_json(table.Sheets[name], { header: 1, raw: true }) as (string | number)[][];
+      expect(rows.every((row) => row.length === 4)).toBe(true);
+      const data = name === 'Page 1' ? rows.slice(1) : rows;
+      for (const row of data) {
+        expect(typeof row[2]).toBe('number');
+        expect(typeof row[3]).toBe('number');
+      }
+    }
+    const first = XLSX.utils.sheet_to_json(table.Sheets['Page 1'], { header: 1, raw: true }) as (string | number)[][];
+    expect(first[0]).toEqual(['Code', 'Product', 'Qty', 'Price']);
+    expect(first[1]).toEqual(['C001', 'Product 1', 1, 1.25]);
+    const merged = XLSX.read(await pdfBufferToXlsx(tableBytes, { mergeSheets: true }), { type: 'array' });
+    const all = XLSX.utils.sheet_to_json(merged.Sheets.Pages, { header: 1, raw: true }) as (string | number)[][];
+    expect(all.every((row) => row.length === 4)).toBe(true);
+    expect(all.filter((row) => row[0] !== 'Code')).toHaveLength(120);
+    expect(all.find((row) => row[0] === 'C001')).toEqual(['C001', 'Product 1', 1, 1.25]);
+    expect(all.find((row) => row[0] === 'C120')?.[2]).toBe(120);
+  }, 30000);
 });
