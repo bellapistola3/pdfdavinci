@@ -11,6 +11,7 @@ import { takePendingFiles } from '@/lib/session/pendingFiles';
 import { executeTool, type ToolOptions } from '@/lib/tools/executeTool';
 import { track } from '@/lib/analytics';
 import ResultPreview from '@/components/ResultPreview';
+import { DriveOpenButton, DriveSaveButton } from '@/components/DriveControls';
 
 interface ToolShellProps {
   lang: SupportedLang;
@@ -404,6 +405,13 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
                 <span>{selectLabel}</span>
               </button>
               <p className="mt-3 text-sm font-medium text-slate-600">{dict.dropzone.dragHint}</p>
+              <DriveOpenButton
+                lang={lang}
+                input={tool.input}
+                multiple={isMultiFile}
+                onFiles={(files) => void handleFilesAdded(files)}
+                onError={(message) => setErrorMsg(message || null)}
+              />
               {isHtmlInput && (
                 <label className="ui-label mt-4 w-full max-w-xl text-left">
                   {ui.htmlPaste}
@@ -443,6 +451,15 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
                   </li>
                 ))}
               </ul>
+              {isMultiFile && (
+                <DriveOpenButton
+                  lang={lang}
+                  input={tool.input}
+                  multiple
+                  onFiles={(files) => void handleFilesAdded(files)}
+                  onError={(message) => setErrorMsg(message || null)}
+                />
+              )}
 
               {(tool.id === 'organize-pdf' || tool.id === 'delete-pdf-pages') && (
                 <ol data-testid="page-list" className="space-y-2">
@@ -833,18 +850,22 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
                 <button type="button" data-testid="tool-download" onClick={handleDownload} className="inline-flex min-h-12 items-center rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-800">
                   {ui.download}
                 </button>
+                <DriveSaveButton lang={lang} blob={resultBlob} fileName={resultFileName} />
                 {tool.id === 'ocr-pdf' && extraBlob && (
-                  <button
-                    type="button"
-                    data-testid="ocr-download-docx"
-                    onClick={async () => {
-                      const { triggerBrowserDownload } = await import('@/lib/zipHelper');
-                      triggerBrowserDownload(extraBlob, extraFileName || 'ocr.docx');
-                    }}
-                    className="ui-btn-secondary"
-                  >
-                    {ui.ocrDownloadDocx}
-                  </button>
+                  <>
+                    <button
+                      type="button"
+                      data-testid="ocr-download-docx"
+                      onClick={async () => {
+                        const { triggerBrowserDownload } = await import('@/lib/zipHelper');
+                        triggerBrowserDownload(extraBlob, extraFileName || 'ocr.docx');
+                      }}
+                      className="ui-btn-secondary"
+                    >
+                      {ui.ocrDownloadDocx}
+                    </button>
+                    <DriveSaveButton lang={lang} blob={extraBlob} fileName={extraFileName || 'ocr.docx'} />
+                  </>
                 )}
                 {(tool.id === 'pdf-to-text' || tool.id === 'ocr-pdf') && (
                   <button
