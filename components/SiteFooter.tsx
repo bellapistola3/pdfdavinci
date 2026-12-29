@@ -7,7 +7,7 @@ import { getDictionary } from '@/lib/i18n';
 import { SITE_CONFIG } from '@/lib/siteConfig';
 
 const POPULAR = ['compress-pdf', 'merge-pdf', 'split-pdf', 'pdf-to-word', 'word-to-pdf', 'jpg-to-pdf'];
-const CONVERT = ['pdf-to-jpg', 'pdf-to-png', 'pdf-to-text', 'sign-pdf', 'unlock-pdf', 'rotate-pdf'];
+const CONVERT = ['ocr-pdf', 'pdf-to-jpg', 'pdf-to-png', 'pdf-to-text', 'sign-pdf', 'unlock-pdf'];
 
 export default function SiteFooter({ lang }: { lang: SupportedLang }) {
   const dict = getDictionary(lang);

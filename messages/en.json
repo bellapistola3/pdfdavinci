@@ -16,7 +16,7 @@
     "closeMenu": "Close menu"
   },
   "home": {
-    "metaTitle": "Free Online PDF Tools – 21 Private Browser Tools | PDFDaVinci",
+    "metaTitle": "Free Online PDF Tools – 22 Private Browser Tools | PDFDaVinci",
     "metaDescription": "Merge, split, compress, rotate and convert PDFs free in your browser. No account and no upload: files stay on your device while you work.",
     "h1": "All PDF tools. Free. Your files never leave your device.",
     "subtitle": "Pick a tool, choose a file, and download the result. Nothing is sent to our servers.",
@@ -58,6 +58,7 @@
     "selectMultipleButton": "Select PDFs",
     "selectImagesButton": "Select JPG or PNG",
     "selectDocxButton": "Select DOCX",
+    "selectOcrButton": "Select PDF or images",
     "dragHint": "or drop files here",
     "privacyNote": "Your files are processed in your browser and are never sent to our servers. You can check this yourself in the Network tab.",
     "processing": "Working in your browser…",
@@ -125,7 +126,14 @@
     "previewNext": "Next",
     "previewPage": "Page {n} of {total}",
     "previewEmpty": "There is nothing to show in this preview.",
-    "previewCounts": "{chars} characters · {words} words"
+    "previewCounts": "{chars} characters · {words} words",
+    "ocrLanguage": "Recognition language",
+    "ocrLangBoth": "Bulgarian + English",
+    "ocrLangBg": "Bulgarian",
+    "ocrLangEn": "English",
+    "ocrNote": "OCR reads scans and photos. The engine and language data load only after you start. Files stay in this browser.",
+    "ocrCancel": "Cancel OCR",
+    "ocrDownloadDocx": "Download .docx"
   },
   "tools": {
     "merge-pdf": {
@@ -287,6 +295,14 @@
       "metaDescription": "Make a grayscale PDF free in your browser by redrawing each page as a gray image at 72 DPI. Text will not stay selectable. No upload.",
       "h1": "Grayscale PDF",
       "cta": "Make grayscale"
+    },
+    "ocr-pdf": {
+      "name": "OCR",
+      "shortDesc": "Recognize text in a scanned PDF or photo.",
+      "metaTitle": "OCR – Recognize Text in Scanned PDF | PDFDaVinci",
+      "metaDescription": "OCR a scanned PDF or photo free in your browser. Recognize Bulgarian and English text, copy it, or download .txt. Files are never uploaded.",
+      "h1": "OCR – Recognize Text in Scanned PDF",
+      "cta": "Recognize text"
     },
     "unlock-pdf": {
       "name": "Unlock PDF",

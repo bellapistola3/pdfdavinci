@@ -1479,6 +1479,7 @@ const ARTICLES: Record<string, Record<SupportedLang, ToolArticle>> = {
             "Password-protected PDFs must be unlocked first. The original is not modified. The .docx is not uploaded.",
             "Large files take memory because each page is read in the tab. Above about 200 MB you are warned. If the document is huge, extract the pages you need first.",
             "Scanned PDFs are photographs of paper. If you cannot select text in a PDF viewer, this converter cannot invent the words. OCR is not offered. A mixed file, with a text cover and scanned annexes, will convert only the pages that already have a text layer.",
+            "If the PDF is a scan, use the OCR tool to recognize Bulgarian and English text from the page images. PDF to Word still needs a text layer; OCR is the separate step that reads the photograph of the page.",
             "This is not a certified copy of the PDF. It is a reconstruction for editing. Do not use it as the only record of a signed contract if the visual layout of stamps and signatures must stay exact. In that case keep the PDF, or embed page pictures and still keep the original."
           ]
         },
@@ -1571,6 +1572,7 @@ const ARTICLES: Record<string, Record<SupportedLang, ToolArticle>> = {
             "PDF с парола първо се отключва. Оригиналът не се променя. Файлът .docx не се праща никъде.",
             "Големите файлове искат памет, защото всяка страница се чете в раздела. Над около 200 MB има предупреждение. Ако документът е огромен, първо извлечи нужните страници.",
             "Сканираният PDF е снимка на хартия. Ако в PDF четец не можеш да избереш текст, този конвертор не може да измисли думите. OCR не се предлага. Смесен файл — текстова корица и сканирани приложения — ще превърне само страниците, които вече имат текстов слой.",
+            "Ако PDF е скан, ползвай инструмента OCR, за да разпознаеш български и английски текст от изображенията на страниците. PDF в Word пак иска текстов слой; OCR е отделната стъпка, която чете снимката на страницата.",
             "Това не е заверено копие на PDF. Това е възстановка за редакция. Не го ползвай като единствен запис на подписан договор, ако визуалната подредба на печати и подписи трябва да остане точна. В такъв случай пази PDF или вгради снимки на страниците и пак пази оригинала."
           ]
         },
@@ -3510,6 +3512,128 @@ const ARTICLES: Record<string, Record<SupportedLang, ToolArticle>> = {
           "q": "Какво става с таблиците?",
           "a": "Клетките се записват като редове текст, разделени с черта. Думите в клетките остават, но мрежата на таблицата не се рисува като в Word. За точна мрежа експортирай от Word или LibreOffice."
         }
+      ]
+    }
+  },
+  "ocr-pdf": {
+    "en": {
+      "intro": [
+        "OCR recognizes text in a scanned PDF or a photo. The page is drawn in your browser, then Tesseract reads Bulgarian, English, or both. The recognized text appears in the preview so you can copy it, download a .txt file, or download a simple .docx. Files are never uploaded.",
+        "Use OCR when a PDF is a photograph of paper and you cannot select the words. PDF to Word and PDF to text only read a text layer that is already in the file. OCR is the step that looks at the pixels. It is free, with no sign up and no email.",
+        "Accuracy depends on the scan. Straight, high-contrast pages at about 300 DPI work better than a blurry phone photo taken at an angle. Always read the result before you send it. OCR can miss a digit, split a word, or confuse similar letters."
+      ],
+      "steps": [
+        { "name": "Select a scan or photo", "text": "Choose a scanned PDF, or one or more JPG or PNG images. A PDF with many pages is read page by page. Unlock a password-protected PDF first if the viewer asks for a password." },
+        { "name": "Choose the language", "text": "Bulgarian + English is the default. Choose Bulgarian or English alone if the page is in only one language. The engine and language data load only after you start recognition." },
+        { "name": "Recognize, check, download", "text": "Watch the per-page progress. You can cancel. When the text appears, copy it or download .txt. A .docx download is also offered. Read names, dates and figures against the scan." }
+      ],
+      "sections": [
+        {
+          "heading": "How it works",
+          "paragraphs": [
+            "For a PDF, each page is rendered with the same local PDF reader the other tools use, at up to 300 DPI, clamped if the canvas would be too large for the browser. For a JPG or PNG, the image is drawn onto a canvas. Tesseract.js then recognizes the pixels. Nothing is sent to PDFDaVinci.",
+            "The worker, WebAssembly core and Bulgarian and English language data are served from this site. They load only when you start OCR, not when you open the home page. After recognition, the text is shown in the result preview.",
+            "Page markers such as “--- Page 1 ---” are added so a multi-page scan stays readable. The .docx download writes those same lines as paragraphs. It is a simple Word file of the recognized text, not a reconstruction of the original layout."
+          ]
+        },
+        {
+          "heading": "Scan quality and DPI",
+          "paragraphs": [
+            "OCR likes dark text on a light, even background. Shadows, stamps over letters, and heavy JPEG compression reduce accuracy. If you can rescan, use 300 DPI, keep the page flat, and avoid a flash glare across the text.",
+            "A 72 DPI screenshot of a page is often too small for reliable letters. This tool renders PDF pages at up to 300 DPI for that reason. A phone photo can still work if the text is large, sharp and horizontal.",
+            "If a page is rotated, rotate the PDF first, then run OCR. Sideways text is a common reason for empty or nonsense output. Crop large empty margins if the photo includes the desk around the page."
+          ]
+        },
+        {
+          "heading": "Languages and limits",
+          "paragraphs": [
+            "Supported languages are Bulgarian and English. The default reads both, which helps mixed pages such as a Bulgarian letter with English product names. If the page is only one language, selecting that language can reduce stray characters.",
+            "Handwriting, decorative fonts, and very small print are often wrong. Tables may come out as lines of words without the original grid. OCR does not keep fonts, columns or images in the text file.",
+            "A long scan takes time and memory because each page is drawn and then recognized in the tab. The page warns above about 200 MB. Cancel if you chose the wrong file. Close the tab when you finish."
+          ]
+        },
+        {
+          "heading": "Privacy",
+          "paragraphs": [
+            "The scan stays in your browser. You can confirm that in the Network tab: you should see this site’s scripts, the Tesseract worker, the WebAssembly core and the language data, not your PDF or photo leaving the machine.",
+            "Do not email a confidential scan to support. Describe the problem instead. After you download the .txt or .docx, that file is the copy you keep. Closing the tab drops the in-memory result."
+          ]
+        },
+        {
+          "heading": "After OCR",
+          "paragraphs": [
+            "If you need an editable Word file from a PDF that already has text, use PDF to Word instead. OCR is for pages that are pictures. After you have text, you can paste it into a document or download the simple .docx from this page.",
+            "Keep the original scan. OCR is a reading of the pixels, not a certified copy. Check every figure, date and name before you send the text onward."
+          ]
+        }
+      ],
+      "faq": [
+        { "q": "Does OCR upload my scan?", "a": "No. Pages are rendered and recognized in your browser. The Tesseract engine and language data load from this site after you start. Your PDF or photo is not sent to PDFDaVinci." },
+        { "q": "Which languages can it read?", "a": "Bulgarian, English, or Bulgarian + English together. The default is Bulgarian + English." },
+        { "q": "Will a scan become a perfect Word document?", "a": "No. OCR returns text. Layout, fonts, tables and images are not rebuilt. You can download a simple .docx of the recognized lines, then edit it." },
+        { "q": "What DPI should I use?", "a": "PDF pages are rendered at up to 300 DPI. For a new scan, 300 DPI with even lighting is a good start. A tiny or blurry photo will give weaker text." },
+        { "q": "Can I cancel recognition?", "a": "Yes. Use Cancel OCR while it runs. Finished pages are discarded if you cancel before the result appears." },
+        { "q": "Does it work on a phone or Mac?", "a": "Yes, in a modern browser. A long scan is slower on a phone. Download the result before you switch apps." }
+      ]
+    },
+    "bg": {
+      "intro": [
+        "OCR разпознава текст в сканиран PDF или снимка. Страницата се рисува в браузъра, после Tesseract чете български, английски или и двата езика. Разпознатият текст се показва в прегледа, за да го копираш, да свалиш .txt или прост .docx. Файловете не се качват.",
+        "Ползвай OCR, когато PDF е снимка на хартия и не можеш да маркираш думите. PDF в Word и PDF в текст четат само текстов слой, който вече е във файла. OCR е стъпката, която гледа пикселите. Безплатно е, без регистрация и без имейл.",
+        "Точността зависи от скана. Права страница с добър контраст около 300 DPI работи по-добре от размазана снимка под ъгъл. Винаги прочети резултата, преди да го пратиш. OCR може да пропусне цифра, да разцепи дума или да обърка подобни букви."
+      ],
+      "steps": [
+        { "name": "Избери скан или снимка", "text": "Избери сканиран PDF или една и повече снимки JPG или PNG. PDF с много страници се чете страница по страница. Ако четецът поиска парола, първо отключи файла." },
+        { "name": "Избери езика", "text": "По подразбиране е български + английски. Избери само български или само английски, ако страницата е на един език. Двигателят и езиковите данни се зареждат едва след като пуснеш разпознаването." },
+        { "name": "Разпознай, провери, изтегли", "text": "Гледай напредъка по страници. Можеш да спреш. Когато текстът се появи, копирай го или свали .txt. Има и сваляне на .docx. Свери имена, дати и числа със скана." }
+      ],
+      "sections": [
+        {
+          "heading": "Как работи",
+          "paragraphs": [
+            "При PDF всяка страница се рисува със същия локален четец, който ползват другите инструменти, до 300 DPI, със смаляване ако платното би станало твърде голямо за браузъра. При JPG или PNG изображението се рисува върху платно. После Tesseract.js разпознава пикселите. Нищо не се праща към PDFDaVinci.",
+            "Работникът, ядрото WebAssembly и езиковите данни за български и английски се сервират от този сайт. Зареждат се само когато пуснеш OCR, не когато отвориш началото. След разпознаването текстът се показва в прегледа на резултата.",
+            "Добавят се маркери като „--- Page 1 ---“, за да остане четим многостраничен скан. Свалянето на .docx записва същите редове като абзаци. Това е прост Word файл с разпознатия текст, не възстановка на оригиналната подредба."
+          ]
+        },
+        {
+          "heading": "Качество на скана и DPI",
+          "paragraphs": [
+            "OCR обича тъмен текст върху светъл равен фон. Сенки, печати върху букви и силна JPEG компресия свалят точността. Ако можеш да сканираш отново, ползвай 300 DPI, дръж страницата равна и избягвай отблясък върху текста.",
+            "Екранна снимка на 72 DPI често е твърде дребна за надеждни букви. Затова инструментът рисува PDF страниците до 300 DPI. Снимка от телефон също може да свърши работа, ако текстът е едър, остър и хоризонтален.",
+            "Ако страницата е завъртяна, първо завърти PDF, после пусни OCR. Текст настрани е честа причина за празен или безсмислен резултат. Изрежи големите празни полета, ако снимката включва бюрото около листа."
+          ]
+        },
+        {
+          "heading": "Езици и граници",
+          "paragraphs": [
+            "Поддържат се български и английски. По подразбиране се четат и двата, което помага при смесени страници — българско писмо с английски имена на продукти. Ако страницата е само на един език, изборът само на него може да намали случайните знаци.",
+            "Ръкопис, декоративни шрифтове и много дребен печат често излизат грешно. Таблиците може да станат редове от думи без оригиналната мрежа. OCR не пази шрифтове, колони и картинки в текстовия файл.",
+            "Дълъг скан иска време и памет, защото всяка страница се рисува и после се разпознава в раздела. Страницата предупреждава над около 200 MB. Спри, ако си избрал грешен файл. Затвори раздела, когато приключиш."
+          ]
+        },
+        {
+          "heading": "Поверителност",
+          "paragraphs": [
+            "Сканът остава в браузъра. Можеш да потвърдиш това в раздела Network: трябва да видиш скриптовете на сайта, работника на Tesseract, ядрото WebAssembly и езиковите данни, не твоят PDF или снимка да напускат машината.",
+            "Не пращай поверителен скан на поддръжката. Опиши проблема. След като свалиш .txt или .docx, този файл е копието, което пазиш. Затварянето на раздела маха резултата от паметта."
+          ]
+        },
+        {
+          "heading": "След OCR",
+          "paragraphs": [
+            "Ако ти трябва редактируем Word от PDF, в който вече има текст, ползвай PDF в Word. OCR е за страници, които са картинки. След като имаш текст, можеш да го поставиш в документ или да свалиш простия .docx от тази страница.",
+            "Пази оригиналния скан. OCR е прочит на пикселите, не заверено копие. Провери всяко число, дата и име, преди да пратиш текста нататък."
+          ]
+        }
+      ],
+      "faq": [
+        { "q": "OCR качва ли скана ми?", "a": "Не. Страниците се рисуват и разпознават в браузъра. Двигателят Tesseract и езиковите данни се зареждат от този сайт след старт. PDF или снимката не се пращат към PDFDaVinci." },
+        { "q": "Кои езици чете?", "a": "Български, английски или български + английски заедно. По подразбиране е български + английски." },
+        { "q": "Сканът ще стане ли безупречен Word документ?", "a": "Не. OCR връща текст. Подредбата, шрифтовете, таблиците и картинките не се възстановяват. Можеш да свалиш прост .docx с разпознатите редове и после да го редактираш." },
+        { "q": "Какво DPI да ползвам?", "a": "PDF страниците се рисуват до 300 DPI. За нов скан 300 DPI с равна светлина е добра основа. Дребна или размазана снимка дава по-слаб текст." },
+        { "q": "Мога ли да спра разпознаването?", "a": "Да. Ползвай Спри OCR, докато работи. Готовите страници се махат, ако спреш преди да се появи резултатът." },
+        { "q": "Работи ли на телефон или Mac?", "a": "Да, в съвременен браузър. Дълъг скан е по-бавен на телефон. Свали резултата, преди да смениш приложението." }
       ]
     }
   }

@@ -30,6 +30,7 @@ const EN_GUIDES: Record<string, string[]> = {
   'remove-metadata': ['is-it-safe', 'pdf-to-text'],
   'grayscale-pdf': ['which-dpi', 'is-it-safe'],
   'unlock-pdf': ['is-it-safe', 'pdf-to-word', 'pdf-to-text'],
+  'ocr-pdf': ['is-it-safe', 'pdf-to-word', 'pdf-to-text'],
 };
 
 export function relatedGuideSlugs(lang: SupportedLang, toolId: string): string[] {

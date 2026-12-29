@@ -189,7 +189,7 @@ const pages: Record<string, SitePage> = {
     ],
   },
   'bg/instrumenti': {
-    metaTitle: 'Безплатни онлайн PDF инструменти – 21 в браузъра | PDFDaVinci',
+    metaTitle: 'Безплатни онлайн PDF инструменти – 22 в браузъра | PDFDaVinci',
     metaDescription: 'Всеки PDF инструмент в PDFDaVinci, подреден по това какво прави. Работи в браузъра и има своя страница на български и английски.',
     h1: 'Всички инструменти',
     alternate: { en: '/en/tools/', bg: '/bg/instrumenti/' },

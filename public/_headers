@@ -18,6 +18,9 @@
 /pdf.worker.min.js
   Cache-Control: public, max-age=604800
 
+/tesseract/*
+  Cache-Control: public, max-age=604800
+
 /og-cover.png
   Cache-Control: public, max-age=604800
 

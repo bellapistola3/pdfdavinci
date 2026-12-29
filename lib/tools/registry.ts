@@ -18,7 +18,7 @@ export interface ToolRegistryEntry {
   legacyRedirects: string[];
   relatedIds: string[];
   accentHex: string;
-  input: 'pdf' | 'images' | 'docx';
+  input: 'pdf' | 'images' | 'docx' | 'pdf_or_image';
   multiple: boolean;
   synonyms: Record<SupportedLang, string[]>;
 }
@@ -95,6 +95,18 @@ export const TOOL_REGISTRY: ToolRegistryEntry[] = [
     input: 'images',
     multiple: true,
     synonyms: { en: ['png to pdf', 'image to pdf', 'photo to pdf'], bg: ['снимка в pdf', 'png в pdf'] },
+  },
+  {
+    id: 'ocr-pdf',
+    category: 'convert_from_pdf',
+    status: 'ready',
+    slugs: { en: 'ocr-pdf', bg: 'ocr-razpoznavane-na-tekst' },
+    legacyRedirects: [],
+    relatedIds: ['pdf-to-word', 'pdf-to-text', 'pdf-to-jpg', 'word-to-pdf'],
+    accentHex: '#0F766E',
+    input: 'pdf_or_image',
+    multiple: true,
+    synonyms: { en: ['ocr', 'recognize text', 'scanned pdf'], bg: ['разпознаване на текст', 'сканиран pdf', 'ocr'] },
   },
   {
     id: 'pdf-to-jpg',

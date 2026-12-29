@@ -54,6 +54,7 @@ const ICONS: Record<string, LucideIcon> = {
   'remove-metadata': Eraser,
   'grayscale-pdf': Contrast,
   'unlock-pdf': LockKeyhole,
+  'ocr-pdf': FileText,
 };
 
 const CATEGORY_BADGE: Record<ToolCategory, string> = {

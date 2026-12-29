@@ -91,6 +91,8 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
   const isMultiFile = tool.multiple;
   const isImageInput = tool.input === 'images';
   const isDocxInput = tool.input === 'docx';
+  const isOcrInput = tool.input === 'pdf_or_image';
+  const abortRef = React.useRef<AbortController | null>(null);
 
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -99,6 +101,8 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
   const [resultSummary, setResultSummary] = useState<string | null>(null);
   const [resultBlob, setResultBlob] = useState<Blob | null>(null);
   const [resultFileName, setResultFileName] = useState('output.pdf');
+  const [extraBlob, setExtraBlob] = useState<Blob | null>(null);
+  const [extraFileName, setExtraFileName] = useState('');
   const [extractedText, setExtractedText] = useState('');
   const [copied, setCopied] = useState(false);
   const [downloaded, setDownloaded] = useState(false);
@@ -125,6 +129,7 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
     watermarkText: '',
     signText: '',
     cropMarginMm: 10,
+    ocrLang: 'bul+eng',
   });
 
   useEffect(() => {
@@ -164,6 +169,11 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
             setErrorMsg(`"${file.name}": ${dict.dropzone.invalidType}`);
             return;
           }
+        } else if (isOcrInput) {
+          if (kind !== 'pdf' && kind !== 'jpeg' && kind !== 'png') {
+            setErrorMsg(`"${file.name}": ${dict.dropzone.invalidType}`);
+            return;
+          }
         } else if (isDocxInput) {
           const docxName = file.name.toLowerCase().endsWith('.docx');
           if (kind !== 'zip' || !docxName) {
@@ -183,7 +193,7 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
       track('file_selected', { tool: tool.id, count: valid.length });
       setSelectedFiles((prev) => (isMultiFile ? [...prev, ...valid] : [valid[0]]));
     },
-    [dict.dropzone.invalidType, isDocxInput, isImageInput, isMultiFile, tool.id, ui.tooLarge]
+    [dict.dropzone.invalidType, isDocxInput, isImageInput, isMultiFile, isOcrInput, tool.id, ui.tooLarge]
   );
 
   useEffect(() => {
@@ -227,26 +237,33 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
     setStatusText(dict.dropzone.processing);
     track('tool_started', { tool: tool.id });
     const started = performance.now();
+    const controller = new AbortController();
+    abortRef.current = controller;
     try {
       const result = await executeTool(
         tool.id,
         selectedFiles,
         lang,
         { ...options, pageOrder, deletePages },
-        setStatusText
+        setStatusText,
+        controller.signal
       );
       setResultBlob(result.blob);
       setResultFileName(result.fileName);
       setResultSummary(result.summary);
       setExtractedText(result.text || '');
+      setExtraBlob(result.extraBlob || null);
+      setExtraFileName(result.extraFileName || '');
       track('tool_succeeded', { tool: tool.id, ms: Math.round(performance.now() - started) });
       const uses = Number(window.localStorage.getItem('pdfdavinci_success_count') || '0') + 1;
       window.localStorage.setItem('pdfdavinci_success_count', String(uses));
       setShowHomeHint(uses >= 2);
     } catch (err) {
       track('tool_failed', { tool: tool.id });
-      setErrorMsg(err instanceof Error ? err.message : ui.failed);
+      const message = err instanceof Error ? err.message : ui.failed;
+      setErrorMsg(message === 'OCR cancelled' ? (lang === 'bg' ? 'Разпознаването е спряно.' : 'OCR cancelled.') : message);
     } finally {
+      abortRef.current = null;
       setIsProcessing(false);
       setStatusText('');
     }
@@ -265,13 +282,15 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
     [tool.id]
   );
 
-  const selectLabel = isImageInput
-    ? dict.dropzone.selectImagesButton
-    : isDocxInput
-      ? dict.dropzone.selectDocxButton
-      : isMultiFile
-        ? dict.dropzone.selectMultipleButton
-        : dict.dropzone.selectButton;
+  const selectLabel = isOcrInput
+    ? dict.dropzone.selectOcrButton
+    : isImageInput
+      ? dict.dropzone.selectImagesButton
+      : isDocxInput
+        ? dict.dropzone.selectDocxButton
+        : isMultiFile
+          ? dict.dropzone.selectMultipleButton
+          : dict.dropzone.selectButton;
 
   const step = resultBlob ? 3 : selectedFiles.length > 0 ? 2 : 1;
   const steps = [
@@ -320,7 +339,7 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
             data-testid="tool-file-input"
             type="file"
             multiple={isMultiFile}
-            accept={isImageInput ? 'image/jpeg,image/png,.jpg,.jpeg,.png' : isDocxInput ? '.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document' : 'application/pdf,.pdf'}
+            accept={isOcrInput ? 'application/pdf,.pdf,image/jpeg,image/png,.jpg,.jpeg,.png' : isImageInput ? 'image/jpeg,image/png,.jpg,.jpeg,.png' : isDocxInput ? '.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document' : 'application/pdf,.pdf'}
             onChange={(event) => handleFilesAdded(event.target.files)}
             className="sr-only"
           />
@@ -589,17 +608,47 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
               {tool.id === 'remove-metadata' && <p className="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700">{ui.metadataNote}</p>}
               {tool.id === 'pdf-to-word' && <p className="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700">{ui.wordNote}</p>}
 
+              {tool.id === 'ocr-pdf' && (
+                <OptionCard>
+                  <ChoiceField
+                    testId="ocr-lang"
+                    label={ui.ocrLanguage}
+                    value={options.ocrLang ?? 'bul+eng'}
+                    onChange={(ocrLang) => setOptions({ ...options, ocrLang })}
+                    options={[
+                      { value: 'bul+eng', label: ui.ocrLangBoth },
+                      { value: 'bul', label: ui.ocrLangBg },
+                      { value: 'eng', label: ui.ocrLangEn },
+                    ]}
+                  />
+                  <p className="text-xs font-medium text-slate-600">{ui.ocrNote}</p>
+                </OptionCard>
+              )}
+
               <div className="tool-actions sticky bottom-0 z-20 -mx-4 flex items-center justify-center gap-3 border-t border-slate-200 bg-white/95 px-4 py-3 backdrop-blur sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0">
                 <button type="button" data-testid="tool-run" disabled={isProcessing} onClick={handleRunTool} className="ui-btn">
                   {isProcessing ? statusText || dict.dropzone.processing : toolStrings.cta}
                 </button>
+                {tool.id === 'ocr-pdf' && isProcessing && (
+                  <button
+                    type="button"
+                    data-testid="ocr-cancel"
+                    onClick={() => abortRef.current?.abort()}
+                    className="ui-btn-secondary"
+                  >
+                    {ui.ocrCancel}
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => {
+                    abortRef.current?.abort();
                     setSelectedFiles([]);
                     setResultBlob(null);
                     setResultSummary(null);
                     setExtractedText('');
+                    setExtraBlob(null);
+                    setExtraFileName('');
                     setErrorMsg(null);
                     setPageOrder([]);
                     setDeletePages([]);
@@ -635,7 +684,20 @@ export default function ToolShell({ lang, tool }: ToolShellProps) {
                 <button type="button" data-testid="tool-download" onClick={handleDownload} className="inline-flex min-h-12 items-center rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-emerald-800">
                   {ui.download}
                 </button>
-                {tool.id === 'pdf-to-text' && (
+                {tool.id === 'ocr-pdf' && extraBlob && (
+                  <button
+                    type="button"
+                    data-testid="ocr-download-docx"
+                    onClick={async () => {
+                      const { triggerBrowserDownload } = await import('@/lib/zipHelper');
+                      triggerBrowserDownload(extraBlob, extraFileName || 'ocr.docx');
+                    }}
+                    className="ui-btn-secondary"
+                  >
+                    {ui.ocrDownloadDocx}
+                  </button>
+                )}
+                {(tool.id === 'pdf-to-text' || tool.id === 'ocr-pdf') && (
                   <button
                     type="button"
                     onClick={async () => {

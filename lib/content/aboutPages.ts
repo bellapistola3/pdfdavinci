@@ -40,7 +40,7 @@ const ABOUT: Record<SupportedLang, AboutPageContent> = {
     who: [
       'DimoFF Solution is a small, independent team of software engineers. We were tired of bloated PDF sites that ask for an account, stamp a watermark on the file, stop you after two documents a day, or upload a contract to a remote server just to turn a page. Those limits get in the way of real work. We wanted a quieter toolkit: open a file, finish the job, download the result, and keep the original on the device in front of you.',
       'So we built the set we needed ourselves: compress, merge, split, convert, sign, unlock, and the other everyday PDF jobs. When the tools were useful enough for our own week, we published PDFDaVinci and kept it free.',
-      'We are engineers who still use these pages. The product stays practical: 21 tools, English and Bulgarian, phone, tablet, and desktop, and no account wall.',
+      'We are engineers who still use these pages. The product stays practical: 22 tools, English and Bulgarian, phone, tablet, and desktop, and no account wall.',
     ],
     privacyTitle: 'Why everything runs in your browser',
     privacy: [
@@ -62,7 +62,7 @@ const ABOUT: Record<SupportedLang, AboutPageContent> = {
       },
       {
         title: 'Built for real work',
-        body: '21 practical tools that work cleanly on a phone, a tablet, and a desktop, in English and Bulgarian.',
+        body: '22 practical tools that work cleanly on a phone, a tablet, and a desktop, in English and Bulgarian.',
       },
       {
         title: 'Honest and transparent',
@@ -71,11 +71,11 @@ const ABOUT: Record<SupportedLang, AboutPageContent> = {
     ],
     offersTitle: 'What PDFDaVinci offers today',
     offers: [
-      'Today PDFDaVinci offers 21 practical tools in English and Bulgarian. Organizing tools merge, split, reorder, extract, delete, and rotate pages. Conversion tools move between PDF, Word, JPG, PNG, and plain text. Compression reduces size when the file allows it. Signing and securing tools add a visual signature, unlock a file whose password you already know, flatten annotations, and remove stored metadata.',
+      'Today PDFDaVinci offers 22 practical tools in English and Bulgarian. Organizing tools merge, split, reorder, extract, delete, and rotate pages. Conversion tools move between PDF, Word, JPG, PNG, and plain text. Compression reduces size when the file allows it. Signing and securing tools add a visual signature, unlock a file whose password you already know, flatten annotations, and remove stored metadata.',
       'Each tool has its own page, a short explanation of what it can and cannot do, and a result you can inspect before you download. Start from the tools hub, or read a guide if you want the longer explanation of a workflow.',
     ],
     toolsHref: '/en/tools/',
-    toolsLabel: 'Browse all 21 tools',
+    toolsLabel: 'Browse all 22 tools',
     guidesHref: '/en/guides/',
     guidesLabel: 'Read the guides',
     contactTitle: 'Get in touch',
@@ -96,7 +96,7 @@ const ABOUT: Record<SupportedLang, AboutPageContent> = {
     who: [
       'DimoFF Solution е малък независим екип от софтуерни инженери. Омръзнаха ни сайтовете за PDF, които искат регистрация, слагат воден знак, спират те след два файла на ден или качват договор на чужд сървър само за да завъртиш една страница. Тези ограничения пречат на истинската работа. Искахме по-тих набор: отваряш файла, свършваш задачата, изтегляш резултата и оригиналът остава на устройството пред теб.',
       'Затова събрахме инструментите, които ни трябваха. Компресирай сканиран файл, преди да го пратиш по имейл. Обедини няколко подписани страници. Раздели дълъг доклад. Превърни PDF в Word или Word в PDF. Направи PDF от снимки и снимки от страниците на PDF. Подпиши, отключи, завърти, изрежи, номерирай и изчисти метаданните. Когато инструментите вече вършеха работа през нашата седмица, пуснахме PDFDaVinci и го оставихме безплатен.',
-      'Не сме голяма фирма за конвертиране. Ние сме инженери, които още ползват тези страници. Затова продуктът остава практичен: 21 инструмента, на български и английски, на телефон, таблет и компютър, без стена за профил.',
+      'Не сме голяма фирма за конвертиране. Ние сме инженери, които още ползват тези страници. Затова продуктът остава практичен: 22 инструмента, на български и английски, на телефон, таблет и компютър, без стена за профил.',
     ],
     privacyTitle: 'Защо всичко работи в браузъра',
     privacy: [
@@ -118,7 +118,7 @@ const ABOUT: Record<SupportedLang, AboutPageContent> = {
       },
       {
         title: 'Направени за реална работа',
-        body: '21 практични инструмента, които работят чисто на телефон, таблет и компютър, на български и английски.',
+        body: '22 практични инструмента, които работят чисто на телефон, таблет и компютър, на български и английски.',
       },
       {
         title: 'Честно и прозрачно',
@@ -127,11 +127,11 @@ const ABOUT: Record<SupportedLang, AboutPageContent> = {
     ],
     offersTitle: 'Какво предлага PDFDaVinci днес',
     offers: [
-      'Днес PDFDaVinci предлага 21 практични инструмента на български и английски. Инструментите за подреждане обединяват, разделят, пренареждат, извличат, изтриват и завъртат страници. Конвертирането мести между PDF, Word, JPG, PNG и обикновен текст. Компресията намалява размера, когато файлът го позволява. Подписът и защитата слагат визуален подпис, отключват файл, чиято парола вече знаеш, махат анотации и чистят записаните метаданни.',
+      'Днес PDFDaVinci предлага 22 практични инструмента на български и английски. Инструментите за подреждане обединяват, разделят, пренареждат, извличат, изтриват и завъртат страници. Конвертирането мести между PDF, Word, JPG, PNG и обикновен текст. Компресията намалява размера, когато файлът го позволява. Подписът и защитата слагат визуален подпис, отключват файл, чиято парола вече знаеш, махат анотации и чистят записаните метаданни.',
       'Всеки инструмент има своя страница, кратко обяснение какво може и какво не може, и резултат, който можеш да прегледаш преди да го изтеглиш. Започни от всички инструменти или прочети ръководство, ако искаш по-дългото обяснение на дадена задача.',
     ],
     toolsHref: '/bg/instrumenti/',
-    toolsLabel: 'Виж всичките 21 инструмента',
+    toolsLabel: 'Виж всичките 22 инструмента',
     guidesHref: '/bg/ruchovodstva/',
     guidesLabel: 'Прочети ръководствата',
     contactTitle: 'Връзка с нас',

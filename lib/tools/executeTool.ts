@@ -24,6 +24,7 @@ export interface ToolOptions {
   watermarkText: string;
   signText: string;
   cropMarginMm: number;
+  ocrLang: 'bul+eng' | 'bul' | 'eng';
 }
 
 export interface ToolRunResult {
@@ -31,6 +32,8 @@ export interface ToolRunResult {
   fileName: string;
   summary: string;
   text?: string;
+  extraBlob?: Blob;
+  extraFileName?: string;
 }
 
 function rangeFailure(err: unknown, lang: SupportedLang): Error | null {
@@ -107,9 +110,40 @@ export async function executeTool(
   files: File[],
   lang: SupportedLang,
   options: ToolOptions,
-  onProgress: (text: string) => void
+  onProgress: (text: string) => void,
+  signal?: AbortSignal
 ): Promise<ToolRunResult> {
   if (files.length === 0) throw new Error(lang === 'bg' ? 'Първо избери файл.' : 'Select a file first.');
+
+  if (toolId === 'ocr-pdf') {
+    const { recognizeFiles, ocrTextToDocxBlob } = await import('@/lib/engines/ocr');
+    const text = await recognizeFiles(
+      files,
+      options.ocrLang || 'bul+eng',
+      (progress) => {
+        if (progress.page > 0) {
+          onProgress(
+            lang === 'bg'
+              ? `Страница ${progress.page} от ${progress.total}`
+              : `Page ${progress.page} of ${progress.total}`
+          );
+        } else if (progress.status) {
+          onProgress(progress.status);
+        }
+      },
+      signal
+    );
+    const extraBlob = await ocrTextToDocxBlob(text);
+    const base = (files[0].name.replace(/\.[^.]+$/, '') || 'document');
+    return {
+      blob: new Blob([text], { type: 'text/plain;charset=utf-8' }),
+      fileName: `${base}-ocr.txt`,
+      summary: lang === 'bg' ? 'разпознат текст' : 'recognized text',
+      text,
+      extraBlob,
+      extraFileName: `${base}-ocr.docx`,
+    };
+  }
 
   const needsPdf = toolId !== 'jpg-to-pdf' && toolId !== 'word-to-pdf';
   const prepared = needsPdf ? await Promise.all(files.map((file) => preparePdf(file, options.password, lang))) : files;
