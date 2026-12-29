@@ -1,0 +1,16 @@
+<!doctype html>
+<html>
+  <body>
+    <script type="module">
+      import { htmlToPdf } from '/lib/engines/htmlToPdf.ts';
+      window.runHtmlToPdf = async (html) => {
+        const font = await fetch('/standard_fonts/LiberationSans-Regular.ttf').then((response) => response.arrayBuffer());
+        const result = await htmlToPdf(html, font, 15);
+        let binary = '';
+        const bytes = result.bytes;
+        for (let i = 0; i < bytes.length; i += 1) binary += String.fromCharCode(bytes[i]);
+        return btoa(binary);
+      };
+    </script>
+  </body>
+</html>

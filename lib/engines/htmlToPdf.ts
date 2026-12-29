@@ -1,158 +1,165 @@
 import fontkit from '@pdf-lib/fontkit';
-import { PDFDocument, rgb, type PDFFont } from 'pdf-lib';
+import { PDFDocument, rgb } from 'pdf-lib';
 
 const PAGE_W = 595.28;
 const PAGE_H = 841.89;
+const CSS_PX_PER_IN = 96;
 
 export interface HtmlToPdfResult {
   bytes: Uint8Array;
   skippedImages: number;
 }
 
-function decode(value: string): string {
-  return value
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)));
+function sanitizeHtml(html: string): string {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/gi, '')
+    .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '');
 }
 
-function stripTags(html: string): string {
-  return decode(
-    html
-      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-      .replace(/<br\s*\/?>/gi, '\n')
-      .replace(/<\/(p|div|h[1-6]|li|tr)>/gi, '\n')
-      .replace(/<[^>]+>/g, ' ')
-      .replace(/[ \t]+\n/g, '\n')
-      .replace(/\n{3,}/g, '\n\n')
-      .replace(/[ \t]{2,}/g, ' ')
-      .trim()
-  );
+function countSkippedImages(doc: Document): number {
+  return [...doc.images].filter((img) => {
+    const src = img.getAttribute('src') || '';
+    if (!src || src.startsWith('data:')) return img.naturalWidth === 0 && src.length > 0;
+    return img.naturalWidth === 0;
+  }).length;
 }
 
-function wrap(font: PDFFont, text: string, size: number, maxWidth: number): string[] {
-  const lines: string[] = [];
-  for (const paragraph of text.split('\n')) {
-    if (!paragraph.trim()) {
-      lines.push('');
-      continue;
-    }
-    const words = paragraph.split(/\s+/);
-    let current = '';
-    for (const word of words) {
-      const next = current ? `${current} ${word}` : word;
-      if (font.widthOfTextAtSize(next, size) <= maxWidth) current = next;
-      else {
-        if (current) lines.push(current);
-        current = word;
-      }
-    }
-    if (current) lines.push(current);
-  }
-  return lines;
-}
-
-async function imageFromSrc(src: string): Promise<{ bytes: Uint8Array; kind: 'png' | 'jpg' } | null> {
-  if (src.startsWith('data:image/png;base64,')) {
-    const binary = atob(src.slice('data:image/png;base64,'.length));
-    const bytes = new Uint8Array(binary.length);
-    for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
-    return { bytes, kind: 'png' };
-  }
-  if (/^data:image\/jpe?g;base64,/i.test(src)) {
-    const binary = atob(src.split(',')[1] || '');
-    const bytes = new Uint8Array(binary.length);
-    for (let i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
-    return { bytes, kind: 'jpg' };
-  }
-  if (typeof fetch !== 'function') return null;
-  try {
-    const response = await fetch(src, { mode: 'cors' });
-    if (!response.ok) return null;
-    const type = response.headers.get('content-type') || '';
-    const bytes = new Uint8Array(await response.arrayBuffer());
-    if (type.includes('png') || src.toLowerCase().includes('.png')) return { bytes, kind: 'png' };
-    if (type.includes('jpeg') || type.includes('jpg') || /\.jpe?g/i.test(src)) return { bytes, kind: 'jpg' };
-  } catch {
-    return null;
-  }
-  return null;
-}
-
-async function renderInSandbox(html: string): Promise<string> {
-  if (typeof document === 'undefined') return html;
-  const iframe = document.createElement('iframe');
-  iframe.setAttribute('sandbox', 'allow-same-origin');
-  iframe.setAttribute('title', 'HTML preview');
-  iframe.style.cssText = 'position:fixed;left:-12000px;top:0;width:794px;height:1123px;border:0;';
-  document.body.appendChild(iframe);
-  const loaded = new Promise<void>((resolve) => {
+async function waitForFrame(iframe: HTMLIFrameElement): Promise<Document> {
+  await new Promise<void>((resolve) => {
     iframe.onload = () => resolve();
     window.setTimeout(() => resolve(), 2500);
   });
-  iframe.srcdoc = html;
-  await loaded;
-  const serialized = iframe.contentDocument?.documentElement?.outerHTML || html;
-  iframe.remove();
-  return serialized;
+  const doc = iframe.contentDocument;
+  if (!doc) throw new Error('The HTML preview frame did not load.');
+  const images = [...doc.images];
+  await Promise.all(
+    images.map(
+      (img) =>
+        img.complete
+          ? Promise.resolve()
+          : new Promise<void>((resolve) => {
+              img.onload = () => resolve();
+              img.onerror = () => resolve();
+            })
+    )
+  );
+  if (doc.fonts?.ready) await doc.fonts.ready;
+  return doc;
+}
+
+interface TextPiece {
+  text: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+function collectText(doc: Document): TextPiece[] {
+  const pieces: TextPiece[] = [];
+  const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
+  let node = walker.nextNode();
+  while (node) {
+    const text = node.textContent || '';
+    if (text.trim()) {
+      const range = doc.createRange();
+      range.selectNodeContents(node);
+      for (const rect of [...range.getClientRects()]) {
+        if (rect.width < 1 || rect.height < 1) continue;
+        pieces.push({ text: text.replace(/\s+/g, ' ').trim(), x: rect.left, y: rect.top, width: rect.width, height: rect.height });
+      }
+    }
+    node = walker.nextNode();
+  }
+  return pieces;
 }
 
 /**
- * Turn HTML into a paginated A4 PDF with selectable text.
- * In the browser the markup is first placed in a sandboxed iframe.
- * Remote images load only when the other site allows the browser to read them.
+ * Render sanitized HTML in a sandboxed iframe, capture the layout as A4 page
+ * images, and place an invisible selectable text layer over each page.
  */
 export async function htmlToPdf(
   html: string,
   fontBytes: ArrayBuffer | Uint8Array,
   marginMm = 15
 ): Promise<HtmlToPdfResult> {
-  const rendered = await renderInSandbox(html);
-  html = rendered;
+  if (typeof document === 'undefined') {
+    throw new Error('HTML to PDF needs a browser so the page layout can be drawn.');
+  }
+  const margin = Math.max(8, Math.min(30, marginMm)) * 2.83465;
+  const contentW = PAGE_W - margin * 2;
+  const contentH = PAGE_H - margin * 2;
+  const cssWidth = Math.round((contentW / 72) * CSS_PX_PER_IN);
+  const cssPageHeight = Math.round((contentH / 72) * CSS_PX_PER_IN);
+
+  const iframe = document.createElement('iframe');
+  iframe.setAttribute('sandbox', 'allow-same-origin');
+  iframe.setAttribute('title', 'HTML preview');
+  iframe.style.cssText = `position:fixed;left:-12000px;top:0;width:${cssWidth}px;height:${cssPageHeight}px;border:0;background:#fff;`;
+  document.body.appendChild(iframe);
+  iframe.srcdoc = sanitizeHtml(html);
+  const frameDoc = await waitForFrame(iframe);
+  const skippedImages = countSkippedImages(frameDoc);
+  const textPieces = collectText(frameDoc);
+  const scrollHeight = Math.max(frameDoc.documentElement.scrollHeight, frameDoc.body.scrollHeight, cssPageHeight);
+
+  const html2canvas = (await import('html2canvas')).default;
+  const scale = 2;
+  const canvas = await html2canvas(frameDoc.body, {
+    scale,
+    backgroundColor: '#ffffff',
+    useCORS: true,
+    width: cssWidth,
+    height: scrollHeight,
+    windowWidth: cssWidth,
+    windowHeight: scrollHeight,
+  });
+  iframe.remove();
+
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
   const font = await doc.embedFont(fontBytes, { subset: true });
-  const margin = Math.max(8, Math.min(30, marginMm)) * 2.83465;
-  const maxWidth = PAGE_W - margin * 2;
-  let page = doc.addPage([PAGE_W, PAGE_H]);
-  let y = PAGE_H - margin;
-  let skippedImages = 0;
+  const pageSlice = cssPageHeight * scale;
+  const pageCount = Math.max(1, Math.ceil(canvas.height / pageSlice));
 
-  const images = [...html.matchAll(/<img\b[^>]*src=["']([^"']+)["'][^>]*>/gi)];
-  for (const image of images) {
-    const loaded = await imageFromSrc(image[1]);
-    if (!loaded) {
-      skippedImages += 1;
-      continue;
-    }
-    try {
-      const embedded = loaded.kind === 'png' ? await doc.embedPng(loaded.bytes) : await doc.embedJpg(loaded.bytes);
-      const scale = Math.min(1, maxWidth / embedded.width, 220 / embedded.height);
-      const w = embedded.width * scale;
-      const h = embedded.height * scale;
-      if (y - h < margin) {
-        page = doc.addPage([PAGE_W, PAGE_H]);
-        y = PAGE_H - margin;
+  for (let index = 0; index < pageCount; index += 1) {
+    const slice = document.createElement('canvas');
+    slice.width = canvas.width;
+    slice.height = Math.min(pageSlice, canvas.height - index * pageSlice);
+    const ctx = slice.getContext('2d');
+    if (!ctx) throw new Error('The page image could not be drawn.');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, slice.width, slice.height);
+    ctx.drawImage(canvas, 0, index * pageSlice, canvas.width, slice.height, 0, 0, canvas.width, slice.height);
+    const png = slice.toDataURL('image/png');
+    const bytes = Uint8Array.from(atob(png.split(',')[1] || ''), (ch) => ch.charCodeAt(0));
+    const image = await doc.embedPng(bytes);
+    const page = doc.addPage([PAGE_W, PAGE_H]);
+    const drawH = (slice.height / scale) * (contentW / cssWidth);
+    page.drawImage(image, { x: margin, y: PAGE_H - margin - drawH, width: contentW, height: drawH });
+
+    const pageTop = index * cssPageHeight;
+    const pageBottom = pageTop + cssPageHeight;
+    for (const piece of textPieces) {
+      if (piece.y + piece.height < pageTop || piece.y > pageBottom) continue;
+      const x = margin + (piece.x / cssWidth) * contentW;
+      const top = piece.y - pageTop;
+      const y = PAGE_H - margin - ((top + piece.height * 0.8) / cssPageHeight) * contentH;
+      const size = Math.max(6, (piece.height / cssPageHeight) * contentH * 0.8);
+      try {
+        page.drawText(piece.text, {
+          x,
+          y,
+          size,
+          font,
+          color: rgb(0, 0, 0),
+          opacity: 0,
+          maxWidth: Math.max(8, (piece.width / cssWidth) * contentW),
+        });
+      } catch {
+        // A glyph the embedded font cannot draw is left to the page image.
       }
-      page.drawImage(embedded, { x: margin, y: y - h, width: w, height: h });
-      y -= h + 10;
-    } catch {
-      skippedImages += 1;
     }
-  }
-
-  const text = stripTags(html);
-  for (const line of wrap(font, text || ' ', 11, maxWidth)) {
-    if (y < margin + 14) {
-      page = doc.addPage([PAGE_W, PAGE_H]);
-      y = PAGE_H - margin;
-    }
-    if (line) page.drawText(line, { x: margin, y: y - 11, size: 11, font, color: rgb(0.1, 0.12, 0.16) });
-    y -= 15;
   }
 
   return { bytes: await doc.save(), skippedImages };

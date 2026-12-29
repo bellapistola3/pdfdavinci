@@ -110,6 +110,13 @@ async function fontBytes(): Promise<Uint8Array> {
   return new Uint8Array(await response.arrayBuffer());
 }
 
+async function fontFile(name: string): Promise<Uint8Array> {
+  const { withBase } = await import('@/lib/basePath');
+  const response = await fetch(withBase(`/standard_fonts/${name}`));
+  if (!response.ok) throw new Error('The font for page text could not be loaded.');
+  return new Uint8Array(await response.arrayBuffer());
+}
+
 export async function executeTool(
   toolId: string,
   files: File[],
@@ -158,6 +165,7 @@ export async function executeTool(
     const { excelBufferToPdf } = await import('@/lib/engines/excelToPdf');
     const bytes = await excelBufferToPdf(await files[0].arrayBuffer(), {
       fontBytes: await fontBytes(),
+      boldFontBytes: await fontFile('LiberationSans-Bold.ttf'),
       sheetName: options.excelSheet || 'all',
       orientation: options.excelOrientation || 'portrait',
     });
@@ -182,7 +190,12 @@ export async function executeTool(
   if (toolId === 'powerpoint-to-pdf') {
     onProgress(lang === 'bg' ? 'Четене на слайдовете…' : 'Reading the slides…');
     const { pptxBufferToPdf } = await import('@/lib/engines/powerpointToPdf');
-    const bytes = await pptxBufferToPdf(await files[0].arrayBuffer(), await fontBytes());
+    const bytes = await pptxBufferToPdf(await files[0].arrayBuffer(), {
+      regular: await fontBytes(),
+      bold: await fontFile('LiberationSans-Bold.ttf'),
+      italic: await fontFile('LiberationSans-Italic.ttf'),
+      boldItalic: await fontFile('LiberationSans-BoldItalic.ttf'),
+    });
     const base = files[0].name.replace(/\.[^.]+$/, '') || 'slides';
     return pdfBlob(bytes, `${base}.pdf`, lang === 'bg' ? 'слайдовете са страници' : 'slides became pages');
   }

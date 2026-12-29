@@ -11,6 +11,7 @@ import { pptxBufferToPdf } from '../lib/engines/powerpointToPdf';
 import { htmlToPdf } from '../lib/engines/htmlToPdf';
 
 const fontBytes = fs.readFileSync(path.join(process.cwd(), 'public/standard_fonts/LiberationSans-Regular.ttf'));
+const boldFontBytes = fs.readFileSync(path.join(process.cwd(), 'public/standard_fonts/LiberationSans-Bold.ttf'));
 const PNG = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
   'base64'
@@ -89,6 +90,65 @@ async function makePptx(): Promise<ArrayBuffer> {
 </Relationships>`
   );
   zip.file(
+    'ppt/theme/theme1.xml',
+    `<?xml version="1.0" encoding="UTF-8"?>
+<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="Test">
+  <a:themeElements>
+    <a:clrScheme name="Test">
+      <a:dk1><a:srgbClr val="000000"/></a:dk1>
+      <a:lt1><a:srgbClr val="FFFFFF"/></a:lt1>
+      <a:dk2><a:srgbClr val="1F2937"/></a:dk2>
+      <a:lt2><a:srgbClr val="F8FAFC"/></a:lt2>
+      <a:accent1><a:srgbClr val="0F766E"/></a:accent1>
+      <a:accent2><a:srgbClr val="C2410C"/></a:accent2>
+      <a:accent3><a:srgbClr val="1D4ED8"/></a:accent3>
+      <a:accent4><a:srgbClr val="7C3AED"/></a:accent4>
+      <a:accent5><a:srgbClr val="BE123C"/></a:accent5>
+      <a:accent6><a:srgbClr val="0369A1"/></a:accent6>
+      <a:hlink><a:srgbClr val="1D4ED8"/></a:hlink>
+      <a:folHlink><a:srgbClr val="6D28D9"/></a:folHlink>
+    </a:clrScheme>
+  </a:themeElements>
+</a:theme>`
+  );
+  zip.file(
+    'ppt/slideMasters/slideMaster1.xml',
+    `<?xml version="1.0" encoding="UTF-8"?>
+<p:sldMaster xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+  <p:cSld><p:spTree></p:spTree></p:cSld>
+  <p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>
+</p:sldMaster>`
+  );
+  zip.file(
+    'ppt/slideMasters/_rels/slideMaster1.xml.rels',
+    `<?xml version="1.0" encoding="UTF-8"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="../theme/theme1.xml"/>
+</Relationships>`
+  );
+  zip.file(
+    'ppt/slideLayouts/slideLayout1.xml',
+    `<?xml version="1.0" encoding="UTF-8"?>
+<p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">
+  <p:cSld>
+    <p:spTree>
+      <p:sp>
+        <p:nvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr>
+        <p:spPr><a:xfrm><a:off x="457200" y="365760"/><a:ext cx="8229600" cy="914400"/></a:xfrm></p:spPr>
+        <p:txBody><a:p><a:r><a:rPr sz="3200" b="1"><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill></a:rPr><a:t>Layout title</a:t></a:r></a:p></p:txBody>
+      </p:sp>
+    </p:spTree>
+  </p:cSld>
+</p:sldLayout>`
+  );
+  zip.file(
+    'ppt/slideLayouts/_rels/slideLayout1.xml.rels',
+    `<?xml version="1.0" encoding="UTF-8"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="../slideMasters/slideMaster1.xml"/>
+</Relationships>`
+  );
+  zip.file(
     'ppt/slides/slide1.xml',
     `<?xml version="1.0" encoding="UTF-8"?>
 <p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
@@ -96,11 +156,12 @@ async function makePptx(): Promise<ArrayBuffer> {
     <p:bg><p:bgPr><a:solidFill><a:srgbClr val="1D4ED8"/></a:solidFill></p:bgPr></p:bg>
     <p:spTree>
       <p:sp>
-        <p:spPr><a:xfrm><a:off x="457200" y="365760"/><a:ext cx="8229600" cy="914400"/></a:xfrm></p:spPr>
-        <p:txBody><a:p><a:r><a:rPr sz="3200" b="1"><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill></a:rPr><a:t>Quarterly plan</a:t></a:r></a:p></p:txBody>
+        <p:nvSpPr><p:nvPr><p:ph type="title"/></p:nvPr></p:nvSpPr>
+        <p:spPr/>
+        <p:txBody><a:p><a:endParaRPr/></a:p></p:txBody>
       </p:sp>
       <p:sp>
-        <p:spPr><a:xfrm><a:off x="457200" y="1600200"/><a:ext cx="5486400" cy="1371600"/></a:xfrm><a:solidFill><a:srgbClr val="F8FAFC"/></a:solidFill></p:spPr>
+        <p:spPr><a:xfrm><a:off x="457200" y="1600200"/><a:ext cx="5486400" cy="1371600"/></a:xfrm><a:solidFill><a:schemeClr val="accent1"><a:lumMod val="100000"/></a:schemeClr></a:solidFill></p:spPr>
         <p:txBody><a:p><a:r><a:rPr sz="1800"><a:solidFill><a:srgbClr val="0F172A"/></a:solidFill></a:rPr><a:t>Keep the text on the slide</a:t></a:r></a:p></p:txBody>
       </p:sp>
       <p:pic>
@@ -115,6 +176,7 @@ async function makePptx(): Promise<ArrayBuffer> {
     'ppt/slides/_rels/slide1.xml.rels',
     `<?xml version="1.0" encoding="UTF-8"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>
   <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/image1.png"/>
 </Relationships>`
   );
@@ -128,12 +190,17 @@ describe('office conversion tools', () => {
       ['Отчет 2026', '', ''],
       ['Продукт', 'Брой', 'Дата'],
       ['Ябълки', 12, '2026-03-04'],
+      ['Обединено', '', ''],
+      ['', 'долу', ''],
     ]);
-    sheet['!merges'] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: 2 } }];
+    sheet['!merges'] = [
+      { s: { r: 0, c: 0 }, e: { r: 0, c: 2 } },
+      { s: { r: 3, c: 0 }, e: { r: 4, c: 0 } },
+    ];
     const workbook = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(workbook, sheet, 'Продажби');
     const xlsx = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' }) as ArrayBuffer;
-    const pdf = await excelBufferToPdf(xlsx, { fontBytes, orientation: 'landscape' });
+    const pdf = await excelBufferToPdf(xlsx, { fontBytes, boldFontBytes, orientation: 'landscape' });
     const text = await pdfText(pdf);
     console.log('Excel to PDF text:\n' + text);
     expect(text).toContain('Отчет 2026');
@@ -141,7 +208,9 @@ describe('office conversion tools', () => {
     expect(text).toContain('12');
     expect(text).toContain('2026-03-04');
     expect(text).toContain('Продажби');
-  });
+    expect(text).toContain('Обединено');
+    expect(text).toContain('долу');
+  }, 20000);
 
   it('rebuilds a digital table PDF into xlsx cells', async () => {
     const pdf = await makeTablePdf();
@@ -159,22 +228,13 @@ describe('office conversion tools', () => {
 
   it('turns a pptx with title, text, image and background into a one-page PDF', async () => {
     const pptx = await makePptx();
-    const pdf = await pptxBufferToPdf(pptx, fontBytes);
+    const pdf = await pptxBufferToPdf(pptx, { regular: fontBytes, bold: boldFontBytes });
     const doc = await PDFDocument.load(pdf);
     const text = await pdfText(pdf);
     console.log('PowerPoint to PDF pages:', doc.getPageCount());
     console.log('PowerPoint to PDF text:\n' + text);
     expect(doc.getPageCount()).toBe(1);
-    expect(text).toContain('Quarterly plan');
-    expect(text).toContain('Keep the text on the slide');
-  });
-
-  it('turns HTML with Cyrillic into a PDF that still contains the text', async () => {
-    const html = '<!doctype html><html><body><h1>Здравей свят</h1><p>Фактура 42</p></body></html>';
-    const result = await htmlToPdf(html, fontBytes, 15);
-    const text = await pdfText(result.bytes);
-    console.log('HTML to PDF text:\n' + text);
-    expect(text).toContain('Здравей свят');
-    expect(text).toContain('Фактура 42');
+    expect(text.split('Layout title').length - 1).toBe(1);
+    expect(text.split('Keep the text on the slide').length - 1).toBe(1);
   });
 });

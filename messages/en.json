@@ -142,14 +142,14 @@
     "excelOrientation": "Page orientation",
     "excelPortrait": "A4 portrait",
     "excelLandscape": "A4 landscape",
-    "excelNote": "Each sheet becomes a paginated table. Charts, macros and the original Excel layout are not kept. Formulas show the last stored value.",
+    "excelNote": "Each sheet becomes a paginated table. Merged cells, including merges that span rows, are drawn as one cell. Bold, fill colour and alignment are kept when the file stores them. Charts and macros are not kept. Formulas show the last stored value.",
     "excelMergeSheets": "Put every page on one sheet",
     "pdfExcelNote": "Works best on a digital PDF with a clear table. A scan has no text positions. Run OCR first if the page is a picture.",
-    "pptxNote": "Text boxes, pictures, simple shapes and a solid background are drawn. Animations, transitions, SmartArt, charts and older .ppt files are not kept.",
+    "pptxNote": "Text boxes, pictures, simple shapes, theme colours and layout titles are drawn. Bold uses a real bold font. A linear gradient is drawn as its first colour. Animations, SmartArt, charts and older .ppt files are not kept.",
     "htmlPaste": "Or paste HTML",
     "htmlPasteHint": "Paste the HTML here. A web address cannot be fetched from this page.",
     "htmlMargin": "Margin (mm)",
-    "htmlNote": "The HTML is drawn in a sandboxed frame. There is no URL field, because the browser blocks fetching another site. External images load only if that site allows it."
+    "htmlNote": "The page layout is captured from a sandboxed frame, then an invisible text layer is added so the words can be selected. There is no URL field. Scripts do not run. External images load only if that site allows it."
   },
   "tools": {
     "merge-pdf": {
