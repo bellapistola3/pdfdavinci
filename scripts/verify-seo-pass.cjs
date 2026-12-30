@@ -157,6 +157,30 @@ async function main() {
   if (new Set(descriptions).size !== descriptions.length) fail('descriptions are not unique');
   else pass('84 unique descriptions in 120–165 chars');
 
+  let faviconPages = 0;
+  let faviconMissing = 0;
+  function checkFavicons(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        checkFavicons(full);
+      } else if (entry.name.endsWith('.html')) {
+        const html = fs.readFileSync(full, 'utf8');
+        if (!/<head(?:\s[^>]*)?>/i.test(html)) continue;
+        faviconPages++;
+        const hasIcon = (html.match(/<link\b[^>]*>/gi) || []).some((tag) =>
+          /\brel=["']icon["']/i.test(tag) && /\bhref=["'][^"']*favicon-pdf-v3[^"']*["']/i.test(tag)
+        );
+        if (!hasIcon) {
+          faviconMissing++;
+          fail(path.relative(OUT, full) + ' missing rel="icon" with favicon-pdf-v3');
+        }
+      }
+    }
+  }
+  checkFavicons(OUT);
+  if (!faviconMissing) pass(String(faviconPages) + ' HTML pages have favicon-pdf-v3 icon links');
+
   const apple = path.join(OUT, 'apple-touch-icon.png');
   if (!fs.existsSync(apple)) fail('out/apple-touch-icon.png missing');
   else {

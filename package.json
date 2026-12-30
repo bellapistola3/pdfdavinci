@@ -5,6 +5,8 @@
   "homepage": "https://pdfdavinci.com",
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/restore-favicons.cjs",
+    "predev": "node scripts/restore-favicons.cjs",
     "build": "node --experimental-strip-types scripts/generate-sitemaps.mjs && next build && node scripts/stamp-html.cjs",
     "test:e2e": "playwright test",
     "start": "next start",
