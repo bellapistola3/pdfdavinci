@@ -27,7 +27,7 @@ export default function SiteHeader({ lang, alternateHref }: { lang: SupportedLan
 
   const navClass = (href: string) => {
     const active = pathname === href || pathname.startsWith(href);
-    return `rounded-lg px-2 py-2 text-sm font-semibold transition min-[1024px]:px-3 ${
+    return `whitespace-nowrap rounded-lg px-1.5 py-2 text-[13px] font-semibold transition min-[900px]:px-2 min-[900px]:text-sm min-[1024px]:px-3 ${
       active ? 'bg-[#2563EB] text-white' : 'text-slate-100 hover:bg-white/10 hover:text-white'
     }`;
   };
@@ -42,7 +42,7 @@ export default function SiteHeader({ lang, alternateHref }: { lang: SupportedLan
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#2563EB] text-[10px] font-black text-white shadow-sm">PDF</span>
           <span className="text-[15px] sm:text-base">{dict.brand.name}</span>
         </Link>
-        <nav aria-label={dict.nav.allTools} className="hidden items-center gap-1 min-[769px]:flex">
+        <nav aria-label={dict.nav.allTools} className="hidden items-center gap-0.5 min-[769px]:flex min-[1024px]:gap-1">
           <Link href={tools} prefetch={false} className={navClass(tools)}>{dict.nav.allTools}</Link>
           <Link href={guides} prefetch={false} className={navClass(guides)}>{dict.nav.guides}</Link>
           <Link href={faq} prefetch={false} className={navClass(faq)}>{dict.nav.faq}</Link>

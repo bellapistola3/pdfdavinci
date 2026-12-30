@@ -28,12 +28,14 @@ export default function GuidesHub({ lang, intro }: { lang: SupportedLang; intro:
         return (
           <section key={category.id} className="mt-8">
             <h2 className="text-xl font-black text-slate-900">{lang === 'bg' ? category.bg : category.en}</h2>
-            <ul className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            <ul className={`mt-4 grid gap-4 ${items.length === 1 ? 'grid-cols-1' : 'md:grid-cols-2 xl:grid-cols-3'}`}>
               {items.map((guide) => (
-                <li key={guide.slug} className="surface-card flex flex-col p-5">
-                  <h3 className="text-lg font-bold text-slate-900">{guide.h1}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-700">{guide.metaDescription}</p>
-                  <Link className="mt-4 inline-flex min-h-10 items-center text-sm font-bold text-[#1D4ED8]" href={hrefFor(lang, guide)}>
+                <li key={guide.slug} className={`surface-card p-5 ${items.length === 1 ? 'md:flex md:items-center md:justify-between md:gap-8' : 'flex flex-col'}`}>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-lg font-bold text-slate-900">{guide.h1}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-700">{guide.metaDescription}</p>
+                  </div>
+                  <Link className={`mt-4 inline-flex min-h-10 shrink-0 items-center text-sm font-bold text-[#1D4ED8] ${items.length === 1 ? 'md:mt-0' : ''}`} href={hrefFor(lang, guide)}>
                     {lang === 'bg' ? 'Прочети' : 'Read'}
                   </Link>
                 </li>
