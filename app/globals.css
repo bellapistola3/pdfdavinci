@@ -93,6 +93,97 @@
     border-color: #2563eb;
   }
 
+  .topic-card {
+    background: var(--color-surface);
+    border: 1px solid #cbd5e1;
+    border-radius: 1rem;
+    padding: 1.15rem 1.2rem;
+  }
+
+  .content-block {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 1.15rem;
+    padding: 1.25rem 1.15rem 1.4rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .content-block-faq {
+    background: #f8fbff;
+    border-color: #bfdbfe;
+  }
+
+  .home-band-guides {
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .home-band-faq {
+    background: #eff6ff;
+    border-bottom: 1px solid #dbeafe;
+  }
+
+  .faq-item summary {
+    list-style: none;
+  }
+
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item summary::after {
+    content: '+';
+    float: right;
+    color: #1d4ed8;
+    font-weight: 800;
+  }
+
+  .faq-item[open] summary::after {
+    content: '–';
+  }
+
+  @media (max-width: 639px) {
+    .stack-table,
+    .stack-table thead,
+    .stack-table tbody,
+    .stack-table tr,
+    .stack-table th,
+    .stack-table td {
+      display: block;
+      width: 100%;
+    }
+
+    .stack-table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+
+    .stack-table tr {
+      margin-top: 0.75rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.75rem;
+      padding: 0.35rem 0.7rem;
+      background: #fff;
+    }
+
+    .stack-table td {
+      border: 0;
+      padding: 0.35rem 0;
+    }
+
+    .stack-table td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #475569;
+    }
+  }
+
   .hero-dropzone {
     cursor: pointer;
     border-radius: 1rem;

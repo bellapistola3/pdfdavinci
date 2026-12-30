@@ -13,8 +13,8 @@ export default function SiteFooter({ lang }: { lang: SupportedLang }) {
   const dict = getDictionary(lang);
   const tools = getReadyTools();
   const prefix = lang === 'bg'
-    ? { privacy: '/bg/poveritelnost/', terms: '/bg/usloviya/', about: '/bg/za-nas/', contact: '/bg/kontakti/', licenses: '/bg/licenzi/', security: '/bg/sigurnost/' }
-    : { privacy: '/en/privacy/', terms: '/en/terms/', about: '/en/about/', contact: '/en/contact/', licenses: '/en/licenses/', security: '/en/security/' };
+    ? { privacy: '/bg/poveritelnost/', terms: '/bg/usloviya/', about: '/bg/za-nas/', contact: '/bg/kontakti/', licenses: '/bg/licenzi/', security: '/bg/sigurnost/', faq: '/bg/chesto-zadavani-vaprosi/', guides: '/bg/ruchovodstva/' }
+    : { privacy: '/en/privacy/', terms: '/en/terms/', about: '/en/about/', contact: '/en/contact/', licenses: '/en/licenses/', security: '/en/security/', faq: '/en/faq/', guides: '/en/guides/' };
 
   const linkFor = (id: string) => {
     const tool = tools.find((entry) => entry.id === id);
@@ -60,6 +60,8 @@ export default function SiteFooter({ lang }: { lang: SupportedLang }) {
         <div>
           <p className="text-xs font-bold uppercase tracking-wide text-blue-100">{dict.footer.company}</p>
           <ul className="mt-3 space-y-1 text-sm">
+            <li><Link className="inline-flex min-h-7 items-center text-blue-50 hover:text-white" href={prefix.guides}>{dict.nav.guides}</Link></li>
+            <li><Link className="inline-flex min-h-7 items-center text-blue-50 hover:text-white" href={prefix.faq}>{lang === 'bg' ? 'Често задавани въпроси' : 'Frequently asked questions'}</Link></li>
             <li><Link className="inline-flex min-h-7 items-center text-blue-50 hover:text-white" href={prefix.about}>{dict.footer.about}</Link></li>
             <li><Link className="inline-flex min-h-7 items-center text-blue-50 hover:text-white" href={prefix.contact}>{dict.footer.contact}</Link></li>
             <li><Link className="inline-flex min-h-7 items-center text-blue-50 hover:text-white" href={prefix.privacy}>{dict.footer.privacy}</Link></li>

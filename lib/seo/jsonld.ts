@@ -4,6 +4,7 @@ import { SITE_CONFIG } from '@/lib/siteConfig';
 import { SITE_URL } from '@/lib/seoConfig';
 import type { ToolArticle } from '@/lib/content/toolArticles';
 import type { Guide } from '@/lib/content/guides';
+import { faqItems, faqPath } from '@/lib/content/siteFaq';
 import { getDictionary } from '@/lib/i18n';
 
 export function organizationNode() {
@@ -165,18 +166,32 @@ export function articleSchemas(guide: Guide, url: string) {
       { name: guide.h1, path: url.replace(SITE_URL, '') },
     ]),
   ];
-  if (guide.faq.length > 0) {
-    schemas.push({
+  return schemas;
+}
+
+export function faqPageSchemas(lang: SupportedLang, name: string, description: string) {
+  const path = faqPath(lang);
+  const home = lang === 'bg' ? 'Начало' : 'Home';
+  const title = lang === 'bg' ? 'Често задавани въпроси' : 'Frequently asked questions';
+  return [
+    {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: guide.faq.map((item) => ({
+      name,
+      description,
+      url: `${SITE_URL}${path}`,
+      inLanguage: lang === 'bg' ? 'bg-BG' : 'en-US',
+      mainEntity: faqItems(lang).map((item) => ({
         '@type': 'Question',
         name: item.q,
         acceptedAnswer: { '@type': 'Answer', text: item.a },
       })),
-    });
-  }
-  return schemas;
+    },
+    buildBreadcrumb(lang, [
+      { name: home, path: `/${lang}/` },
+      { name: title, path },
+    ]),
+  ];
 }
 
 export function toolSchemas(lang: SupportedLang, tool: ToolRegistryEntry, article: ToolArticle, name: string, description: string) {

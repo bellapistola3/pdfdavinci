@@ -21,6 +21,7 @@ const staticPairs = [
   ['/en/tools/', '/bg/instrumenti/'],
   ['/en/verify/', '/bg/proverka/'],
   ['/en/guides/', '/bg/ruchovodstva/'],
+  ['/en/faq/', '/bg/chesto-zadavani-vaprosi/'],
 ];
 
 const enGuides = GUIDES.filter((g) => g.lang === 'en');
