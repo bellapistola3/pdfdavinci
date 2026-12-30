@@ -21,12 +21,13 @@ export default function SiteHeader({ lang, alternateHref }: { lang: SupportedLan
   const home = `/${lang}/`;
   const tools = lang === 'bg' ? '/bg/instrumenti/' : '/en/tools/';
   const guides = lang === 'bg' ? '/bg/ruchovodstva/' : '/en/guides/';
+  const faq = lang === 'bg' ? '/bg/chesto-zadavani-vaprosi/' : '/en/faq/';
   const about = lang === 'bg' ? '/bg/za-nas/' : '/en/about/';
   const contact = lang === 'bg' ? '/bg/kontakti/' : '/en/contact/';
 
   const navClass = (href: string) => {
     const active = pathname === href || pathname.startsWith(href);
-    return `rounded-lg px-3 py-2 text-sm font-semibold transition ${
+    return `whitespace-nowrap rounded-lg px-1.5 py-2 text-[13px] font-semibold transition min-[900px]:px-2 min-[900px]:text-sm min-[1024px]:px-3 ${
       active ? 'bg-[#2563EB] text-white' : 'text-slate-100 hover:bg-white/10 hover:text-white'
     }`;
   };
@@ -41,9 +42,10 @@ export default function SiteHeader({ lang, alternateHref }: { lang: SupportedLan
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[#2563EB] text-[10px] font-black text-white shadow-sm">PDF</span>
           <span className="text-[15px] sm:text-base">{dict.brand.name}</span>
         </Link>
-        <nav aria-label={dict.nav.allTools} className="hidden items-center gap-1 min-[769px]:flex">
+        <nav aria-label={dict.nav.allTools} className="hidden items-center gap-0.5 min-[769px]:flex min-[1024px]:gap-1">
           <Link href={tools} prefetch={false} className={navClass(tools)}>{dict.nav.allTools}</Link>
           <Link href={guides} prefetch={false} className={navClass(guides)}>{dict.nav.guides}</Link>
+          <Link href={faq} prefetch={false} className={navClass(faq)}>{dict.nav.faq}</Link>
           <Link href={about} prefetch={false} className={navClass(about)}>{dict.nav.about}</Link>
           <Link href={contact} prefetch={false} className={navClass(contact)}>{dict.nav.contact}</Link>
         </nav>
@@ -75,6 +77,7 @@ export default function SiteHeader({ lang, alternateHref }: { lang: SupportedLan
           <div className="site-wrap flex flex-col gap-1 px-0">
             <Link className="rounded-xl px-3 py-3 text-sm font-semibold text-white hover:bg-white/10" href={tools} onClick={() => setOpen(false)}>{dict.nav.allTools}</Link>
             <Link className="rounded-xl px-3 py-3 text-sm font-semibold text-white hover:bg-white/10" href={guides} onClick={() => setOpen(false)}>{dict.nav.guides}</Link>
+            <Link className="rounded-xl px-3 py-3 text-sm font-semibold text-white hover:bg-white/10" href={faq} onClick={() => setOpen(false)}>{dict.nav.faq}</Link>
             <Link className="rounded-xl px-3 py-3 text-sm font-semibold text-white hover:bg-white/10" href={about} onClick={() => setOpen(false)}>{dict.nav.about}</Link>
             <Link className="rounded-xl px-3 py-3 text-sm font-semibold text-white hover:bg-white/10" href={contact} onClick={() => setOpen(false)}>{dict.nav.contact}</Link>
           </div>

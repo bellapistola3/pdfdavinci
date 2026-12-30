@@ -31,6 +31,7 @@ import { QuickStartPanel, ShowcaseBands } from '@/components/CinematicScenes';
 import HeroCanvas from '@/components/HeroCanvas';
 import HeroDropzone from '@/components/HeroDropzone';
 import ScrollReveal, { trackSpotlight } from '@/components/ScrollReveal';
+import { HOME_FAQ, faqPath } from '@/lib/content/siteFaq';
 
 const ICONS: Record<string, LucideIcon> = {
   'merge-pdf': Files,
@@ -270,7 +271,7 @@ export default function HomeExperience({ lang }: { lang: SupportedLang }) {
         </ScrollReveal>
 
         <ScrollReveal>
-        <section className="mt-10">
+        <section className="mt-10 hidden md:block">
           <h2 className="text-xl font-black">{dict.home.compareTitle}</h2>
           <p className="mt-1 text-xs text-slate-600">{dict.home.compareNote}</p>
           <div className="surface-card mt-3 overflow-x-auto p-4">
@@ -304,49 +305,46 @@ export default function HomeExperience({ lang }: { lang: SupportedLang }) {
         </section>
         </ScrollReveal>
 
+      </div>
+
         <ScrollReveal>
-        <section className="mt-10">
-          <h2 className="text-xl font-black">{dict.home.guidesTitle}</h2>
-          <ul className="mt-3 grid gap-3 sm:grid-cols-3">
-            <li className="surface-card p-4"><Link className="text-sm font-semibold text-[#1D4ED8]" href={lang === 'bg' ? '/bg/ruchovodstva/bezopasno-li-e/' : '/en/guides/is-it-safe/'}>{lang === 'bg' ? 'Безопасно ли е да ползваш онлайн PDF инструмент' : 'Is it safe to use an online PDF tool?'}</Link></li>
-            <li className="surface-card p-4"><Link className="text-sm font-semibold text-[#1D4ED8]" href={lang === 'bg' ? '/bg/ruchovodstva/koi-dpi/' : '/en/guides/which-dpi/'}>{lang === 'bg' ? 'Коя резолюция за PDF в снимка' : 'Which resolution for PDF images'}</Link></li>
-            <li className="surface-card p-4"><Link className="text-sm font-semibold text-[#1D4ED8]" href={lang === 'bg' ? '/bg/ruchovodstva/pdf-v-word/' : '/en/guides/pdf-to-word/'}>{lang === 'bg' ? 'Какво да очакваш от PDF в Word' : 'What to expect from PDF to Word'}</Link></li>
-          </ul>
+        <section className="home-band home-band-guides mt-10 w-full">
+          <div className="site-wrap py-10">
+            <h2 className="text-xl font-black">{dict.home.guidesTitle}</h2>
+            <ul className="mt-3 grid gap-3 sm:grid-cols-3">
+              <li className="surface-card p-4"><Link className="text-sm font-semibold text-[#1D4ED8]" href={lang === 'bg' ? '/bg/ruchovodstva/bezopasno-li-e/' : '/en/guides/is-it-safe/'}>{lang === 'bg' ? 'Безопасно ли е да ползваш онлайн PDF инструмент' : 'Is it safe to use an online PDF tool?'}</Link></li>
+              <li className="surface-card p-4"><Link className="text-sm font-semibold text-[#1D4ED8]" href={lang === 'bg' ? '/bg/ruchovodstva/koi-dpi/' : '/en/guides/which-dpi/'}>{lang === 'bg' ? 'Коя резолюция за PDF в снимка' : 'Which resolution for PDF images'}</Link></li>
+              <li className="surface-card p-4"><Link className="text-sm font-semibold text-[#1D4ED8]" href={lang === 'bg' ? '/bg/ruchovodstva/pdf-v-word/' : '/en/guides/pdf-to-word/'}>{lang === 'bg' ? 'Какво да очакваш от PDF в Word' : 'What to expect from PDF to Word'}</Link></li>
+            </ul>
+            <p className="mt-4">
+              <Link className="font-bold text-[#1D4ED8]" href={lang === 'bg' ? '/bg/ruchovodstva/' : '/en/guides/'}>
+                {lang === 'bg' ? 'Всички ръководства' : 'All guides'}
+              </Link>
+            </p>
+          </div>
         </section>
         </ScrollReveal>
 
         <ScrollReveal>
-        <section className="mt-10 max-w-3xl">
-          <h2 className="text-xl font-black">{dict.home.faqTitle}</h2>
-          <dl className="mt-3 space-y-3 text-sm">
-            {(lang === 'bg' ? BG_FAQ : EN_FAQ).map((item) => (
-              <div key={item.q} className="surface-card p-4">
-                <dt className="font-bold">{item.q}</dt>
-                <dd className="mt-1 text-slate-700">{item.a}</dd>
-              </div>
-            ))}
-          </dl>
+        <section className="home-band home-band-faq w-full">
+          <div className="site-wrap py-10">
+            <h2 className="text-xl font-black">{lang === 'bg' ? 'Често задавани въпроси' : 'Frequently asked questions'}</h2>
+            <dl className="mt-3 space-y-3 text-sm">
+              {HOME_FAQ[lang].map((item) => (
+                <div key={item.q} className="surface-card p-4">
+                  <dt className="font-bold">{item.q}</dt>
+                  <dd className="mt-1 text-slate-700">{item.a}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-4">
+              <Link className="font-bold text-[#1D4ED8]" href={faqPath(lang)}>
+                {lang === 'bg' ? 'Към всички въпроси' : 'See all questions'}
+              </Link>
+            </p>
+          </div>
         </section>
         </ScrollReveal>
-      </div>
     </div>
   );
 }
-
-const EN_FAQ = [
-  { q: 'Do you receive my PDF?', a: 'No. The file is read in your browser. You can confirm that in the Network tab while a tool runs.' },
-  { q: 'Is an account required?', a: 'No. There is nothing to sign in to.' },
-  { q: 'What does it cost?', a: 'The tools are free. Advertising may appear after you allow it, below the download button and in guides.' },
-  { q: 'Will every PDF become an editable Word file?', a: 'Only when the PDF already has a text layer. Scanned pages are not recognized here.' },
-  { q: 'Can I unlock a PDF if I forgot the password?', a: 'No. The unlock tool only continues when you already know the password, or when the file opens without one.' },
-  { q: 'What if the file is very large?', a: 'Work happens on your device. Above about 200 MB we warn you, because the tab can run out of memory.' },
-];
-
-const BG_FAQ = [
-  { q: 'Получавате ли PDF файла ми?', a: 'Не. Файлът се чете в браузъра ти. Можеш да го видиш в раздела Network, докато инструментът работи.' },
-  { q: 'Трябва ли профил?', a: 'Не. Няма вход.' },
-  { q: 'Колко струва?', a: 'Инструментите са безплатни. Реклама може да се появи след съгласие, под бутона за изтегляне и в ръководствата.' },
-  { q: 'Всеки PDF ли става на Word за редакция?', a: 'Само ако в PDF вече има текстов слой. Сканирани страници не се разпознават тук.' },
-  { q: 'Мога ли да отключа PDF, ако съм забравил паролата?', a: 'Не. Инструментът продължава само ако вече знаеш паролата или файлът се отваря без такава.' },
-  { q: 'Какво става с много голям файл?', a: 'Работата е на твоето устройство. Над около 200 MB предупреждаваме, защото разделът може да остане без памет.' },
-];

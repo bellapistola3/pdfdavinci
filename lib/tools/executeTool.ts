@@ -160,15 +160,37 @@ export async function executeTool(
     };
   }
 
+  const toolError = (code: string): Error => {
+    const table: Record<string, { en: string; bg: string }> = {
+      EMPTY_FILE: { en: 'This file is empty.', bg: 'Файлът е празен.' },
+      EMPTY_SHEET: { en: 'This workbook has no cells to draw.', bg: 'В тази книга няма клетки за рисуване.' },
+      DAMAGED_EXCEL: { en: 'This file is damaged or is not a real Excel file.', bg: 'Файлът е повреден или не е истински Excel файл.' },
+      DAMAGED_HTML: { en: 'This file is damaged or is not readable HTML.', bg: 'Файлът е повреден или не е четим HTML.' },
+      DAMAGED_PPTX: { en: 'This file is damaged or is not a real PowerPoint file.', bg: 'Файлът е повреден или не е истински PowerPoint файл.' },
+      SCAN_NO_TEXT: {
+        en: 'This PDF is a scan with no text. Open the OCR tool to read it.',
+        bg: 'Този PDF е скан без текст. Отвори инструмента OCR, за да го прочетеш.',
+      },
+    };
+    const entry = table[code];
+    return new Error(entry ? entry[lang] : code);
+  };
+
   if (toolId === 'excel-to-pdf') {
     onProgress(lang === 'bg' ? 'Четене на таблицата…' : 'Reading the workbook…');
     const { excelBufferToPdf } = await import('@/lib/engines/excelToPdf');
-    const bytes = await excelBufferToPdf(await files[0].arrayBuffer(), {
+    let bytes: Uint8Array;
+    try {
+      bytes = await excelBufferToPdf(await files[0].arrayBuffer(), {
       fontBytes: await fontBytes(),
       boldFontBytes: await fontFile('LiberationSans-Bold.ttf'),
       sheetName: options.excelSheet || 'all',
       orientation: options.excelOrientation || 'portrait',
-    });
+      });
+    } catch (err) {
+      const code = err instanceof Error ? err.message : '';
+      throw toolError(code);
+    }
     const base = files[0].name.replace(/\.[^.]+$/, '') || 'workbook';
     return pdfBlob(bytes, `${base}.pdf`, lang === 'bg' ? 'таблицата е на страниците' : 'the sheet is on the pages');
   }
@@ -177,7 +199,13 @@ export async function executeTool(
     const ready = await preparePdf(files[0], options.password, lang);
     onProgress(lang === 'bg' ? 'Четене на текста…' : 'Reading the text…');
     const { pdfBufferToXlsx } = await import('@/lib/engines/pdfToExcel');
-    const bytes = await pdfBufferToXlsx(await ready.arrayBuffer(), { mergeSheets: Boolean(options.excelMergeSheets) });
+    let bytes: Uint8Array;
+    try {
+      bytes = await pdfBufferToXlsx(await ready.arrayBuffer(), { mergeSheets: Boolean(options.excelMergeSheets) });
+    } catch (err) {
+      const code = err instanceof Error ? err.message : '';
+      throw toolError(code);
+    }
     const base = ready.name.replace(/\.[^.]+$/, '') || 'document';
     const copy = new Uint8Array(bytes);
     return {
@@ -190,12 +218,18 @@ export async function executeTool(
   if (toolId === 'powerpoint-to-pdf') {
     onProgress(lang === 'bg' ? 'Четене на слайдовете…' : 'Reading the slides…');
     const { pptxBufferToPdf } = await import('@/lib/engines/powerpointToPdf');
-    const bytes = await pptxBufferToPdf(await files[0].arrayBuffer(), {
+    let bytes: Uint8Array;
+    try {
+      bytes = await pptxBufferToPdf(await files[0].arrayBuffer(), {
       regular: await fontBytes(),
       bold: await fontFile('LiberationSans-Bold.ttf'),
       italic: await fontFile('LiberationSans-Italic.ttf'),
       boldItalic: await fontFile('LiberationSans-BoldItalic.ttf'),
-    });
+      });
+    } catch (err) {
+      const code = err instanceof Error ? err.message : '';
+      throw toolError(code);
+    }
     const base = files[0].name.replace(/\.[^.]+$/, '') || 'slides';
     return pdfBlob(bytes, `${base}.pdf`, lang === 'bg' ? 'слайдовете са страници' : 'slides became pages');
   }
@@ -204,7 +238,13 @@ export async function executeTool(
     onProgress(lang === 'bg' ? 'Рисуване на HTML…' : 'Drawing the HTML…');
     const { htmlToPdf } = await import('@/lib/engines/htmlToPdf');
     const raw = files[0] ? await files[0].text() : options.htmlPaste;
-    const result = await htmlToPdf(raw, await fontBytes(), options.htmlMarginMm || 15);
+    let result: { bytes: Uint8Array; skippedImages: number };
+    try {
+      result = await htmlToPdf(raw, await fontBytes(), options.htmlMarginMm || 15);
+    } catch (err) {
+      const code = err instanceof Error ? err.message : '';
+      throw toolError(code);
+    }
     const base = (files[0]?.name || 'page').replace(/\.[^.]+$/, '') || 'page';
     const note = result.skippedImages
       ? lang === 'bg'
@@ -453,7 +493,7 @@ export async function executeTool(
     const source = await PDFDocument.load(buf);
     const sizes = source.getPages().map((page) => page.getSize());
     const res = await engine.processPdfInRam(primary, 1, 0.82, (p) => onProgress(`${p.percentage}%`), {
-      dpi: 72,
+      dpi: 150,
       grayscale: true,
     });
     const images = await Promise.all(

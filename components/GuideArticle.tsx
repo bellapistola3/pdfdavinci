@@ -9,15 +9,31 @@ export default function GuideArticle({ guide }: { guide: Guide }) {
   const hub = guide.lang === 'bg' ? '/bg/ruchovodstva/' : '/en/guides/';
   const homeLabel = guide.lang === 'bg' ? 'Начало' : 'Home';
   const hubLabel = guide.lang === 'bg' ? 'Ръководства' : 'Guides';
+  const tocLabel = guide.lang === 'bg' ? 'Съдържание' : 'Contents';
+  const introLabel = guide.lang === 'bg' ? 'Въведение' : 'Introduction';
   return (
     <article className="site-prose">
       <BreadcrumbNav items={[{ href: home, label: homeLabel }, { href: hub, label: hubLabel }, { label: guide.h1 }]} />
       <h1 className="text-3xl font-black tracking-tight text-slate-900">{guide.h1}</h1>
-      {guide.paragraphs.map((paragraph) => (
-        <p key={paragraph.slice(0, 40)} className="mt-4 leading-relaxed text-slate-800">{paragraph}</p>
-      ))}
-      {guide.sections.map((section) => (
-        <section key={section.heading} className="mt-8">
+      <nav aria-label={tocLabel} className="topic-card mt-6">
+        <h2 className="text-lg font-black text-slate-900">{tocLabel}</h2>
+        <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm">
+          <li><a className="font-semibold text-[#1D4ED8]" href="#introduction">{introLabel}</a></li>
+          {guide.sections.map((section, index) => (
+            <li key={section.heading}>
+              <a className="font-semibold text-[#1D4ED8]" href={`#topic-${index + 1}`}>{section.heading}</a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+      <section id="introduction" className="topic-card mt-6">
+        <h2 className="text-2xl font-black text-slate-900">{introLabel}</h2>
+        {guide.paragraphs.map((paragraph) => (
+          <p key={paragraph.slice(0, 40)} className="mt-4 leading-relaxed text-slate-800">{paragraph}</p>
+        ))}
+      </section>
+      {guide.sections.map((section, index) => (
+        <section key={section.heading} id={`topic-${index + 1}`} className="topic-card mt-6">
           <h2 className="text-2xl font-black text-slate-900">{section.heading}</h2>
           {section.paragraphs.map((paragraph) => (
             <p key={paragraph.slice(0, 48)} className="mt-3 leading-relaxed text-slate-800">{paragraph}</p>
@@ -25,7 +41,7 @@ export default function GuideArticle({ guide }: { guide: Guide }) {
         </section>
       ))}
       {guide.toolsMentioned.length > 0 && (
-        <aside className="surface-card mt-8 p-5">
+        <aside className="topic-card mt-6">
           <h2 className="text-xl font-black text-slate-900">
             {guide.lang === 'bg' ? 'Инструменти в това ръководство' : 'Tools mentioned in this guide'}
           </h2>
@@ -38,32 +54,19 @@ export default function GuideArticle({ guide }: { guide: Guide }) {
           </ul>
         </aside>
       )}
-      {guide.faq.length > 0 && (
-        <>
-          <h2 className="mt-8 text-2xl font-black text-slate-900">
-            {guide.lang === 'bg' ? 'Чести въпроси' : 'Common questions'}
-          </h2>
-          <dl className="mt-3 space-y-3">
-            {guide.faq.map((item) => (
-              <div key={item.q} className="surface-card p-4">
-                <dt className="font-bold">{item.q}</dt>
-                <dd className="mt-1 leading-relaxed">{item.a}</dd>
-              </div>
-            ))}
-          </dl>
-        </>
-      )}
       <p className="mt-6">
         <Link className="font-bold text-[#1D4ED8]" href={guide.relatedHref}>{guide.relatedLabel}</Link>
       </p>
-      <h2 className="mt-8 text-xl font-black">{guide.lang === 'bg' ? 'Още ръководства' : 'More guides'}</h2>
-      <ul className="mt-3 grid gap-3">
-        {others.map((item) => (
-          <li key={item.slug} className="surface-card p-4">
-            <Link className="text-sm font-semibold text-[#1D4ED8]" href={guide.lang === 'bg' ? `/bg/ruchovodstva/${item.slug}/` : `/en/guides/${item.slug}/`}>{item.h1}</Link>
-          </li>
-        ))}
-      </ul>
+      <section className="content-block mt-6">
+        <h2 className="text-xl font-black">{guide.lang === 'bg' ? 'Още ръководства' : 'More guides'}</h2>
+        <ul className="mt-3 grid gap-3">
+          {others.map((item) => (
+            <li key={item.slug} className="topic-card">
+              <Link className="text-sm font-semibold text-[#1D4ED8]" href={guide.lang === 'bg' ? `/bg/ruchovodstva/${item.slug}/` : `/en/guides/${item.slug}/`}>{item.h1}</Link>
+            </li>
+          ))}
+        </ul>
+      </section>
     </article>
   );
 }

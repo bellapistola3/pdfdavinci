@@ -17,6 +17,7 @@ const STATIC_PAIRS = [
   ['/en/tools/', '/bg/instrumenti/'],
   ['/en/verify/', '/bg/proverka/'],
   ['/en/guides/', '/bg/ruchovodstva/'],
+  ['/en/faq/', '/bg/chesto-zadavani-vaprosi/'],
 ];
 
 function fail(msg) {
@@ -96,8 +97,8 @@ async function main() {
     { path: bg, lang: 'bg', pair: en, home: bg === '/bg/' },
   ]);
 
-  if (pages.length !== 84) fail(`expected 84 pages, found ${pages.length}`);
-  else pass('84 localized pages listed');
+  if (pages.length !== 86) fail(`expected 86 pages, found ${pages.length}`);
+  else pass('86 localized pages listed');
 
   const titles = [];
   const descriptions = [];
@@ -150,12 +151,42 @@ async function main() {
       fail(`${page.path} missing ItemList`);
     }
     if (html.includes('aggregateRating') || html.includes('AggregateRating')) fail(`${page.path} contains aggregateRating`);
+    const isFaq = page.path === '/en/faq/' || page.path === '/bg/chesto-zadavani-vaprosi/';
+    const isGuideArticle = (page.path.includes('/guides/') || page.path.includes('/ruchovodstva/'))
+      && !page.path.endsWith('/guides/') && !page.path.endsWith('/ruchovodstva/');
+    if (isFaq && !types.includes('FAQPage')) fail(`${page.path} missing FAQPage`);
+    if (isGuideArticle && types.includes('FAQPage')) fail(`${page.path} still has FAQPage`);
+    if (isFaq && !html.includes('<details')) fail(`${page.path} missing FAQ accordions`);
   }
 
   if (new Set(titles).size !== titles.length) fail('titles are not unique');
-  else pass('84 unique titles in 45–65 chars');
+  else pass('86 unique titles in 45–65 chars');
   if (new Set(descriptions).size !== descriptions.length) fail('descriptions are not unique');
-  else pass('84 unique descriptions in 120–165 chars');
+  else pass('86 unique descriptions in 120–165 chars');
+
+  let faviconPages = 0;
+  let faviconMissing = 0;
+  function checkFavicons(dir) {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        checkFavicons(full);
+      } else if (entry.name.endsWith('.html')) {
+        const html = fs.readFileSync(full, 'utf8');
+        if (!/<head(?:\s[^>]*)?>/i.test(html)) continue;
+        faviconPages++;
+        const hasIcon = (html.match(/<link\b[^>]*>/gi) || []).some((tag) =>
+          /\brel=["']icon["']/i.test(tag) && /\bhref=["'][^"']*favicon-pdf-v3[^"']*["']/i.test(tag)
+        );
+        if (!hasIcon) {
+          faviconMissing++;
+          fail(path.relative(OUT, full) + ' missing rel="icon" with favicon-pdf-v3');
+        }
+      }
+    }
+  }
+  checkFavicons(OUT);
+  if (!faviconMissing) pass(String(faviconPages) + ' HTML pages have favicon-pdf-v3 icon links');
 
   const apple = path.join(OUT, 'apple-touch-icon.png');
   if (!fs.existsSync(apple)) fail('out/apple-touch-icon.png missing');
@@ -190,8 +221,8 @@ async function main() {
       }
     }
   }
-  if (urlCount !== 84) fail(`sitemap URL count ${urlCount}`);
-  else pass(`sitemaps use ${today} and list 84 URLs`);
+  if (urlCount !== 86) fail(`sitemap URL count ${urlCount}`);
+  else pass(`sitemaps use ${today} and list 86 URLs`);
 
   const forbidden = ['miladinov', 'миладинов', 'burgas', 'бургас', 'hristo', 'христо', 'dimov', 'димов'];
   let leaks = 0;
